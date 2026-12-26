@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function StudioPage() {
   return (
     <>
-      <PageHero eyebrow="The studio" title="Rooted in" accent="the green of Wayanad"
+      <PageHero eyebrow="The studio" title="Rooted in" accent="green of Wayanad"
         text="A CONCEPT Architecture Studio is a young Kerala practice with an old soul — designing homes, interiors and landscapes that listen to land, breeze and light before they say anything at all."
         image={imagery.forest} alt="Green forest hills — illustrative imagery" />
       <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20">

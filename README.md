@@ -9,6 +9,29 @@ around the studio's diagonal-A logo mark, liquid-glass navigation and buttons, 3
 spotlight project tiles, a drag carousel, animated cursor, theme toggle, and a working
 enquiry backend with a protected studio inbox.
 
+## v2 — typographic-cinematic design
+
+Giant typography as architecture, translated from poster/editorial references into
+A CONCEPT's own identity (no reference names, copy or stats reused):
+
+- **Poster hero** — enormous image-filled `A CONCEPT` (Anton, background-clip text over
+  the hero film), vertical glass-stripe overlay that drifts in and shifts with the mouse,
+  script *wayanad* accent, statement bottom-left, stacked `LET'S BEGIN / WITH A / CONCEPT.`
+  headline bottom-right, honest stat row (3 disciplines · 8 featured projects · 90 Instagram
+  posts · 3.5k community) and a real-project index row.
+- **Image-letter manifesto** — a giant forest-filled `A` with script *slow living*.
+- **Fog section** — mist/duotone shade with a cropped, faded `WAYANAD` mega-word.
+- **Featured project** — `SEBASTIAN` in giant cream type, script *residence*, liquid-glass
+  fact card and pulsing hotspot dots (breeze / shade / green).
+- **Font effects everywhere** — kinetic letter reveals, image-masked service numerals
+  (01/02/03), animated shade-gradient process numerals and footer mega-word, outlined
+  echo type on page heroes, vertical labels, film grain + vignette + diagonal light beam.
+- Inner heroes (Projects/Services/Studio/Contact/project details) share the same system:
+  image-filled giant title, script accent, glass stripes, corner meta.
+- Fonts: Anton (giant type) + Pinyon Script (accents) + Oswald/Fraunces/Inter, via
+  `next/font`. Dark charcoal default / cream light toggle; reduced-motion and
+  save-data fallbacks preserved; mobile-first with clamp/vw type scaling.
+
 ## Stack
 
 - **Next.js 16** (App Router) + **React 19** + **TypeScript**

@@ -3,7 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, MapPin } from "lucide-react";
-import { Reveal, TiltCard, Magnetic, Instagram } from "@/components/client";
+import { Reveal, TiltCard, Magnetic, Instagram, KineticText, HeroFx } from "@/components/client";
 import { projects } from "@/lib/data";
 
 export function generateStaticParams() { return projects.map((p) => ({ slug: p.slug })); }
@@ -29,11 +29,14 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
   const more = (related.length ? related : projects.filter((x) => x.slug !== p.slug).slice(0, 2));
   return (
     <>
-      <section className="grain relative flex min-h-[92svh] flex-col justify-end overflow-hidden bg-[#0b0b0b] text-[#f3ede2]">
+      <section className="grain vignette relative overflow-hidden bg-[#0b0b0b] text-[#f3ede2]">
+       <HeroFx className="relative flex min-h-[92svh] flex-col justify-end">
         <Image src={p.image} alt={`${p.title} — illustrative architectural imagery`} fill priority quality={90} sizes="100vw" className="object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/15 to-[#0b0b0b]" />
-        <div className="beam absolute inset-0" aria-hidden />
-        <div className="relative mx-auto w-full max-w-7xl px-5 pt-40 pb-14 sm:px-8">
+        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/20 to-[#0b0b0b]" />
+        <div className="glass-stripes opacity-60" aria-hidden />
+        <div className="beam absolute inset-0" aria-hidden
+          style={{ transform: "translateX(calc((var(--mx, .5) - .5) * 50px))", transition: "transform 1s cubic-bezier(.22,1,.36,1)" }} />
+        <div className="relative z-[2] mx-auto w-full max-w-[100rem] px-5 pt-40 pb-14 sm:px-8">
           <Reveal>
             <Link href="/projects" className="liquid inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-medium text-white">
               <ArrowLeft size={15} /> All projects
@@ -43,10 +46,19 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
             <p className="eyebrow mt-8 flex flex-wrap items-center gap-3 text-[#e2c298]">
               {p.category}{p.location && <span className="flex items-center gap-1.5 normal-case tracking-normal"><MapPin size={13} />{p.location}</span>}{p.area && <span>· {p.area}</span>}
             </p>
-            <h1 className="font-display mt-4 max-w-5xl text-5xl leading-[.95] font-medium uppercase sm:text-7xl lg:text-8xl">{p.title}</h1>
-            <p className="font-serif-i mt-5 max-w-2xl text-xl text-white/90 sm:text-2xl">{p.summary}</p>
+            <h1 className="sr-only">{p.title}</h1>
+            <div aria-hidden className="relative mt-4 select-none">
+              <KineticText text={p.title.toUpperCase()} delay={.1}
+                className="font-giant mega text-image-fill block"
+                style={{ ["--fill-img" as string]: `url(${p.image})`, fontSize: `clamp(2.6rem, ${Math.min(15, 150 / Math.max(p.title.length, 1))}vw, 12.5rem)` }} />
+              <span className="font-script absolute right-[2%] -bottom-[.36em] rotate-[-3deg] text-[clamp(2.2rem,6vw,5rem)] leading-none whitespace-nowrap text-[#e2c298] drop-shadow-[0_6px_24px_rgba(0,0,0,.7)]">
+                {p.category.toLowerCase()}
+              </span>
+            </div>
+            <p className="font-serif-i mt-14 max-w-2xl text-xl text-white/90 sm:text-2xl">{p.summary}</p>
           </Reveal>
         </div>
+       </HeroFx>
       </section>
 
       <section className="mx-auto grid max-w-7xl gap-12 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-[1.5fr_1fr]">

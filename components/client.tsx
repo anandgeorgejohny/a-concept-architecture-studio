@@ -489,3 +489,42 @@ export function InstagramStrip() {
     </div>
   );
 }
+
+/* ---------- v2: kinetic letter reveal (letters rise + tracking settles) ---------- */
+export function KineticText({ text, className, style, delay = 0 }: {
+  text: string; className?: string; style?: React.CSSProperties; delay?: number;
+}) {
+  const reduce = useReducedMotion();
+  return (
+    <span className={className} style={style} aria-label={text} role="text">
+      <span aria-hidden className="inline-flex overflow-hidden pb-[.06em] -mb-[.06em]">
+        {text.split("").map((ch, i) => (
+          <motion.span key={i} className="inline-block will-change-transform"
+            initial={reduce ? false : { y: "112%", rotate: 5, opacity: 0 }}
+            whileInView={{ y: "0%", rotate: 0, opacity: 1 }}
+            viewport={{ once: true, margin: "-40px" }}
+            transition={{ duration: .95, delay: delay + i * .045, ease: [.22, 1, .36, 1] }}>
+            {ch === " " ? "\u00A0" : ch}
+          </motion.span>
+        ))}
+      </span>
+    </span>
+  );
+}
+
+/* ---------- v2: mouse-reactive hero FX layer (glass stripes + beam follow) ---------- */
+export function HeroFx({ children, className }: { children: ReactNode; className?: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  return (
+    <div ref={ref} className={className}
+      onMouseMove={(e) => {
+        const el = ref.current;
+        if (!el || !window.matchMedia("(pointer:fine)").matches) return;
+        const r = el.getBoundingClientRect();
+        el.style.setProperty("--mx", String((e.clientX - r.left) / r.width));
+        el.style.setProperty("--my", String((e.clientY - r.top) / r.height));
+      }}>
+      {children}
+    </div>
+  );
+}

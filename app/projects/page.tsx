@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 export default function ProjectsPage() {
   return (
     <>
-      <PageHero eyebrow="Selected work" title="Projects" accent="each begins with A Concept"
+      <PageHero eyebrow="Selected work" title="Projects" accent="each begins with A"
         text="Eight studio projects shared from the hills of Wayanad to Kochi — homes for slow living, interiors with warmth, a retreat in the green, and a workspace for creators. Tap any project for its story, and see the real work on the studio's Instagram."
         image={imagery.heroPoster} alt="Modern home at dusk — illustrative imagery" />
       <section className="mx-auto max-w-7xl px-5 py-16 pb-24 sm:px-8">

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Oswald, Fraunces } from "next/font/google";
+import { Inter, Oswald, Fraunces, Anton, Pinyon_Script } from "next/font/google";
 import Link from "next/link";
 import { Phone, Mail, MapPin, ArrowUpRight } from "lucide-react";
 import { Nav, Preloader, Cursor, MobileCTA, LogoLockup, LogoMark, Instagram } from "@/components/client";
@@ -9,6 +9,8 @@ import "./globals.css";
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 const oswald = Oswald({ subsets: ["latin"], variable: "--font-oswald", display: "swap" });
 const fraunces = Fraunces({ subsets: ["latin"], variable: "--font-fraunces", style: ["italic"], display: "swap" });
+const anton = Anton({ subsets: ["latin"], weight: "400", variable: "--font-anton", display: "swap" });
+const script = Pinyon_Script({ subsets: ["latin"], weight: "400", variable: "--font-script", display: "swap" });
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://a-concept-architecture-studio.vercel.app";
 
@@ -31,7 +33,7 @@ const themeScript = `(function(){try{var t=localStorage.getItem('ac-theme');docu
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-theme="dark" suppressHydrationWarning className={`${inter.variable} ${oswald.variable} ${fraunces.variable}`}>
+    <html lang="en" data-theme="dark" suppressHydrationWarning className={`${inter.variable} ${oswald.variable} ${fraunces.variable} ${anton.variable} ${script.variable}`}>
       <head><script dangerouslySetInnerHTML={{ __html: themeScript }} /></head>
       <body>
         <Preloader />
@@ -78,7 +80,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <Link href="/contact" className="btn-liquid btn-bronze mt-6 !px-5 !py-2.5 text-sm">Start your concept <ArrowUpRight size={15} /></Link>
               </div>
             </div>
-            <div className="mt-14 flex flex-col items-start justify-between gap-3 pt-6 text-xs sm:flex-row sm:items-center" style={{ borderTop: "1px solid var(--line)", color: "var(--faint)" }}>
+            <div aria-hidden className="pointer-events-none mt-16 overflow-hidden text-center select-none">
+              <span className="font-giant mega text-shade block translate-y-[.3em] text-[clamp(3.6rem,16.5vw,15rem)] opacity-30">A CONCEPT</span>
+            </div>
+            <div className="mt-2 flex flex-col items-start justify-between gap-3 pt-6 text-xs sm:flex-row sm:items-center" style={{ borderTop: "1px solid var(--line)", color: "var(--faint)" }}>
               <p>© {new Date().getFullYear()} A CONCEPT Architecture Studio · Founded by {studio.founder}</p>
               <p>Imagery illustrative — replace with studio photography. <Link href="/admin" className="underline-offset-4 hover:underline">Studio login</Link></p>
             </div>

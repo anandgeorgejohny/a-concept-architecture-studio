@@ -88,3 +88,65 @@ select.field option { color: #171512; }
   .marquee-track { animation: none; }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+/* ===== v2 typographic-cinematic system ===== */
+.font-giant { font-family: var(--font-anton), var(--font-oswald), sans-serif; font-weight: 400; }
+.font-script { font-family: var(--font-script), var(--font-fraunces), cursive; font-weight: 400; }
+.mega { line-height: .8; letter-spacing: -.015em; white-space: nowrap; text-transform: uppercase; }
+/* Image-filled letters (Zaha poster / Booking B) — set --fill-img inline */
+.text-image-fill {
+  background-image: var(--fill-img); background-size: cover; background-position: center 38%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+.text-image-fill:hover { background-position: center 62%; }
+.text-image-fill { transition: background-position 1.2s cubic-bezier(.22,1,.36,1); }
+/* Outlined stroke type */
+.text-outline { color: transparent; -webkit-text-fill-color: transparent; -webkit-text-stroke: 1.5px var(--line); }
+.text-outline-cream { color: transparent; -webkit-text-fill-color: transparent; -webkit-text-stroke: 1.5px rgba(243,237,226,.4); }
+.text-outline-bronze { color: transparent; -webkit-text-fill-color: transparent; -webkit-text-stroke: 1.5px var(--bronze); }
+/* Animated shade-gradient type: charcoal -> cream -> bronze -> deep green */
+@keyframes shade-pan { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+.text-shade {
+  background: linear-gradient(100deg, #f3ede2 0%, #e2c298 28%, #c49a6c 48%, #7fae7a 72%, #f3ede2 100%);
+  background-size: 220% 100%; -webkit-background-clip: text; background-clip: text;
+  color: transparent; -webkit-text-fill-color: transparent; animation: shade-pan 9s ease-in-out infinite;
+}
+[data-theme="light"] .text-shade { background-image: linear-gradient(100deg, #171512, #9a6f3f 35%, #3f6b45 65%, #171512); background-size: 220% 100%; }
+/* Vertical glass stripes (Bauvorhaben) — shift with --mx from mouse, drift on load */
+.glass-stripes { position: absolute; inset: 0; pointer-events: none; overflow: hidden;
+  transform: translateX(calc((var(--mx, .5) - .5) * 26px)); transition: transform .9s cubic-bezier(.22,1,.36,1); }
+.glass-stripes::before { content: ""; position: absolute; inset: -4% -12%;
+  background: repeating-linear-gradient(90deg,
+    rgba(243,237,226,.10) 0 54px, rgba(11,11,11,.34) 54px 108px,
+    rgba(196,154,108,.13) 108px 122px, rgba(11,11,11,.10) 122px 196px);
+  backdrop-filter: blur(1.5px) saturate(130%); -webkit-backdrop-filter: blur(1.5px) saturate(130%);
+  animation: stripes-in 1.8s cubic-bezier(.22,1,.36,1) both; }
+@keyframes stripes-in { from { transform: translateX(-7%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+/* Fog / mist + duotone shade (Richwell) */
+.fog { background: linear-gradient(180deg, rgba(243,237,226,.92) 0%, rgba(243,237,226,.55) 34%, rgba(120,128,118,.28) 58%, #0b0b0b 96%); }
+.fog-band { background: linear-gradient(180deg, transparent, rgba(243,237,226,.5) 45%, transparent); filter: blur(2px); }
+.duotone { filter: grayscale(88%) contrast(1.08) brightness(.92); }
+.vignette::before { content:""; position:absolute; inset:0; pointer-events:none; z-index:1;
+  background: radial-gradient(120% 90% at 50% 38%, transparent 55%, rgba(0,0,0,.62) 100%); }
+/* TERRA hotspot dots */
+.hotspot { position: absolute; z-index: 5; height: 44px; width: 44px; margin: -22px 0 0 -22px;
+  display: flex; align-items: center; justify-content: center; border-radius: 999px; }
+.hotspot i { height: 11px; width: 11px; border-radius: 999px; background: #f3ede2;
+  box-shadow: 0 0 0 5px rgba(243,237,226,.25), 0 0 22px rgba(243,237,226,.8); transition: transform .35s; }
+.hotspot::after { content: ""; position: absolute; inset: 9px; border-radius: 999px;
+  border: 1px solid rgba(243,237,226,.65); animation: hotspot-ping 2.6s ease-out infinite; }
+@keyframes hotspot-ping { 0% { transform: scale(.55); opacity: .9; } 80%,100% { transform: scale(1.25); opacity: 0; } }
+.hotspot span { position: absolute; bottom: calc(100% + 2px); left: 50%; transform: translate(-50%, 6px);
+  white-space: nowrap; border-radius: 999px; padding: .45rem .9rem; font-size: .68rem; font-weight: 600;
+  letter-spacing: .18em; text-transform: uppercase; color: #f3ede2; opacity: 0; pointer-events: none;
+  background: rgba(20,19,17,.55); border: 1px solid rgba(243,237,226,.25);
+  backdrop-filter: blur(14px) saturate(160%); transition: opacity .35s, transform .35s; }
+.hotspot:hover span, .hotspot:focus-visible span { opacity: 1; transform: translate(-50%, 0); }
+.hotspot:hover i { transform: scale(1.35); }
+/* Thin-divider stat row */
+.stat-row > * + * { border-left: 1px solid rgba(243,237,226,.22); }
+@media (prefers-reduced-motion: reduce) {
+  .text-shade, .glass-stripes::before, .hotspot::after { animation: none; }
+  .glass-stripes { transform: none; }
+}

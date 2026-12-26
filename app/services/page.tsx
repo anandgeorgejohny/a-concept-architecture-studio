@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function ServicesPage() {
   return (
     <>
-      <PageHero eyebrow="What we do" title="Services" accent="three disciplines, one composition"
+      <PageHero eyebrow="What we do" title="Services" accent="one composition"
         text="Architecture, interior and landscape are not three separate purchases at A CONCEPT — they are one idea, drawn once and carried through every scale, from the roofline to the garden path."
         image={imagery.interior} alt="Warm modern interior — illustrative imagery" />
       <section className="mx-auto max-w-7xl space-y-8 px-5 py-16 sm:px-8 sm:py-20">
@@ -22,7 +22,7 @@ export default function ServicesPage() {
               <div className={`relative min-h-[300px] overflow-hidden lg:min-h-[460px] ${i % 2 ? "lg:order-2" : ""}`}>
                 <Image src={s.image} alt={`${s.title} — illustrative imagery`} fill sizes="(max-width:1024px) 92vw, 48vw" quality={86} className="object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/55 to-transparent" />
-                <span className="font-display absolute bottom-4 left-6 text-7xl font-semibold text-white/25">{s.index}</span>
+                <span aria-hidden className="font-giant mega text-image-fill absolute -bottom-3 left-5 text-[7.5rem] drop-shadow-[0_4px_18px_rgba(0,0,0,.45)]" style={{ ["--fill-img" as string]: `url(${s.image})` }}>{s.index}</span>
                 <span className="vertical-label absolute top-6 right-5 hidden text-[.6rem] font-semibold text-white/70 uppercase sm:block">{s.title}</span>
               </div>
               <div className="flex flex-col justify-center p-7 sm:p-11">
@@ -56,7 +56,7 @@ export default function ServicesPage() {
             {processSteps.map((step, i) => (
               <Reveal key={step.index} delay={i * .08}>
                 <div className="liquid h-full rounded-3xl p-6 transition-transform duration-500 hover:-translate-y-2">
-                  <p className="font-display relative z-10 text-4xl font-semibold" style={{ color: "transparent", WebkitTextStroke: "1.2px var(--bronze)" }}>{step.index}</p>
+                  <p aria-hidden className="font-giant mega text-shade relative z-10 text-6xl">{step.index}</p>
                   <h3 className="font-display relative z-10 mt-4 text-lg tracking-wide uppercase">{step.title}</h3>
                   <p className="relative z-10 mt-2 text-sm leading-relaxed" style={{ color: "var(--muted)" }}>{step.text}</p>
                 </div>
