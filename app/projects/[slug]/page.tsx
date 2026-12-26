@@ -29,9 +29,9 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
   const more = (related.length ? related : projects.filter((x) => x.slug !== p.slug).slice(0, 2));
   return (
     <>
-      <section className="grain vignette relative overflow-hidden bg-[#0b0b0b] text-[#f3ede2]">
+      <section className="vignette relative overflow-hidden bg-[#0b0b0b] text-[#f3ede2]">
        <HeroFx className="relative flex min-h-[92svh] flex-col justify-end">
-        <Image data-hero-bg src={p.image} alt={`${p.title} — illustrative architectural imagery`} fill priority quality={90} sizes="100vw" className="object-cover" />
+        <Image data-hero-bg src={p.image} alt={`${p.title} — illustrative architectural imagery`} fill priority quality={85} sizes="100vw" className="object-cover" />
         <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/20 to-[#0b0b0b]" />
         <div className="glass-stripes opacity-60" aria-hidden />
         <div className="beam absolute inset-0" aria-hidden
@@ -71,7 +71,7 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
           <div className="mt-10 grid gap-4 sm:grid-cols-3">
             {p.gallery.map((g, i) => (
               <div key={g} className={`relative overflow-hidden rounded-3xl ${i === 0 ? "aspect-[4/5] sm:translate-y-6" : "aspect-[4/5]"}`}>
-                <Image src={g} alt={`${p.title} atmosphere ${i + 1} — illustrative imagery`} fill sizes="(max-width:640px) 92vw, 30vw" quality={82} data-parallax className="object-cover" />
+                <Image src={g} alt={`${p.title} atmosphere ${i + 1} — illustrative imagery`} fill sizes="(max-width:640px) 92vw, 30vw" quality={82} className="object-cover" />
               </div>
             ))}
           </div>

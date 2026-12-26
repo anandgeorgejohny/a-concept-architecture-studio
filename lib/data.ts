@@ -14,11 +14,11 @@ export const studio = {
   base: "Wayanad, Kerala, India",
 };
 
-const img = (id: string, w = 1800) =>
+const img = (id: string, w = 1400) =>
   `https://images.unsplash.com/photo-${id}?w=${w}&q=85&auto=format&fit=crop`;
 
 export const imagery = {
-  heroPoster: img("1613490493576-7fde63acd811", 2400),
+  heroPoster: img("1613490493576-7fde63acd811", 1920),
   heroVideoDesktop:
     "https://videos.pexels.com/video-files/7578541/7578541-hd_1920_1080_30fps.mp4",
   heroVideoMobile:

@@ -8,9 +8,9 @@ export function PageHero({ eyebrow, title, accent, text, image, alt }: {
 }) {
   const words = title.toUpperCase();
   return (
-    <section className="grain vignette relative overflow-hidden bg-[#0b0b0b] text-[#f3ede2]">
+    <section className="vignette relative overflow-hidden bg-[#0b0b0b] text-[#f3ede2]">
       <HeroFx className="relative">
-        <Image data-hero-bg src={image} alt={alt} fill priority quality={88} sizes="100vw" className="object-cover opacity-60" />
+        <Image data-hero-bg src={image} alt={alt} fill priority quality={85} sizes="100vw" className="object-cover opacity-60" />
         <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/35 to-[#0b0b0b]" />
         <div className="glass-stripes opacity-70" aria-hidden />
         <div className="beam absolute inset-0" aria-hidden

@@ -22,16 +22,15 @@ export function SmoothScroll() {
     if (reduced()) return;
     gsap.registerPlugin(ScrollTrigger);
     const lenis = new Lenis({
-      duration: 1.25,
-      easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      lerp: 0.09,
       smoothWheel: true,
       wheelMultiplier: 1,
-      touchMultiplier: 1.5,
+      touchMultiplier: 1,
+      syncTouch: false,
     });
     lenis.on("scroll", ScrollTrigger.update);
     const raf = (time: number) => lenis.raf(time * 1000);
     gsap.ticker.add(raf);
-    gsap.ticker.lagSmoothing(0);
     (window as unknown as { __lenis?: Lenis }).__lenis = lenis;
 
     const onClick = (e: MouseEvent) => {
@@ -42,7 +41,7 @@ export function SmoothScroll() {
       const el = document.querySelector(id);
       if (!el) return;
       e.preventDefault();
-      lenis.scrollTo(el as HTMLElement, { offset: -90, duration: 1.4 });
+      lenis.scrollTo(el as HTMLElement, { offset: -90, duration: 1.1 });
     };
     document.addEventListener("click", onClick);
     return () => {
@@ -61,39 +60,48 @@ export function SmoothScroll() {
         const amt = parseFloat(el.dataset.scrubX || "-10");
         gsap.fromTo(el, { xPercent: -amt / 2 }, {
           xPercent: amt / 2, ease: "none",
-          scrollTrigger: { trigger: el.closest("section") || el, start: "top bottom", end: "bottom top", scrub: 1 },
+          scrollTrigger: { trigger: el.closest("section") || el, start: "top bottom", end: "bottom top", scrub: 0.6 },
         });
       });
       gsap.utils.toArray<HTMLElement>("[data-parallax]").forEach((el) => {
-        gsap.fromTo(el, { yPercent: -9, scale: 1.18 }, {
+        gsap.fromTo(el, { yPercent: -6, scale: 1.14 }, {
           yPercent: 9, scale: 1.18, ease: "none",
-          scrollTrigger: { trigger: el.closest("section") || el.parentElement || el, start: "top bottom", end: "bottom top", scrub: 1 },
+          scrollTrigger: { trigger: el.closest("section") || el.parentElement || el, start: "top bottom", end: "bottom top", scrub: 0.6 },
         });
       });
       gsap.utils.toArray<HTMLElement>("[data-hero-bg]").forEach((el) => {
         gsap.fromTo(el, { yPercent: 0, scale: 1.12 }, {
           yPercent: 16, scale: 1.22, ease: "none",
-          scrollTrigger: { trigger: el.closest("section") || el, start: "top top", end: "bottom top", scrub: 1 },
+          scrollTrigger: { trigger: el.closest("section") || el, start: "top top", end: "bottom top", scrub: 0.6 },
         });
       });
       gsap.utils.toArray<HTMLElement>("[data-float-scrub]").forEach((el) => {
         gsap.fromTo(el, { yPercent: 30 }, {
           yPercent: -30, ease: "none",
-          scrollTrigger: { trigger: el.closest("section") || el, start: "top bottom", end: "bottom top", scrub: 1 },
+          scrollTrigger: { trigger: el.closest("section") || el, start: "top bottom", end: "bottom top", scrub: 0.6 },
         });
+      });
+      gsap.utils.toArray<HTMLElement>("[data-zoom-scene]").forEach((el) => {
+        gsap.fromTo(el, { scale: 0.93, y: 40 }, {
+          scale: 1, y: 0, ease: "none",
+          scrollTrigger: { trigger: el, start: "top bottom", end: "top 18%", scrub: 0.6 },
+        });
+        const img = el.querySelector("img");
+        if (img) gsap.fromTo(img, { scale: 1.16 }, { scale: 1.03, ease: "none",
+          scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: 0.6 } });
       });
       const footerMega = document.querySelector<HTMLElement>("[data-footer-mega]");
       if (footerMega) {
         gsap.fromTo(footerMega, { yPercent: 46, opacity: 0.08 }, {
           yPercent: 18, opacity: 0.34, ease: "none",
-          scrollTrigger: { trigger: footerMega, start: "top bottom", end: "bottom bottom", scrub: 1 },
+          scrollTrigger: { trigger: footerMega, start: "top bottom", end: "bottom bottom", scrub: 0.6 },
         });
       }
       const beam = document.querySelector<HTMLElement>("[data-beam-progress]");
       if (beam) {
         gsap.fromTo(beam, { scaleX: 0 }, {
           scaleX: 1, ease: "none",
-          scrollTrigger: { trigger: document.body, start: "top top", end: "bottom bottom", scrub: 0.4 },
+          scrollTrigger: { trigger: document.body, start: "top top", end: "bottom bottom", scrub: 0.5 },
         });
       }
     });
@@ -116,27 +124,12 @@ export function ScrollProgress() {
   );
 }
 
-/* ---------- Marquee whose speed reacts to scroll velocity ---------- */
+/* ---------- CSS-only marquee (compositor transform, zero JS per frame) ---------- */
 export function VelocityMarquee() {
-  const track = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    if (reduced() || !track.current) return;
-    gsap.registerPlugin(ScrollTrigger);
-    const loop = gsap.to(track.current, { xPercent: -50, ease: "none", duration: 26, repeat: -1 });
-    const st = ScrollTrigger.create({
-      start: 0, end: "max",
-      onUpdate: (self) => {
-        const v = gsap.utils.clamp(1, 5, 1 + Math.abs(self.getVelocity()) / 900);
-        gsap.to(loop, { timeScale: v, duration: 0.35, overwrite: true,
-          onComplete: () => gsap.to(loop, { timeScale: 1, duration: 1.2 }) });
-      },
-    });
-    return () => { st.kill(); loop.kill(); };
-  }, []);
   const words = ["Architecture", "Interior", "Landscape", "Wayanad", "Slow Living", "Begin with A"];
   return (
     <div className="overflow-hidden py-5" style={{ borderBlock: "1px solid var(--line)", background: "var(--bg2)" }} aria-hidden>
-      <div ref={track} className="flex w-max items-center gap-8 pr-8 will-change-transform">
+      <div className="marquee-track flex w-max items-center gap-8 pr-8">
         {[0, 1].map((n) => (
           <div key={n} className="flex items-center gap-8">
             {words.map((w) => (
@@ -161,7 +154,7 @@ export function ScrubWords({ text, className }: { text: string; className?: stri
     const words = ref.current.querySelectorAll(".scrub-word");
     const tween = gsap.to(words, {
       opacity: 1, stagger: 0.05, ease: "none",
-      scrollTrigger: { trigger: ref.current, start: "top 82%", end: "bottom 42%", scrub: 1 },
+      scrollTrigger: { trigger: ref.current, start: "top 82%", end: "bottom 42%", scrub: 0.6 },
     });
     return () => { tween.scrollTrigger?.kill(); tween.kill(); };
   }, []);
@@ -189,7 +182,7 @@ export function HorizontalProjects({ heading }: { heading: ReactNode }) {
         x: () => -amount(), ease: "none",
         scrollTrigger: {
           trigger: section.current, start: "top top", end: () => `+=${amount()}`,
-          pin: true, scrub: 1, anticipatePin: 1, invalidateOnRefresh: true,
+          pin: true, pinType: "transform", scrub: 0.6, anticipatePin: 1, invalidateOnRefresh: true,
           onUpdate: (self) => { if (bar.current) bar.current.style.transform = `scaleX(${self.progress})`; },
         },
       });

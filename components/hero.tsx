@@ -24,12 +24,12 @@ export function HomeHero() {
       if (reduce) return;
       /* Slow Ken Burns on the film (inner layer; scrub zooms the outer) */
       gsap.fromTo(q("[data-ken]"), { scale: 1.06 }, {
-        scale: 1.18, duration: 20, ease: "sine.inOut", yoyo: true, repeat: -1,
+        scale: 1.12, duration: 24, ease: "sine.inOut", yoyo: true, repeat: -1,
       });
       /* Intro — waits for the first-visit preloader */
       const firstVisit = !sessionStorage.getItem("ac-hero-seen");
       sessionStorage.setItem("ac-hero-seen", "1");
-      const tl = gsap.timeline({ delay: firstVisit ? 1.85 : 0.15, defaults: { ease: "power4.out" } });
+      const tl = gsap.timeline({ delay: firstVisit ? 1.15 : 0.1, defaults: { ease: "power4.out" } });
       tl.fromTo(q("[data-hero-bgwrap]"), { scale: 1.22 }, { scale: 1.08, duration: 2.2, ease: "power3.out" }, 0)
         .fromTo(q("[data-hero-meta]"), { y: -24, opacity: 0 }, { y: 0, opacity: 1, duration: 1, stagger: 0.12 }, 0.2)
         .fromTo(q("[data-hero-a]"), { yPercent: 34, opacity: 0, rotate: 2 }, { yPercent: 0, opacity: 1, rotate: 0, duration: 1.5 }, 0.25)
@@ -44,12 +44,12 @@ export function HomeHero() {
       mm.add("(min-width: 768px)", () => {
         const st = gsap.timeline({
           scrollTrigger: {
-            trigger: root.current, start: "top top", end: "+=90%",
-            pin: true, scrub: 1, anticipatePin: 1,
+            trigger: root.current, start: "top top", end: "+=55%",
+            pin: true, pinType: "transform", scrub: 0.6, anticipatePin: 1,
           },
         });
         st.to(q("[data-hero-bgwrap]"), { scale: 1.34, yPercent: 7, ease: "none" }, 0)
-          .to(q("[data-hero-letters]"), { scale: 1.3, yPercent: -9, opacity: 0.12, filter: "blur(7px)", ease: "none" }, 0)
+          .to(q("[data-hero-letters]"), { scale: 1.22, yPercent: -7, opacity: 0.15, ease: "none" }, 0)
           .to(q("[data-hero-ring]"), { scale: 1.55, rotate: 22, opacity: 0.25, ease: "none" }, 0)
           .to(q("[data-hero-script]"), { xPercent: 46, opacity: 0, ease: "none" }, 0)
           .to(q("[data-hero-card]"), { y: 110, opacity: 0, ease: "none" }, 0)
@@ -61,12 +61,12 @@ export function HomeHero() {
       mm.add("(max-width: 767px)", () => {
         const st = gsap.timeline({
           scrollTrigger: {
-            trigger: root.current, start: "top top", end: "+=55%",
-            pin: true, scrub: 1, anticipatePin: 1,
+            trigger: root.current, start: "top top", end: "+=35%",
+            pin: true, pinType: "transform", scrub: 0.6, anticipatePin: 1,
           },
         });
         st.to(q("[data-hero-bgwrap]"), { scale: 1.28, yPercent: 6, ease: "none" }, 0)
-          .to(q("[data-hero-letters]"), { scale: 1.2, yPercent: -8, opacity: 0.15, filter: "blur(5px)", ease: "none" }, 0)
+          .to(q("[data-hero-letters]"), { scale: 1.16, yPercent: -6, opacity: 0.2, ease: "none" }, 0)
           .to(q("[data-hero-card]"), { y: 80, opacity: 0, ease: "none" }, 0)
           .to(q("[data-hero-side]"), { y: 60, opacity: 0, ease: "none" }, 0)
           .fromTo(q("[data-hero-fog]"), { opacity: 0.25, yPercent: 34 }, { opacity: 1, yPercent: 0, ease: "none" }, 0);
@@ -76,9 +76,7 @@ export function HomeHero() {
       /* Mouse parallax depth — lerped via quickTo */
       if (window.matchMedia("(pointer:fine)").matches) {
         const layers: [string, number][] = [
-          ["[data-hero-bgwrap]", -14], ["[data-hero-letters]", 18],
-          ["[data-hero-ring]", 34], ["[data-hero-script]", 46],
-          ["[data-hero-card]", 10], ["[data-hero-beam]", 60],
+          ["[data-hero-bgwrap]", -10], ["[data-hero-letters]", 14],
         ];
         const setters = layers.map(([sel, f]) => {
           const el = root.current!.querySelector(sel);
@@ -101,10 +99,10 @@ export function HomeHero() {
   }, []);
 
   return (
-    <section ref={root} className="grain vignette relative overflow-hidden bg-[#0b0b0b] text-[#f3ede2]">
+    <section ref={root} className="vignette relative overflow-hidden bg-[#0b0b0b] text-[#f3ede2]">
       <div className="relative flex min-h-[100svh] flex-col overflow-hidden">
         {/* Film background */}
-        <div data-hero-bgwrap className="absolute inset-0 will-change-transform">
+        <div data-hero-bgwrap className="absolute inset-0">
           <div data-ken className="kenburns absolute inset-0" style={{ filter: "brightness(.68) saturate(.82) contrast(1.06)" }}>
             <HeroVideo />
           </div>
@@ -128,7 +126,7 @@ export function HomeHero() {
         {/* Giant glass typography */}
         <div className="relative z-[3] flex flex-1 flex-col justify-center px-2 pt-4 sm:px-4">
           <h1 className="sr-only">A CONCEPT Architecture Studio — Let&apos;s begin with A Concept!</h1>
-          <div data-hero-letters aria-hidden className="relative text-center select-none will-change-transform">
+          <div data-hero-letters aria-hidden className="relative text-center select-none">
             <span data-hero-a className="block">
               <GlassWord text="A CONCEPT" img={imagery.heroPoster}
                 className="text-[18vw] lg:text-[16.8vw]" />
@@ -140,6 +138,10 @@ export function HomeHero() {
           </div>
         </div>
 
+        <div className="relative z-[3] flex flex-wrap items-center justify-center gap-2 px-5 pb-2" aria-hidden>
+          <span className="chip">Architecture</span><span className="chip">Interior</span><span className="chip">Landscape</span>
+          <span className="chip hidden sm:inline-flex">01 — 03 · Wayanad</span>
+        </div>
         {/* Hotspots (TERRA) */}
         <button type="button" data-hero-hotspot className="hotspot hidden lg:flex" style={{ left: "11%", top: "58%" }} aria-label="Planned for cross-breeze">
           <i /><span>Breeze first</span>

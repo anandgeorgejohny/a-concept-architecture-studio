@@ -46,13 +46,13 @@ export function Preloader() {
   useEffect(() => {
     if (reduce || sessionStorage.getItem("ac-seen")) { setGone(true); return; }
     sessionStorage.setItem("ac-seen", "1");
-    const t = setTimeout(() => setGone(true), 1750);
+    const t = setTimeout(() => setGone(true), 1050);
     return () => clearTimeout(t);
   }, [reduce]);
   return (
     <AnimatePresence>
       {!gone && (
-        <motion.div exit={{ y: "-100%" }} transition={{ duration: .8, ease: [.76, 0, .24, 1] }}
+        <motion.div exit={{ y: "-100%" }} transition={{ duration: .6, ease: [.76, 0, .24, 1] }}
           className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#0b0b0b] text-[#f3ede2]">
           <svg width="120" height="120" viewBox="0 0 100 100" aria-hidden>
             <motion.rect x="14" y="14" width="72" height="72" fill="none" stroke="#F3EDE2" strokeWidth="1.5"
@@ -87,7 +87,8 @@ export function Cursor() {
       x = e.clientX; y = e.clientY;
       if (dot.current) dot.current.style.transform = `translate(${x}px,${y}px) translate(-50%,-50%)`;
       const t = (e.target as HTMLElement).closest<HTMLElement>("[data-cursor]");
-      setLabel(t?.dataset.cursor || "");
+      const next = t?.dataset.cursor || "";
+      setLabel((prev) => (prev === next ? prev : next));
     };
     const loop = () => {
       rx += (x - rx) * .16; ry += (y - ry) * .16;
@@ -102,7 +103,7 @@ export function Cursor() {
     <div aria-hidden className="pointer-events-none fixed inset-0 z-[90] hidden md:block">
       <div ref={dot} className="absolute h-1.5 w-1.5 rounded-full" style={{ background: "var(--bronze)" }} />
       <div ref={ring} className={`absolute flex items-center justify-center rounded-full border transition-[width,height,background] duration-300 ${label ? "h-20 w-20" : "h-9 w-9"}`}
-        style={{ borderColor: "var(--bronze)", background: label ? "rgba(11,11,11,.45)" : "transparent", backdropFilter: label ? "blur(4px)" : "none" }}>
+        style={{ borderColor: "var(--bronze)", background: label ? "rgba(11,11,11,.55)" : "transparent" }}>
         {label && <span className="text-[.6rem] font-semibold tracking-[.25em] text-[#f3ede2] uppercase">{label}</span>}
       </div>
     </div>
@@ -225,11 +226,16 @@ export function TiltCard({ project, tall = false, fill = false }: { project: Pro
       style={{ boxShadow: "var(--shadow)" }}
       onMouseMove={(e) => {
         const el = ref.current; if (!el || reduce || !window.matchMedia("(pointer:fine)").matches) return;
+        if ((el as unknown as { _raf?: number })._raf) return;
+        const cx = e.clientX, cy = e.clientY;
+        (el as unknown as { _raf?: number })._raf = requestAnimationFrame(() => {
+        (el as unknown as { _raf?: number })._raf = 0;
         const r = el.getBoundingClientRect();
-        const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+        const px = (cx - r.left) / r.width, py = (cy - r.top) / r.height;
         el.style.transform = `perspective(1100px) rotateX(${(0.5 - py) * 9}deg) rotateY(${(px - 0.5) * 11}deg) scale(1.015)`;
         el.style.setProperty("--mx", `${px * 100}%`); el.style.setProperty("--my", `${py * 100}%`);
-        const img = el.querySelector("img"); if (img) img.style.transform = `scale(1.12) translate(${(px - .5) * -14}px, ${(py - .5) * -14}px)`;
+        const img = el.querySelector("img"); if (img) img.style.transform = `scale(1.1) translate(${(px - .5) * -10}px, ${(py - .5) * -10}px)`;
+        });
       }}
       onMouseLeave={() => {
         const el = ref.current; if (!el) return;
@@ -288,23 +294,32 @@ export function ProjectCarousel() {
 export function Counter({ value, suffix = "", decimals = 0 }: { value: number; suffix?: string; decimals?: number }) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true });
-  const [n, setN] = useState(0);
   useEffect(() => {
-    if (!inView) return;
-    const start = performance.now();
+    if (!inView || !ref.current) return;
+    const start = performance.now(); let raf = 0;
     const tick = (t: number) => {
-      const p = Math.min(1, (t - start) / 1600);
-      setN(value * (1 - Math.pow(1 - p, 3)));
-      if (p < 1) requestAnimationFrame(tick);
+      const p = Math.min(1, (t - start) / 1400);
+      if (ref.current) ref.current.textContent = `${(value * (1 - Math.pow(1 - p, 3))).toFixed(decimals)}${suffix}`;
+      if (p < 1) raf = requestAnimationFrame(tick);
     };
-    requestAnimationFrame(tick);
-  }, [inView, value]);
-  return <span ref={ref}>{n.toFixed(decimals)}{suffix}</span>;
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [inView, value, decimals, suffix]);
+  return <span ref={ref}>0{suffix}</span>;
 }
 
 /* ---------- Hero video with data/reduced-motion awareness ---------- */
 export function HeroVideo() {
   const [src, setSrc] = useState<string | null>(null);
+  const vid = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    const v = vid.current; if (!v || !src) return;
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) v.play().catch(() => {}); else v.pause();
+    }, { threshold: 0.08 });
+    io.observe(v);
+    return () => io.disconnect();
+  }, [src]);
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const conn = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
@@ -314,10 +329,10 @@ export function HeroVideo() {
   return (
     <>
       <Image src={imagery.heroPoster} alt="Modern tropical home at dusk surrounded by greenery — illustrative imagery"
-        fill priority quality={90} sizes="100vw" className="object-cover" />
+        fill priority quality={82} sizes="100vw" className="object-cover" />
       {src && (
-        <video key={src} className="absolute inset-0 h-full w-full object-cover" autoPlay muted loop playsInline
-          poster={imagery.heroPoster} aria-hidden>
+        <video ref={vid} key={src} className="absolute inset-0 h-full w-full object-cover" autoPlay muted loop playsInline
+          preload="metadata" poster={imagery.heroPoster} aria-hidden>
           <source src={src} type="video/mp4" />
         </video>
       )}
@@ -499,7 +514,7 @@ export function KineticText({ text, className, style, delay = 0 }: {
     <span className={className} style={style} aria-label={text} role="text">
       <span aria-hidden className="inline-flex overflow-hidden pb-[.06em] -mb-[.06em]">
         {text.split("").map((ch, i) => (
-          <motion.span key={i} className="inline-block will-change-transform"
+          <motion.span key={i} className="inline-block"
             initial={reduce ? false : { y: "112%", rotate: 5, opacity: 0 }}
             whileInView={{ y: "0%", rotate: 0, opacity: 1 }}
             viewport={{ once: true, margin: "-40px" }}
@@ -541,5 +556,34 @@ export function GlassWord({ text, img, className, style }: {
       <span className="gw gw-edge" aria-hidden>{text}</span>
       <span className="gw gw-shine" aria-hidden>{text}</span>
     </span>
+  );
+}
+
+/* ---------- v4 FORMA editorial project card ---------- */
+export function EditorialCard({ project, index }: { project: Project; index: number }) {
+  return (
+    <Link href={`/projects/${project.slug}`} className="group block" data-cursor="View">
+      <div className="relative aspect-[4/5] overflow-hidden rounded-[1.4rem] bg-[#111]">
+        <Image src={project.image} alt={`${project.title} — illustrative architectural imagery`} fill
+          sizes="(max-width:768px) 92vw, (max-width:1200px) 46vw, 32vw" quality={82}
+          className="editorial-img object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
+        <span className="chip absolute bottom-4 left-4">{project.category}</span>
+      </div>
+      <div className="flex items-start justify-between gap-4 pt-5">
+        <div>
+          <p className="text-[.65rem] font-semibold tracking-[.3em] uppercase" style={{ color: "var(--bronze)" }}>
+            {String(index + 1).padStart(2, "0")}{project.location ? ` — ${project.location}` : ""}
+          </p>
+          <h3 className="font-display mt-2 text-2xl font-medium tracking-wide uppercase sm:text-[1.7rem]">{project.title}</h3>
+          <p className="mt-1.5 line-clamp-2 max-w-sm text-sm leading-relaxed" style={{ color: "var(--muted)" }}>{project.summary}</p>
+        </div>
+        <span className="mt-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border transition group-hover:rotate-45"
+          style={{ borderColor: "var(--line)" }} aria-hidden><ArrowUpRight size={17} /></span>
+      </div>
+      <span className="mt-3 inline-flex items-center gap-2 text-[.7rem] font-semibold tracking-[.26em] uppercase" style={{ color: "var(--bronze)" }}>
+        View project <ArrowRight size={14} className="transition group-hover:translate-x-1" />
+      </span>
+    </Link>
   );
 }

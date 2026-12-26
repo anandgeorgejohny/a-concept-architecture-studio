@@ -135,3 +135,7 @@ npm run build && npm start   # production
 - Email: **aconceptcareer@gmail.com**
 - Instagram: **@a_concept_studio_** · Founder: **Ar. Amal Benny** (@ar.amal_benny)
 - Base: Wayanad, Kerala, India
+
+
+## v4 cinematic-smooth
+More cinematic scenes (glass hero film, featured zoom-to-full-bleed, horizontal filmstrip, fog scene, hover-swap services, full-bleed CTA) with engineered smoothness: native-feeling Lenis (lerp .09, syncTouch off), short pins, scrub .6, transform/opacity-only scroll effects, CSS marquee, video pause offscreen + preload metadata, reduced backdrop-blur/grain/shine repaints, FORMA editorial selected-work grid, EcoDream glass chips.

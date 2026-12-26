@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, ArrowUpRight, ArrowDown, Compass, Leaf, Wind, Sun } from "lucide-react";
-import { Reveal, TiltCard, Counter, Magnetic, EnquiryForm, InstagramStrip, LogoMark, Instagram, KineticText, GlassWord } from "@/components/client";
+import { Reveal, EditorialCard, Counter, Magnetic, EnquiryForm, InstagramStrip, LogoMark, Instagram, KineticText, GlassWord } from "@/components/client";
 import { HomeHero, HeroBand } from "@/components/hero";
 import { VelocityMarquee, ScrubWords, HorizontalProjects } from "@/components/motion";
 import { studio, projects, services, processSteps, stats, imagery } from "@/lib/data";
@@ -75,10 +75,10 @@ export default function Home() {
             <Link href="/projects" className="btn-liquid">All {projects.length} projects <ArrowRight size={16} /></Link>
           </div>
         </Reveal>
-        <div className="grid gap-6 md:grid-cols-3">
+        <div className="grid gap-x-8 gap-y-14 md:grid-cols-3">
           {featured.map((p, i) => (
-            <Reveal key={p.slug} delay={i * .1} className={i === 1 ? "md:translate-y-10" : ""}>
-              <TiltCard project={p} tall />
+            <Reveal key={p.slug} delay={i * .08}>
+              <EditorialCard project={p} index={i} />
             </Reveal>
           ))}
         </div>
@@ -96,7 +96,7 @@ export default function Home() {
       {/* ============ FOG — Richwell mist section ============ */}
       <section className="relative overflow-hidden bg-[#0b0b0b] text-[#f3ede2]">
         <div className="absolute inset-0">
-          <Image data-parallax src={imagery.forest} alt="Mist over the green hills of Wayanad — illustrative imagery" fill sizes="100vw" quality={85} className="duotone object-cover" />
+          <Image data-parallax src={imagery.forest} alt="Mist over the green hills of Wayanad — illustrative imagery" fill sizes="100vw" quality={82} className="duotone object-cover" />
         </div>
         <div className="fog absolute inset-0" aria-hidden />
         <div className="fog-band absolute inset-x-0 top-[38%] h-40" aria-hidden />
@@ -122,8 +122,8 @@ export default function Home() {
       </section>
 
       {/* ============ FEATURED — TERRA-style giant type + script + glass card + hotspots ============ */}
-      <section className="grain vignette relative overflow-hidden bg-[#0b0b0b] text-[#f3ede2]">
-        <Image data-parallax src={sebastian.image} alt="Sebastian Residence setting — illustrative imagery" fill sizes="100vw" quality={88} className="object-cover" />
+      <section className="vignette relative overflow-hidden bg-[#0b0b0b] text-[#f3ede2]">
+        <div data-zoom-scene className="scene-frame absolute inset-0"><Image src={sebastian.image} alt="Sebastian Residence setting — illustrative imagery" fill sizes="100vw" quality={85} className="object-cover" /></div>
         <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/20 to-black/80" />
         <div className="glass-stripes opacity-60" aria-hidden />
         <button type="button" className="hotspot hidden sm:flex" style={{ left: "24%", top: "42%" }} aria-label="Planned for cross-breeze">
@@ -190,7 +190,8 @@ export default function Home() {
               <Link href={`/services#${s.slug}`} data-cursor="Explore" className="neu group block overflow-hidden rounded-[1.8rem]">
                 <div className="relative aspect-[16/10] overflow-hidden">
                   <Image src={s.image} alt={`${s.title} — illustrative imagery`} fill sizes="(max-width:1024px) 92vw, 32vw" quality={85}
-                    data-parallax className="object-cover" />
+                    className="object-cover" />
+                  <Image src={i === 0 ? imagery.interior : i === 1 ? imagery.landscape : imagery.forest} alt="" aria-hidden fill sizes="(max-width:1024px) 92vw, 32vw" quality={80} className="hover-swap object-cover" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
                   <span aria-hidden className="font-giant mega text-image-fill absolute -bottom-2 left-4 text-8xl drop-shadow-[0_4px_18px_rgba(0,0,0,.45)]"
                     style={{ ["--fill-img" as string]: `url(${s.image})` }}>{s.index}</span>
@@ -237,7 +238,7 @@ export default function Home() {
           <Reveal>
             <div className="relative">
               <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem]" style={{ boxShadow: "var(--shadow)" }}>
-                <Image data-parallax src={imagery.studioDesk} alt="The studio at work — illustrative imagery" fill sizes="(max-width:1024px) 92vw, 42vw" quality={85} className="object-cover" />
+                <Image src={imagery.studioDesk} alt="The studio at work — illustrative imagery" fill sizes="(max-width:1024px) 92vw, 42vw" quality={85} className="object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
                 <div className="absolute bottom-0 left-0 p-6 text-[#f3ede2]">
                   <p className="eyebrow text-[#e2c298]">Founder</p>
@@ -290,7 +291,9 @@ export default function Home() {
       </section>
 
       {/* ============ ENQUIRY CTA ============ */}
-      <section className="relative overflow-hidden py-20 sm:py-28" style={{ background: "var(--bg2)" }}>
+      <section className="relative overflow-hidden bg-[#0b0b0b] py-20 text-[#f3ede2] sm:py-28">
+        <Image src={imagery.architecture} alt="" aria-hidden fill sizes="100vw" quality={82} className="object-cover opacity-45" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/55 to-black/90" aria-hidden />
         <div aria-hidden data-scrub-x="10" className="font-giant mega pointer-events-none absolute -bottom-10 left-0 text-[24vw] select-none lg:text-[19rem]"
           style={{ opacity: .16 }}><span className="text-shade">BEGIN</span></div>
         <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-2">
@@ -299,7 +302,7 @@ export default function Home() {
             <h2 className="font-display mt-4 text-5xl leading-[.95] font-medium uppercase sm:text-7xl">
               Let&apos;s begin<br /><span className="font-serif-i normal-case" style={{ color: "var(--bronze2)" }}>with A Concept</span>
             </h2>
-            <p className="mt-6 max-w-md leading-relaxed" style={{ color: "var(--muted)" }}>
+            <p className="mt-6 max-w-md leading-relaxed text-white/75">
               Tell us about the home, interior or garden you are dreaming of. The studio reads every
               enquiry personally — or reach us instantly on WhatsApp at {studio.phoneDisplay}.
             </p>

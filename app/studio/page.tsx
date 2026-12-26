@@ -19,7 +19,7 @@ export default function StudioPage() {
         <div className="grid items-center gap-12 lg:grid-cols-2">
           <Reveal>
             <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem]" style={{ boxShadow: "var(--shadow)" }}>
-              <Image src={imagery.studioDesk} alt="Studio workspace — illustrative imagery" fill sizes="(max-width:1024px) 92vw, 46vw" quality={86} className="object-cover" />
+              <Image src={imagery.studioDesk} alt="Studio workspace — illustrative imagery" fill sizes="(max-width:1024px) 92vw, 46vw" quality={82} className="object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
               <div className="absolute bottom-0 left-0 p-7 text-[#f3ede2]">
                 <p className="eyebrow text-[#e2c298]">Founder &amp; Principal Architect</p>

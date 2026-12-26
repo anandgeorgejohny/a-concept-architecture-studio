@@ -20,7 +20,7 @@ export default function ServicesPage() {
           <Reveal key={s.slug}>
             <article id={s.slug} className="neu grid overflow-hidden rounded-[2rem] lg:grid-cols-2">
               <div className={`relative min-h-[300px] overflow-hidden lg:min-h-[460px] ${i % 2 ? "lg:order-2" : ""}`}>
-                <Image src={s.image} alt={`${s.title} — illustrative imagery`} fill sizes="(max-width:1024px) 92vw, 48vw" quality={86} className="object-cover" />
+                <Image src={s.image} alt={`${s.title} — illustrative imagery`} fill sizes="(max-width:1024px) 92vw, 48vw" quality={82} className="object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/55 to-transparent" />
                 <span aria-hidden className="font-giant mega text-image-fill absolute -bottom-3 left-5 text-[7.5rem] drop-shadow-[0_4px_18px_rgba(0,0,0,.45)]" style={{ ["--fill-img" as string]: `url(${s.image})` }}>{s.index}</span>
                 <span className="vertical-label absolute top-6 right-5 hidden text-[.6rem] font-semibold text-white/70 uppercase sm:block">{s.title}</span>
