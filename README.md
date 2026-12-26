@@ -9,6 +9,28 @@ around the studio's diagonal-A logo mark, liquid-glass navigation and buttons, 3
 spotlight project tiles, a drag carousel, animated cursor, theme toggle, and a working
 enquiry backend with a protected studio inbox.
 
+## v3 — glass hero + smooth-scroll animation system
+
+- **Hero redesigned** — full-viewport film (Ken Burns, dark cinematic grade, fog base)
+  with giant frosted-glass `A CONCEPT` letterforms (layered blurred-image glyph fill +
+  translucent cream/bronze fill + specular stroke edge + animated shine sweep), a real
+  backdrop-blur glass ring cropped at the right edge, script *wayanad*, liquid-glass
+  Sebastian Residence fact card, hotspot dots, corner meta, and a black poster band below
+  (statement, stacked `LET'S BEGIN WITH A CONCEPT.`, honest stats, real project index).
+- **Mouse parallax depth** — background, glass letters, ring, script, card and light beam
+  move at different lerped rates.
+- **Pinned scroll-out** — hero pins while the film zooms, glass letters scale/expand/blur/
+  fade and fog rises (GSAP ScrollTrigger scrub; shorter pin on mobile).
+- **Lenis smooth scrolling** synced to GSAP ScrollTrigger (anchors offset for the pill
+  nav; fully disabled under `prefers-reduced-motion`).
+- **Scroll effects everywhere** — pinned horizontal-scroll project collection on desktop
+  (swipe row on mobile) with progress bar, velocity-reactive marquee, manifesto words
+  illuminating on scrub, giant words drifting sideways, inner-image parallax, page-hero
+  background parallax with glass titles, footer mega-word scrub, bronze scroll-progress
+  line, nav that shrinks/intensifies on scroll, magnetic liquid-glass buttons, 3D tilt
+  tiles with slide-up glass labels, animated cursor.
+- New deps: `lenis`, `gsap` (text-only, push-safe). Version 3.0.0.
+
 ## v2 — typographic-cinematic design
 
 Giant typography as architecture, translated from poster/editorial references into
@@ -35,7 +57,7 @@ A CONCEPT's own identity (no reference names, copy or stats reused):
 ## Stack
 
 - **Next.js 16** (App Router) + **React 19** + **TypeScript**
-- **Tailwind CSS 4**, **Framer Motion**, **Lucide** icons
+- **Tailwind CSS 4**, **Framer Motion**, **GSAP + ScrollTrigger**, **Lenis** smooth scroll, **Lucide** icons
 - Optional **Postgres** persistence for enquiries (`pg`)
 - No binary assets in the repo — the logo is a hand-built inline SVG, imagery/video are
   remote URLs, so the whole package pushes cleanly as text.

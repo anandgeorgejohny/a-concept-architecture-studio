@@ -3,7 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, MapPin } from "lucide-react";
-import { Reveal, TiltCard, Magnetic, Instagram, KineticText, HeroFx } from "@/components/client";
+import { Reveal, TiltCard, Magnetic, Instagram, HeroFx, GlassWord } from "@/components/client";
 import { projects } from "@/lib/data";
 
 export function generateStaticParams() { return projects.map((p) => ({ slug: p.slug })); }
@@ -31,7 +31,7 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
     <>
       <section className="grain vignette relative overflow-hidden bg-[#0b0b0b] text-[#f3ede2]">
        <HeroFx className="relative flex min-h-[92svh] flex-col justify-end">
-        <Image src={p.image} alt={`${p.title} — illustrative architectural imagery`} fill priority quality={90} sizes="100vw" className="object-cover" />
+        <Image data-hero-bg src={p.image} alt={`${p.title} — illustrative architectural imagery`} fill priority quality={90} sizes="100vw" className="object-cover" />
         <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/20 to-[#0b0b0b]" />
         <div className="glass-stripes opacity-60" aria-hidden />
         <div className="beam absolute inset-0" aria-hidden
@@ -48,9 +48,10 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
             </p>
             <h1 className="sr-only">{p.title}</h1>
             <div aria-hidden className="relative mt-4 select-none">
-              <KineticText text={p.title.toUpperCase()} delay={.1}
-                className="font-giant mega text-image-fill block"
-                style={{ ["--fill-img" as string]: `url(${p.image})`, fontSize: `clamp(2.6rem, ${Math.min(15, 150 / Math.max(p.title.length, 1))}vw, 12.5rem)` }} />
+              <span data-scrub-x="-3" className="block">
+                <GlassWord text={p.title.toUpperCase()} img={p.image}
+                  style={{ fontSize: `clamp(2.6rem, ${Math.min(15, 150 / Math.max(p.title.length, 1))}vw, 12.5rem)` }} />
+              </span>
               <span className="font-script absolute right-[2%] -bottom-[.36em] rotate-[-3deg] text-[clamp(2.2rem,6vw,5rem)] leading-none whitespace-nowrap text-[#e2c298] drop-shadow-[0_6px_24px_rgba(0,0,0,.7)]">
                 {p.category.toLowerCase()}
               </span>
@@ -70,7 +71,7 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
           <div className="mt-10 grid gap-4 sm:grid-cols-3">
             {p.gallery.map((g, i) => (
               <div key={g} className={`relative overflow-hidden rounded-3xl ${i === 0 ? "aspect-[4/5] sm:translate-y-6" : "aspect-[4/5]"}`}>
-                <Image src={g} alt={`${p.title} atmosphere ${i + 1} — illustrative imagery`} fill sizes="(max-width:640px) 92vw, 30vw" quality={82} className="object-cover transition duration-700 hover:scale-108" />
+                <Image src={g} alt={`${p.title} atmosphere ${i + 1} — illustrative imagery`} fill sizes="(max-width:640px) 92vw, 30vw" quality={82} data-parallax className="object-cover" />
               </div>
             ))}
           </div>

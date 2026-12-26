@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Reveal, KineticText, HeroFx } from "@/components/client";
+import { Reveal, HeroFx, GlassWord } from "@/components/client";
 
 /* v2 typographic page hero: giant image-filled title, outline echo,
    script accent, glass stripes, corner meta — same system as the home poster. */
@@ -10,7 +10,7 @@ export function PageHero({ eyebrow, title, accent, text, image, alt }: {
   return (
     <section className="grain vignette relative overflow-hidden bg-[#0b0b0b] text-[#f3ede2]">
       <HeroFx className="relative">
-        <Image src={image} alt={alt} fill priority quality={88} sizes="100vw" className="object-cover opacity-60" />
+        <Image data-hero-bg src={image} alt={alt} fill priority quality={88} sizes="100vw" className="object-cover opacity-60" />
         <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/35 to-[#0b0b0b]" />
         <div className="glass-stripes opacity-70" aria-hidden />
         <div className="beam absolute inset-0" aria-hidden
@@ -25,11 +25,12 @@ export function PageHero({ eyebrow, title, accent, text, image, alt }: {
         <div className="relative z-[2] px-2 pt-8 sm:px-4">
           <h1 className="sr-only">{title}{accent ? ` — ${accent}` : ""}</h1>
           <div aria-hidden className="relative text-center select-none">
-            <KineticText text={words} delay={.1}
-              className="font-giant mega text-image-fill block"
-              style={{ ["--fill-img" as string]: `url(${image})`, fontSize: `clamp(3rem, ${Math.min(19, 168 / Math.max(words.length, 1))}vw, 16rem)` }} />
+            <span data-scrub-x="-3" className="block">
+              <GlassWord text={words} img={image}
+                style={{ fontSize: `clamp(3rem, ${Math.min(19, 168 / Math.max(words.length, 1))}vw, 16rem)` }} />
+            </span>
             {accent && (
-              <span className="font-script absolute right-[4%] -bottom-[.34em] max-w-[92%] rotate-[-3deg] text-[clamp(2.3rem,6.5vw,5.5rem)] leading-none whitespace-nowrap text-[#e2c298] drop-shadow-[0_6px_24px_rgba(0,0,0,.7)]">
+              <span data-float-scrub className="font-script absolute right-[4%] -bottom-[.34em] max-w-[92%] rotate-[-3deg] text-[clamp(2.3rem,6.5vw,5.5rem)] leading-none whitespace-nowrap text-[#e2c298] drop-shadow-[0_6px_24px_rgba(0,0,0,.7)]">
                 {accent}
               </span>
             )}

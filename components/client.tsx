@@ -21,8 +21,8 @@ export function LogoLockup({ compact = false }: { compact?: boolean }) {
     <span className="flex items-center gap-3">
       <LogoMark size={compact ? 36 : 42} />
       <span className="leading-none">
-        <span className="font-display block text-lg font-semibold tracking-[.22em]">A CONCEPT</span>
-        <span className="mt-1 block text-[.55rem] tracking-[.42em] opacity-70">ARCHITECTURE STUDIO</span>
+        <span className="font-display block text-lg font-semibold tracking-[.22em] whitespace-nowrap">A CONCEPT</span>
+        <span className="mt-1 block text-[.55rem] tracking-[.42em] whitespace-nowrap opacity-70">ARCHITECTURE STUDIO</span>
       </span>
     </span>
   );
@@ -144,7 +144,7 @@ export function Nav() {
   return (
     <>
       <header className="fixed inset-x-0 top-0 z-[80] px-3 pt-3 sm:px-5 sm:pt-4">
-        <div className={`liquid liquid-strong mx-auto flex max-w-7xl items-center justify-between gap-3 rounded-full py-2.5 pr-2.5 pl-4 transition-all duration-500 ${scrolled ? "shadow-2xl" : ""}`}>
+        <div className={`nav-shell liquid liquid-strong mx-auto flex max-w-7xl items-center justify-between gap-3 rounded-full py-2.5 pr-2.5 pl-4 ${scrolled ? "is-scrolled shadow-2xl" : ""}`}>
           <Link href="/" aria-label="A CONCEPT Architecture Studio — home" className="relative z-10"><LogoLockup compact /></Link>
           <nav className="relative z-10 hidden items-center gap-1 lg:flex" aria-label="Primary">
             {navLinks.map((l) => (
@@ -216,12 +216,12 @@ export function Magnetic({ children }: { children: ReactNode }) {
 }
 
 /* ---------- 3D tilt + spotlight project tile ---------- */
-export function TiltCard({ project, tall = false }: { project: Project; tall?: boolean }) {
+export function TiltCard({ project, tall = false, fill = false }: { project: Project; tall?: boolean; fill?: boolean }) {
   const ref = useRef<HTMLAnchorElement>(null);
   const reduce = useReducedMotion();
   return (
     <Link ref={ref} href={`/projects/${project.slug}`} data-cursor="View"
-      className={`tilt group relative block overflow-hidden rounded-[1.6rem] ${tall ? "aspect-[3/4]" : "aspect-[4/3]"}`}
+      className={`tilt group relative block overflow-hidden rounded-[1.6rem] ${fill ? "h-full w-full" : tall ? "aspect-[3/4]" : "aspect-[4/3]"}`}
       style={{ boxShadow: "var(--shadow)" }}
       onMouseMove={(e) => {
         const el = ref.current; if (!el || reduce || !window.matchMedia("(pointer:fine)").matches) return;
@@ -247,7 +247,7 @@ export function TiltCard({ project, tall = false }: { project: Project; tall?: b
         {project.location && <p className="mb-1.5 flex items-center gap-1.5 text-[.7rem] tracking-[.24em] uppercase opacity-80"><MapPin size={12} />{project.location}{project.area ? ` · ${project.area}` : ""}</p>}
         <h3 className="font-display text-2xl font-medium tracking-wide uppercase sm:text-3xl">{project.title}</h3>
         <p className="mt-1.5 line-clamp-2 max-w-md text-sm opacity-80">{project.summary}</p>
-        <span className="liquid mt-4 inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold tracking-wider text-white uppercase">
+        <span className="tile-cta liquid mt-4 inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold tracking-wider text-white uppercase">
           Explore project <ArrowUpRight size={14} />
         </span>
       </div>
@@ -526,5 +526,20 @@ export function HeroFx({ children, className }: { children: ReactNode; className
       }}>
       {children}
     </div>
+  );
+}
+
+/* ---------- v3: frosted-glass giant word (LOFTEC letterforms) ---------- */
+export function GlassWord({ text, img, className, style }: {
+  text: string; img: string; className?: string; style?: React.CSSProperties;
+}) {
+  return (
+    <span className={`glass-word font-giant ${className || ""}`}
+      style={{ ["--glass-img" as string]: `url(${img})`, ...style }}>
+      <span className="gw gw-blur" aria-hidden>{text}</span>
+      <span className="gw gw-fill" aria-hidden>{text}</span>
+      <span className="gw gw-edge" aria-hidden>{text}</span>
+      <span className="gw gw-shine" aria-hidden>{text}</span>
+    </span>
   );
 }

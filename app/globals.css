@@ -150,3 +150,78 @@ select.field option { color: #171512; }
   .text-shade, .glass-stripes::before, .hotspot::after { animation: none; }
   .glass-stripes { transform: none; }
 }
+
+/* ===== v3 glass-typography + smooth-scroll system ===== */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* Frosted-glass letterforms (LOFTEC): blurred bright image inside the glyphs,
+   translucent cream/bronze fill, specular stroke edge, animated shine band. */
+.glass-word { position: relative; display: inline-block; line-height: .8; white-space: nowrap;
+  text-transform: uppercase; filter: drop-shadow(0 22px 44px rgba(0,0,0,.5)); }
+.glass-word .gw { display: block; }
+.glass-word .gw-blur { color: transparent; -webkit-text-fill-color: transparent;
+  background-image: linear-gradient(rgba(24,20,16,.34), rgba(24,20,16,.34)), var(--glass-img); background-size: cover; background-position: center 40%;
+  -webkit-background-clip: text; background-clip: text;
+  filter: blur(3.5px) brightness(1.18) saturate(1.15) contrast(.95); opacity: .94; transform: scale(1.014); }
+.glass-word .gw-fill { position: absolute; inset: 0; color: transparent; -webkit-text-fill-color: transparent;
+  background: linear-gradient(180deg, rgba(255,255,255,.38) 0%, rgba(243,237,226,.10) 34%,
+    rgba(196,154,108,.22) 68%, rgba(255,255,255,.30) 100%);
+  -webkit-background-clip: text; background-clip: text; mix-blend-mode: screen; }
+.glass-word .gw-edge { position: absolute; inset: 0; color: transparent; -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255,255,255,.66); }
+.glass-word .gw-shine { position: absolute; inset: 0; color: transparent; -webkit-text-fill-color: transparent;
+  background: linear-gradient(105deg, transparent 42%, rgba(255,255,255,.85) 50%, transparent 58%);
+  background-size: 240% 100%; background-position: 130% 0;
+  -webkit-background-clip: text; background-clip: text; mix-blend-mode: screen;
+  animation: gw-shine 7s cubic-bezier(.4,0,.2,1) infinite; }
+@keyframes gw-shine { 0%,55% { background-position: 130% 0; } 90%,100% { background-position: -60% 0; } }
+
+/* Real frosted-glass ring (LOFTEC O) — backdrop blur through a ring mask */
+.glass-ring { border-radius: 999px; pointer-events: none;
+  background: linear-gradient(135deg, rgba(243,237,226,.30), rgba(196,154,108,.14) 55%, rgba(243,237,226,.22));
+  backdrop-filter: blur(16px) brightness(1.28) saturate(1.35);
+  -webkit-backdrop-filter: blur(16px) brightness(1.28) saturate(1.35);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - var(--ring-w, 96px)), #000 calc(100% - var(--ring-w, 96px) + 1px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - var(--ring-w, 96px)), #000 calc(100% - var(--ring-w, 96px) + 1px));
+  box-shadow: inset 0 0 60px rgba(255,255,255,.18); }
+.glass-diag { pointer-events: none;
+  background: linear-gradient(120deg, rgba(243,237,226,.26), rgba(196,154,108,.10));
+  backdrop-filter: blur(14px) brightness(1.22) saturate(1.3);
+  -webkit-backdrop-filter: blur(14px) brightness(1.22) saturate(1.3);
+  clip-path: polygon(38% 100%, 100% 0, 100% 100%); }
+
+/* Hero fog that rises on scroll-out */
+.hero-fog { background: linear-gradient(180deg, transparent 30%, rgba(243,237,226,.28) 68%, #0b0b0b 100%); }
+.kenburns { will-change: transform; }
+
+/* Pinned horizontal projects (desktop) / swipe row (mobile) */
+.hscroll-viewport { overflow-x: auto; scrollbar-width: none; }
+.hscroll-viewport::-webkit-scrollbar { display: none; }
+@media (min-width: 1024px) { .hscroll-viewport { overflow: visible; } }
+.hscroll-track { will-change: transform; }
+
+/* Scroll progress + nav intensify */
+.scroll-progress { transform-origin: 0 50%; }
+.nav-shell { transition: max-width .6s cubic-bezier(.22,1,.36,1), padding .6s cubic-bezier(.22,1,.36,1), background .6s, box-shadow .6s; }
+.nav-shell.is-scrolled { max-width: 62rem; }
+
+/* Tilt tile glass label slides up on hover */
+.tilt .tile-cta { transform: translateY(14px); opacity: .0; transition: transform .55s cubic-bezier(.22,1,.36,1), opacity .45s; }
+.tilt:hover .tile-cta, .tilt:focus-visible .tile-cta { transform: translateY(0); opacity: 1; }
+@media (hover: none) { .tilt .tile-cta { transform: none; opacity: 1; } }
+
+[data-parallax] { will-change: transform; }
+.scrub-word { opacity: .14; }
+@media (prefers-reduced-motion: reduce) {
+  .glass-word .gw-shine { animation: none; }
+  .scrub-word { opacity: 1; }
+}
+
+/* v3 fixes: custom display rules must not defeat Tailwind hidden / breakpoints */
+.btn-liquid.hidden { display: none; }
+@media (min-width: 640px) { .btn-liquid.sm\:inline-flex { display: inline-flex; } }
+.hotspot { display: none; }
+@media (min-width: 1024px) { .hotspot { display: flex; } }
