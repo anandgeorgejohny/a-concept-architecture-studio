@@ -1,0 +1,105 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import Image from "next/image";
+import { ArrowRight, Wind, Leaf, Sun, Compass } from "lucide-react";
+import { PageHero } from "@/components/page-hero";
+import { Reveal, Counter, InstagramStrip, LogoMark, Instagram } from "@/components/client";
+import { studio, stats, imagery } from "@/lib/data";
+export const metadata: Metadata = {
+  title: "The Studio",
+  description: "A CONCEPT Architecture Studio — founded by Ar. Amal Benny, rooted in Wayanad, Kerala. Architecture, Interior, Landscape.",
+};
+export default function StudioPage() {
+  return (
+    <>
+      <PageHero eyebrow="The studio" title="Rooted in" accent="the green of Wayanad"
+        text="A CONCEPT Architecture Studio is a young Kerala practice with an old soul — designing homes, interiors and landscapes that listen to land, breeze and light before they say anything at all."
+        image={imagery.forest} alt="Green forest hills — illustrative imagery" />
+      <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20">
+        <div className="grid items-center gap-12 lg:grid-cols-2">
+          <Reveal>
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem]" style={{ boxShadow: "var(--shadow)" }}>
+              <Image src={imagery.studioDesk} alt="Studio workspace — illustrative imagery" fill sizes="(max-width:1024px) 92vw, 46vw" quality={86} className="object-cover" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
+              <div className="absolute bottom-0 left-0 p-7 text-[#f3ede2]">
+                <p className="eyebrow text-[#e2c298]">Founder &amp; Principal Architect</p>
+                <p className="font-display mt-2 text-4xl font-medium tracking-wide uppercase">{studio.founder}</p>
+                <a href={studio.founderInstagram} target="_blank" rel="noreferrer" className="liquid mt-4 inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm text-white">
+                  <Instagram size={15} /> @ar.amal_benny
+                </a>
+              </div>
+            </div>
+          </Reveal>
+          <Reveal delay={.12}>
+            <p className="eyebrow" style={{ color: "var(--bronze)" }}>Begin with A Concept</p>
+            <h2 className="font-display mt-4 text-4xl leading-[1.02] font-medium uppercase sm:text-5xl">
+              One idea, drawn honestly,<br /><span className="font-serif-i normal-case" style={{ color: "var(--bronze2)" }}>carried all the way home</span>
+            </h2>
+            <p className="mt-6 leading-relaxed" style={{ color: "var(--muted)" }}>
+              The studio&apos;s name is its method. Before plans, before materials, before budgets — there is
+              A Concept: a single clear idea drawn from your land and the life you want to live on it.
+              Architecture, interior and landscape then grow from that idea together, so the finished
+              home feels inevitable — as if it could only ever have been this way.
+            </p>
+            <p className="mt-4 leading-relaxed" style={{ color: "var(--muted)" }}>
+              Work is rooted in Wayanad — Sulthan Bathery, Kenichira, Nadavayal, Mananthavady — and has
+              travelled to Kochi, where the Vinu &amp; Nisha Residence was featured by Volume Zero magazine.
+              In Wayanad, the studio designed the N Kreatives creative workspace and podcast studio,
+              inaugurated with Kerala Agriculture Minister Shri T. Siddique present.
+            </p>
+            <div className="liquid mt-8 grid grid-cols-2 gap-2 rounded-[1.6rem] p-3 text-center sm:grid-cols-4">
+              {stats.map((s) => (
+                <div key={s.label} className="relative z-10 px-2 py-4">
+                  <p className="font-display text-3xl font-medium"><Counter value={s.value} suffix={s.suffix} decimals={s.decimals || 0} /></p>
+                  <p className="mt-1 text-[.6rem] tracking-[.16em] uppercase" style={{ color: "var(--faint)" }}>{s.label}</p>
+                </div>
+              ))}
+            </div>
+          </Reveal>
+        </div>
+
+        <div className="mt-20 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {[{ icon: Wind, t: "Breeze first", d: "Homes planned so Kerala air moves through them — comfort before machinery." },
+            { icon: Leaf, t: "Rooted in green", d: "Landscape is a room, not a leftover. Gardens, courtyards and shade are designed, not added." },
+            { icon: Sun, t: "Light, composed", d: "Deep shade, soft daylight, warm evenings — light treated as a building material." },
+            { icon: Compass, t: "Place-led", d: "Every site in Wayanad and beyond gets its own concept. No copy-paste homes." }].map(({ icon: Icon, t, d }, i) => (
+            <Reveal key={t} delay={i * .08}>
+              <div className="neu h-full rounded-[1.6rem] p-6 transition-transform duration-500 hover:-translate-y-2">
+                <Icon size={26} style={{ color: "var(--green)" }} />
+                <h3 className="font-display mt-4 text-lg tracking-wide uppercase">{t}</h3>
+                <p className="mt-2 text-sm leading-relaxed" style={{ color: "var(--muted)" }}>{d}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+
+        <Reveal>
+          <div className="liquid relative mt-20 overflow-hidden rounded-[2rem] p-8 sm:p-12">
+            <div className="pointer-events-none absolute -right-8 -bottom-14 opacity-[.06]" aria-hidden><LogoMark size={280} /></div>
+            <div className="relative z-10 grid items-center gap-8 lg:grid-cols-[1.4fr_1fr]">
+              <div>
+                <p className="font-serif-i text-2xl leading-snug sm:text-3xl">
+                  “Designed for the breeze, the green, and the gentle rhythm of slow living.”
+                </p>
+                <p className="mt-4 text-sm" style={{ color: "var(--muted)" }}>— the studio on the Sebastian Residence, Sulthan Bathery. It could describe every A CONCEPT home.</p>
+              </div>
+              <div className="lg:text-right">
+                <Link href="/contact" className="btn-liquid btn-bronze">Start your concept <ArrowRight size={16} /></Link>
+              </div>
+            </div>
+          </div>
+        </Reveal>
+
+        <div className="mt-20">
+          <Reveal>
+            <div className="mb-9 flex flex-wrap items-end justify-between gap-5">
+              <h2 className="font-display text-3xl font-medium uppercase sm:text-4xl">From {studio.instagramHandle}</h2>
+              <a href={studio.instagram} target="_blank" rel="noreferrer" className="btn-liquid"><Instagram size={16} /> Follow along</a>
+            </div>
+          </Reveal>
+          <InstagramStrip />
+        </div>
+      </section>
+    </>
+  );
+}

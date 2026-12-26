@@ -1,0 +1,92 @@
+# A CONCEPT Architecture Studio — Website
+
+> **Let's begin with A Concept!**
+> Architecture · Interior · Landscape — Wayanad, Kerala, India
+> Founded by Ar. Amal Benny · [@a_concept_studio_](https://www.instagram.com/a_concept_studio_)
+
+A complete, production-ready website package: cinematic dark-charcoal/cream design built
+around the studio's diagonal-A logo mark, liquid-glass navigation and buttons, 3D-tilt
+spotlight project tiles, a drag carousel, animated cursor, theme toggle, and a working
+enquiry backend with a protected studio inbox.
+
+## Stack
+
+- **Next.js 16** (App Router) + **React 19** + **TypeScript**
+- **Tailwind CSS 4**, **Framer Motion**, **Lucide** icons
+- Optional **Postgres** persistence for enquiries (`pg`)
+- No binary assets in the repo — the logo is a hand-built inline SVG, imagery/video are
+  remote URLs, so the whole package pushes cleanly as text.
+
+## Pages
+
+| Route | What it is |
+|---|---|
+| `/` | Preloader (diagonal draw), video hero, manifesto, selected work, drag carousel, featured project, services, process, studio, Instagram strip, enquiry CTA |
+| `/projects` | All 8 real studio projects with category filter (Residence / Interior / Workspace / Holiday Home) |
+| `/projects/[slug]` | Detail page per project with facts and a link to the studio's Instagram post |
+| `/services` | Architecture, Interior, Landscape + the 5-step process |
+| `/studio` | About the studio and founder Ar. Amal Benny |
+| `/contact` | Enquiry form + call / WhatsApp / email / Instagram |
+| `/admin` | Enquiry inbox, protected by `ADMIN_TOKEN` |
+| `/api/enquiries` | POST — validated, honeypot + rate-limited enquiry intake |
+| `/api/admin/enquiries` | GET — token-protected enquiry list |
+| `/api/health` | Health/config check |
+
+Real projects included: MOON Residence (Wayanad), Sebastian Residence (Sulthan Bathery,
+2,950 sq.ft), Holiday Home Kenichira, Olivet Villa (Nadavayal), Shamnad Residence
+(Mananthavady, 3,300 sq.ft interiors), N Kreatives workspace (Wayanad), Vinu & Nisha
+Residence (Kochi, 2,250 sq.ft — architecture by A CONCEPT Studio, interiors by Atmofic
+Interiors, featured by Volume Zero), Sojet Residence. Every project links to the studio's
+original Instagram post.
+
+## ⚠️ Imagery note — read before launch
+
+Photography and hero video are **illustrative stock atmosphere** (Unsplash/Pexels), **not**
+the studio's actual project photography. Before public launch, replace them with the
+studio's real photos:
+
+1. Put real photos in `public/projects/<slug>/…` (or any CDN).
+2. Update `image` / `gallery` URLs in [`lib/data.ts`](lib/data.ts) — that one file drives
+   every card, detail page, the Instagram strip and OG images.
+3. If using a new image host, add it to `images.remotePatterns` in `next.config.ts`.
+4. Hero video/poster URLs live in `imagery` in `lib/data.ts`; swap in a real project film
+   (desktop + a lighter mobile file) when available.
+
+Also still to supply: studio street address (footer/contact currently say "Wayanad, Kerala"),
+custom domain, and founder portrait if desired (studio page currently uses atmosphere imagery).
+
+## Run locally
+
+```bash
+npm install
+cp .env.example .env.local   # set ADMIN_TOKEN at minimum
+npm run dev                  # http://localhost:3000
+npm run build && npm start   # production
+```
+
+## Environment variables
+
+| Variable | Required | Purpose |
+|---|---|---|
+| `ADMIN_TOKEN` | For `/admin` | Long random secret that unlocks the enquiry inbox. Without it, `/admin` stays locked (graceful message) and the API returns 503. |
+| `DATABASE_URL` | Optional | Postgres connection string (Neon/Supabase/Vercel Postgres). The `enquiries` table is auto-created. Without it, enquiries are kept in server memory (cleared on restart) and visitors are offered a pre-filled WhatsApp message to +91 80864 64622 as the reliable channel. |
+| `NEXT_PUBLIC_SITE_URL` | Optional | Canonical URL for sitemap/OG, e.g. `https://aconceptstudio.in`. Defaults to the Vercel preview domain. |
+
+## Deploy on Vercel
+
+1. Push this repo to GitHub (repo name: `a-concept-architecture-studio`).
+2. In [Vercel](https://vercel.com), **Add New → Project → Import** the repo. Framework
+   preset "Next.js" is auto-detected; no build settings to change.
+3. Add environment variables: `ADMIN_TOKEN` (choose a long random secret), and optionally
+   `DATABASE_URL` + `NEXT_PUBLIC_SITE_URL`.
+4. Deploy. Then check `/api/health`, send a test enquiry from `/contact`, and unlock
+   `/admin` with your token to see it.
+5. Add the custom domain under **Project → Settings → Domains** when ready, and set
+   `NEXT_PUBLIC_SITE_URL` to it, then redeploy.
+
+## Contact facts used
+
+- Phone / WhatsApp: **+91 80864 64622**
+- Email: **aconceptcareer@gmail.com**
+- Instagram: **@a_concept_studio_** · Founder: **Ar. Amal Benny** (@ar.amal_benny)
+- Base: Wayanad, Kerala, India
