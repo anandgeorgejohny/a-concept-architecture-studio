@@ -9,6 +9,25 @@ around the studio's diagonal-A logo mark, liquid-glass navigation and buttons, 3
 spotlight project tiles, a drag carousel, animated cursor, theme toggle, and a working
 enquiry backend with a protected studio inbox.
 
+## v6 — target hero, fog shades, no scroll-jacking
+
+- **Hero matched to Anand's target image**: rounded frame with cream border, black logo
+  pill + cream pill nav (Home, About, Projects, Services, Process, Journal, Contact) +
+  black DARK/LIGHT pill + Start a Project pill. Three pixel-aligned layers (background,
+  giant solid soft-white `A CONCEPT` with extra space after the A and mask fade, repaired
+  sky-removed foreground cutout with clean roof edges), bottom-left "Where Vision Meets
+  Built Reality" with View Portfolio / Book a Consultation, circular STEP INSIDE
+  bottom-right. No proof chips in the hero. Day default, night in dark theme.
+- **Fog/shade gradient transitions between every section** (home + sub-pages).
+- **All GSAP pinning removed** — no duplicated hero, endless loop or black void; the
+  project filmstrip is a native horizontal snap-scroll/drag row with progress. Header
+  gradient scrim; Lenis smooth scroll retained.
+- **Grounded copy only**: honest stats (3 disciplines, 16 featured projects, 1 Vanitha
+  cover, 1 Volume Zero feature), manifesto, disciplines, 5-step process, philosophy
+  cards, mission verbatim, real proof/testimony/minister sections, 16 real projects.
+- Imagery stays text-only in git: base64 in `assets-src/`, decoded to `public/media/`
+  by `scripts/prepare-assets.mjs` on prebuild/predev.
+
 ## v3 — glass hero + smooth-scroll animation system
 
 - **Hero redesigned** — full-viewport film (Ken Burns, dark cinematic grade, fog base)

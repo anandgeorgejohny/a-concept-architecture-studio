@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Phone, Mail, MapPin, MessageCircle } from "lucide-react";
 import { PageHero } from "@/components/page-hero";
 import { Reveal, EnquiryForm, Instagram } from "@/components/client";
+import { ShadeDivider } from "@/components/motion";
 import { studio, imagery } from "@/lib/data";
 export const metadata: Metadata = {
   title: "Contact — Let's begin with A Concept",
@@ -19,6 +20,7 @@ export default function ContactPage() {
       <PageHero eyebrow="Begin a conversation" title="Let's begin" accent="with A Concept!"
         text="A plot in Wayanad, a family home anywhere in Kerala, an interior that needs warmth, a garden that needs a soul — tell us the dream. The studio reads every enquiry personally."
         image={imagery.palmHome} alt="Green garden — illustrative imagery" />
+      <ShadeDivider tone="cream" />
       <section className="mx-auto max-w-7xl px-5 py-16 pb-24 sm:px-8">
         <div className="mb-12 flex flex-wrap items-end justify-between gap-4">
           <h2 className="font-mont text-5xl font-extrabold tracking-tight uppercase sm:text-7xl">Get in <span className="font-serif-i font-medium normal-case" style={{ color: "var(--bronze2)" }}>touch</span></h2>

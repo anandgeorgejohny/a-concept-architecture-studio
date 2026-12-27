@@ -4,6 +4,7 @@ import Image from "next/image";
 import { ArrowRight, Check } from "lucide-react";
 import { PageHero } from "@/components/page-hero";
 import { Reveal, Magnetic } from "@/components/client";
+import { ShadeDivider } from "@/components/motion";
 import { services, processSteps, imagery } from "@/lib/data";
 export const metadata: Metadata = {
   title: "Services — Architecture, Interior, Landscape",
@@ -15,6 +16,7 @@ export default function ServicesPage() {
       <PageHero eyebrow="What we do" title="Services" accent="one composition"
         text="Architecture, interior, landscape and renovation are not separate purchases at A CONCEPT — they are one idea, drawn once and carried through every scale, from the roofline to the garden path."
         image={imagery.glassHouse} alt="Warm modern interior — illustrative imagery" />
+      <ShadeDivider tone="cream" />
       <section className="mx-auto max-w-7xl space-y-8 px-5 py-16 sm:px-8 sm:py-20">
         {services.map((s, i) => (
           <Reveal key={s.slug}>
@@ -46,7 +48,8 @@ export default function ServicesPage() {
           </Reveal>
         ))}
       </section>
-      <section className="diag-clip-r py-20" style={{ background: "var(--bg2)" }}>
+      <ShadeDivider tone="mist" />
+      <section className="py-20" style={{ background: "var(--bg2)" }}>
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <Reveal>
             <p className="eyebrow" style={{ color: "var(--bronze)" }}>From idea to handover</p>

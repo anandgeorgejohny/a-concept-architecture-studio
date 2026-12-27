@@ -3,7 +3,7 @@ import { useEffect, useRef, useState, ReactNode, FormEvent } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion, AnimatePresence, useInView, useScroll, useTransform, useReducedMotion } from "framer-motion";
-import { ArrowRight, ArrowUpRight, Menu, X, Sun, Moon, Phone, MessageCircle, Send, Check, ChevronLeft, ChevronRight, MapPin } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Menu, X, Sun, Moon, Phone, MessageCircle, Send, Check, ChevronLeft, ChevronRight, ChevronDown, MapPin } from "lucide-react";
 import { studio, imagery, projects, Project } from "@/lib/data";
 
 /* ---------- Logo: faithful SVG recreation of the diagonal-A mark ---------- */
@@ -11,8 +11,9 @@ export function LogoMark({ size = 40 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 100 100" role="img" aria-label="A CONCEPT logo" className="shrink-0">
       <rect width="100" height="100" fill="#0B0B0B" />
-      <rect x="14" y="14" width="72" height="72" fill="#F3EDE2" />
-      <polygon points="14,86 78,22 78,86" fill="#0B0B0B" />
+      <rect x="13" y="13" width="74" height="74" fill="#F3EDE2" />
+      <polygon points="13,87 79,21 79,87" fill="#0B0B0B" />
+      <rect x="13" y="13" width="74" height="74" fill="none" stroke="#F3EDE2" strokeWidth="1.5" />
     </svg>
   );
 }
@@ -112,26 +113,29 @@ export function Cursor() {
 
 /* ---------- Theme toggle ---------- */
 export function ThemeToggle() {
-  const [theme, setTheme] = useState("dark");
-  useEffect(() => { setTheme(document.documentElement.dataset.theme || "dark"); }, []);
+  const [theme, setTheme] = useState("light");
+  useEffect(() => { setTheme(document.documentElement.dataset.theme || "light"); }, []);
   const flip = () => {
     const next = theme === "dark" ? "light" : "dark";
     document.documentElement.dataset.theme = next;
     localStorage.setItem("ac-theme", next); setTheme(next);
   };
   return (
-    <button onClick={flip} aria-label={`Switch to ${theme === "dark" ? "light cream" : "dark charcoal"} theme`}
-      className="liquid flex h-11 w-11 items-center justify-center rounded-full transition-transform hover:scale-105">
-      {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
+    <button onClick={flip} aria-label={`Switch to ${theme === "dark" ? "light day" : "dark night"} theme`}
+      className="flex h-11 items-center gap-1.5 rounded-full bg-black px-3 text-[.72rem] font-bold tracking-[.18em] text-white uppercase shadow-lg transition-transform hover:scale-[1.04] sm:px-5">
+      {theme === "dark" ? <><Sun size={16} /><span className="hidden min-[430px]:inline">Light</span></> : <><Moon size={16} /><span className="hidden min-[430px]:inline">Dark</span></>}
     </button>
   );
 }
 
 /* ---------- Navigation ---------- */
 const navLinks = [
+  { href: "/", label: "Home" },
+  { href: "/studio", label: "About" },
   { href: "/projects", label: "Projects" },
   { href: "/services", label: "Services" },
-  { href: "/studio", label: "Studio" },
+  { href: "/#process", label: "Process" },
+  { href: "/#journal", label: "Journal" },
   { href: "/contact", label: "Contact" },
 ];
 export function Nav() {
@@ -144,18 +148,30 @@ export function Nav() {
   }, []);
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-[80] px-3 pt-3 sm:px-5 sm:pt-4">
-        <div className={`nav-shell liquid liquid-strong mx-auto flex max-w-7xl items-center justify-between gap-3 rounded-full py-2.5 pr-2.5 pl-4 ${scrolled ? "is-scrolled shadow-2xl" : ""}`}>
-          <Link href="/" aria-label="A CONCEPT Architecture Studio — home" className="relative z-10"><LogoLockup compact /></Link>
-          <nav className="relative z-10 hidden items-center gap-1 lg:flex" aria-label="Primary">
+      <header className="nav-scrim fixed inset-x-0 top-0 z-[80] px-4 pt-4 sm:px-6 sm:pt-5">
+        <div className="mx-auto flex max-w-[100rem] items-start justify-between gap-3">
+          <Link href="/" aria-label="A CONCEPT Architecture Studio — home"
+            className={`flex items-center gap-3 rounded-full bg-black py-2 pr-6 pl-3 text-white shadow-xl transition-shadow ${scrolled ? "shadow-2xl" : ""}`}>
+            <LogoMark size={38} />
+            <span className="leading-none">
+              <span className="font-mont block text-[.88rem] font-bold tracking-[.14em] whitespace-nowrap sm:text-[1.02rem] sm:tracking-[.18em]">A&nbsp;&nbsp;CONCEPT</span>
+              <span className="mt-1 block text-[.52rem] tracking-[.38em] whitespace-nowrap opacity-75">ARCHITECTURE STUDIO</span>
+            </span>
+          </Link>
+          <nav className="hidden items-center gap-1 rounded-full bg-[#f5f1e8]/92 px-3 py-2 shadow-xl backdrop-blur-md xl:flex" aria-label="Primary">
             {navLinks.map((l) => (
-              <Link key={l.href} href={l.href} className="rounded-full px-4 py-2.5 text-sm font-medium opacity-80 transition hover:bg-white/10 hover:opacity-100">{l.label}</Link>
+              <Link key={l.label} href={l.href} className="flex items-center gap-1 rounded-full px-3.5 py-2 text-[.86rem] font-medium text-[#22201c] transition hover:bg-black/6">
+                {l.label}{(l.label === "About" || l.label === "Projects" || l.label === "Services" || l.label === "Journal") && <ChevronDown size={12} className="opacity-60" />}
+              </Link>
             ))}
           </nav>
-          <div className="relative z-10 flex items-center gap-2">
+          <div className="flex items-center gap-2.5">
             <ThemeToggle />
-            <Link href="/contact" className="btn-liquid btn-bronze hidden !px-5 !py-2.5 text-sm sm:inline-flex">Start a project <ArrowUpRight size={16} /></Link>
-            <button onClick={() => setOpen(true)} aria-label="Open menu" className="liquid flex h-11 w-11 items-center justify-center rounded-full lg:hidden"><Menu size={19} /></button>
+            <Link href="/contact" className="hidden h-11 items-center gap-3 rounded-full bg-black pr-1.5 pl-5 text-[.86rem] font-semibold text-white shadow-xl transition-transform hover:scale-[1.03] md:inline-flex">
+              Start a Project
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-black"><ArrowUpRight size={15} /></span>
+            </Link>
+            <button onClick={() => setOpen(true)} aria-label="Open menu" className="flex h-11 w-11 items-center justify-center rounded-full bg-black text-white shadow-xl xl:hidden"><Menu size={19} /></button>
           </div>
         </div>
       </header>
@@ -169,7 +185,7 @@ export function Nav() {
               <button onClick={() => setOpen(false)} aria-label="Close menu" className="flex h-11 w-11 items-center justify-center rounded-full border border-white/20"><X size={19} /></button>
             </div>
             <nav className="flex flex-1 flex-col justify-center gap-1 px-7" aria-label="Mobile">
-              {[{ href: "/", label: "Home" }, ...navLinks].map((l, i) => (
+              {navLinks.map((l, i) => (
                 <motion.div key={l.href} initial={{ opacity: 0, x: -34 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: .15 + i * .07 }}>
                   <Link href={l.href} onClick={() => setOpen(false)} className="font-display group flex items-baseline gap-4 py-2 text-5xl font-medium tracking-wide uppercase">
                     <span className="text-sm" style={{ color: "var(--bronze)" }}>0{i + 1}</span>{l.label}
@@ -193,7 +209,7 @@ export function Nav() {
 export function Reveal({ children, delay = 0, className }: { children: ReactNode; delay?: number; className?: string }) {
   return (
     <motion.div className={className} initial={{ opacity: 0, y: 36 }} whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }} transition={{ duration: .85, delay, ease: [.22, 1, .36, 1] }}>
+      viewport={{ once: true, margin: "160px 0px 160px 0px", amount: 0.05 }} transition={{ duration: .75, delay, ease: [.22, 1, .36, 1] }}>
       {children}
     </motion.div>
   );
@@ -293,7 +309,7 @@ export function ProjectCarousel() {
 /* ---------- Animated counter (real numbers only) ---------- */
 export function Counter({ value, suffix = "", decimals = 0 }: { value: number; suffix?: string; decimals?: number }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true });
+  const inView = useInView(ref, { once: true, margin: "160px 0px 160px 0px" });
   useEffect(() => {
     if (!inView || !ref.current) return;
     const start = performance.now(); let raf = 0;
@@ -394,15 +410,15 @@ export function EnquiryForm({ compact = false }: { compact?: boolean }) {
       <div className="relative grid gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor="eq-name" className="mb-1.5 block text-xs font-semibold tracking-[.2em] uppercase" style={{ color: "var(--muted)" }}>Your name *</label>
-          <input id="eq-name" name="name" required minLength={2} maxLength={80} className="field" placeholder="e.g. Anjali Menon" autoComplete="name" />
+          <input id="eq-name" name="name" required minLength={2} maxLength={80} className="field" placeholder="Your Name" autoComplete="name" />
         </div>
         <div>
           <label htmlFor="eq-phone" className="mb-1.5 block text-xs font-semibold tracking-[.2em] uppercase" style={{ color: "var(--muted)" }}>Phone / WhatsApp *</label>
-          <input id="eq-phone" name="phone" required minLength={7} maxLength={20} className="field" placeholder="+91 …" autoComplete="tel" inputMode="tel" />
+          <input id="eq-phone" name="phone" required minLength={7} maxLength={20} className="field" placeholder="Phone / WhatsApp" autoComplete="tel" inputMode="tel" />
         </div>
         <div>
-          <label htmlFor="eq-email" className="mb-1.5 block text-xs font-semibold tracking-[.2em] uppercase" style={{ color: "var(--muted)" }}>Email</label>
-          <input id="eq-email" name="email" type="email" maxLength={120} className="field" placeholder="you@example.com" autoComplete="email" />
+          <label htmlFor="eq-email" className="mb-1.5 block text-xs font-semibold tracking-[.2em] uppercase" style={{ color: "var(--muted)" }}>Email Address</label>
+          <input id="eq-email" name="email" type="email" maxLength={120} className="field" placeholder="Email Address" autoComplete="email" />
         </div>
         <div>
           <label htmlFor="eq-type" className="mb-1.5 block text-xs font-semibold tracking-[.2em] uppercase" style={{ color: "var(--muted)" }}>I am dreaming of…</label>
@@ -411,16 +427,16 @@ export function EnquiryForm({ compact = false }: { compact?: boolean }) {
             <option>Holiday home / Villa</option><option>Workspace / Commercial</option><option>Something else</option>
           </select>
         </div>
-        {!compact && (
+        {(
           <div className="sm:col-span-2">
-            <label htmlFor="eq-loc" className="mb-1.5 block text-xs font-semibold tracking-[.2em] uppercase" style={{ color: "var(--muted)" }}>Project location</label>
-            <input id="eq-loc" name="location" maxLength={120} className="field" placeholder="e.g. Kalpetta, Wayanad" />
+            <label htmlFor="eq-loc" className="mb-1.5 block text-xs font-semibold tracking-[.2em] uppercase" style={{ color: "var(--muted)" }}>Plot location &amp; approximate size</label>
+            <input id="eq-loc" name="location" maxLength={120} className="field" placeholder="Plot Location & Approximate Size — e.g. Kalpetta, Wayanad · 20 cents" />
           </div>
         )}
         <div className="sm:col-span-2">
-          <label htmlFor="eq-msg" className="mb-1.5 block text-xs font-semibold tracking-[.2em] uppercase" style={{ color: "var(--muted)" }}>Tell us about your concept *</label>
+          <label htmlFor="eq-msg" className="mb-1.5 block text-xs font-semibold tracking-[.2em] uppercase" style={{ color: "var(--muted)" }}>Tell us about your project *</label>
           <textarea id="eq-msg" name="message" required minLength={10} maxLength={2000} rows={compact ? 3 : 5} className="field resize-none"
-            placeholder="Your land, your family, the life you imagine there…" />
+            placeholder="Tell us about your project — your land, your family, the life you imagine there…" />
         </div>
         {/* honeypot */}
         <input name="website" tabIndex={-1} autoComplete="off" aria-hidden className="absolute -left-[9999px] h-0 w-0 opacity-0" />
@@ -429,7 +445,7 @@ export function EnquiryForm({ compact = false }: { compact?: boolean }) {
       <div className="mt-6 flex flex-wrap items-center gap-3">
         <Magnetic>
           <button type="submit" disabled={state === "sending"} className="btn-liquid btn-bronze disabled:opacity-60">
-            {state === "sending" ? "Sending…" : <>Send enquiry <Send size={16} /></>}
+            {state === "sending" ? "Sending…" : <>Request a Private Consultation <Send size={16} /></>}
           </button>
         </Magnetic>
         <a href={studio.whatsapp} target="_blank" rel="noreferrer" className="btn-liquid"><MessageCircle size={16} /> WhatsApp instead</a>
@@ -517,7 +533,7 @@ export function KineticText({ text, className, style, delay = 0 }: {
           <motion.span key={i} className="inline-block"
             initial={reduce ? false : { y: "112%", rotate: 5, opacity: 0 }}
             whileInView={{ y: "0%", rotate: 0, opacity: 1 }}
-            viewport={{ once: true, margin: "-40px" }}
+            viewport={{ once: true, margin: "160px 0px 160px 0px", amount: 0.05 }}
             transition={{ duration: .95, delay: delay + i * .045, ease: [.22, 1, .36, 1] }}>
             {ch === " " ? "\u00A0" : ch}
           </motion.span>
@@ -592,7 +608,7 @@ export function EditorialCard({ project, index }: { project: Project; index: num
 export function ReelEmbed({ reel, title, poster }: { reel: string; title: string; poster: string }) {
   const [load, setLoad] = useState(false);
   return (
-    <div className="relative mx-auto aspect-[9/16] w-full max-w-[340px] overflow-hidden rounded-[1.6rem] bg-black" style={{ boxShadow: "var(--shadow)" }}>
+    <div className="relative mx-auto aspect-[9/16] w-[min(340px,86vw)] shrink-0 overflow-hidden rounded-[1.6rem] bg-black" style={{ boxShadow: "var(--shadow)" }}>
       {load ? (
         <iframe src={`https://www.instagram.com/reel/${reel}/embed`} title={title} loading="lazy"
           className="absolute inset-0 h-full w-full border-0" allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen />

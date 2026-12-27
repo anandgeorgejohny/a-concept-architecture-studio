@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, MapPin, Award } from "lucide-react";
 import { Reveal, TiltCard, Magnetic, Instagram, HeroFx, ReelEmbed, GalleryLightbox } from "@/components/client";
 import { projects, imagery } from "@/lib/data";
+import { ShadeDivider } from "@/components/motion";
 
 export function generateStaticParams() { return projects.map((p) => ({ slug: p.slug })); }
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
@@ -52,6 +53,7 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
         </div>
       </section>
 
+      <ShadeDivider tone="cream" />
       <section className="mx-auto grid max-w-7xl gap-12 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-[1.5fr_1fr]">
         <Reveal>
           <p className="eyebrow" style={{ color: "var(--bronze)" }}>The story</p>
@@ -76,7 +78,8 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
         </Reveal>
       </section>
 
-      {p.slug === "gopura" && (
+      {p.slug === "gopura" && (<>
+        <ShadeDivider tone="dark" />
         <section className="relative overflow-hidden bg-[#0b0b0b] text-[#f3ede2]">
           <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8">
             <Reveal>
@@ -90,8 +93,9 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
             </div>
           </div>
         </section>
-      )}
-      {p.slug === "n-kreatives" && (
+        </>)}
+      {p.slug === "n-kreatives" && (<>
+        <ShadeDivider tone="dark" />
         <section className="relative overflow-hidden bg-[#0b0b0b] text-[#f3ede2]">
           <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-20 sm:px-8 lg:grid-cols-[1fr_auto]">
             <Reveal>
@@ -102,13 +106,15 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
             <Reveal delay={0.1}><ReelEmbed reel="DgFtdQ0BjYC" title="Minister appreciation — N Kreatives" poster={imagery.poolHome} /></Reveal>
           </div>
         </section>
-      )}
+        </>)}
 
+      <ShadeDivider tone="mist" />
       <section className="mx-auto max-w-7xl px-5 py-16 pb-20 sm:px-8">
         <Reveal><h2 className="font-mont mb-9 text-3xl font-bold sm:text-5xl">Related <span className="font-serif-i font-medium" style={{ color: "var(--bronze2)" }}>concepts</span></h2></Reveal>
         <div className="grid gap-6 sm:grid-cols-2">{more.map((m, i) => <Reveal key={m.slug} delay={i * 0.1}><TiltCard project={m} /></Reveal>)}</div>
       </section>
 
+      <ShadeDivider tone="dark" />
       <Link href={`/projects/${next.slug}`} className="group relative block overflow-hidden bg-black text-white">
         <div className="relative flex min-h-[52svh] flex-col items-center justify-center px-5 py-20 text-center">
           <Image src={next.image} alt="" fill sizes="100vw" className="editorial-img object-cover opacity-55" />

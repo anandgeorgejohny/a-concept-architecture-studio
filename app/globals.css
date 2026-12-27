@@ -213,7 +213,7 @@ html.lenis, html.lenis body { height: auto; }
 @media (hover: none) { .tilt .tile-cta { transform: none; opacity: 1; } }
 
 
-.scrub-word { opacity: .14; }
+.scrub-word { opacity: .34; }
 @media (prefers-reduced-motion: reduce) {
   .glass-word .gw-shine { animation: none; }
   .scrub-word { opacity: 1; }
@@ -255,3 +255,22 @@ body{font-family:var(--font-manrope),var(--font-inter),system-ui,sans-serif}
 .ember-circle{position:absolute;border:1px solid rgba(245,241,232,.75);border-radius:999px;pointer-events:none;animation:circle-drift 11s ease-in-out infinite}
 .booking-panel{background:linear-gradient(165deg,rgba(245,241,232,.94),rgba(237,233,223,.78) 55%,rgba(196,154,108,.55));backdrop-filter:blur(16px) saturate(140%)}
 @media (prefers-reduced-motion:reduce){.ember-circle{animation:none}.blob-glass{transition:none}}
+
+/* ===== v6: fog/shade transitions between every section ===== */
+.shade-divider{position:relative;z-index:20;height:clamp(4rem,8vw,6.5rem);margin-block:calc(clamp(4rem,8vw,6.5rem)/-2);pointer-events:none;overflow:hidden}
+.shade-divider::before,.shade-divider::after{content:"";position:absolute;inset:-18% -6%}
+.shade-divider::before{background:linear-gradient(180deg,transparent 0%,rgba(245,241,232,.34) 38%,rgba(214,216,208,.46) 52%,rgba(90,98,92,.30) 68%,transparent 100%);filter:blur(6px)}
+.shade-divider::after{background:radial-gradient(70% 90% at 28% 50%,rgba(255,252,244,.55),transparent 62%),radial-gradient(60% 85% at 74% 46%,rgba(230,225,210,.42),transparent 64%);filter:blur(10px)}
+.shade-dark::before{background:linear-gradient(180deg,transparent 0%,rgba(190,196,190,.34) 36%,rgba(70,76,72,.58) 54%,rgba(8,10,9,.82) 74%,transparent 100%)}
+.shade-cream::before{background:linear-gradient(180deg,transparent 0%,rgba(250,246,236,.72) 40%,rgba(237,233,223,.88) 54%,rgba(196,180,150,.38) 72%,transparent 100%)}
+[data-theme="dark"] .shade-cream::before{background:linear-gradient(180deg,transparent 0%,rgba(205,200,186,.30) 40%,rgba(90,94,88,.5) 56%,rgba(10,10,10,.75) 76%,transparent 100%)}
+/* Hero title: solid soft-white, masked fade behind roofline (no photo-in-letters) */
+.hero-title-solid{color:rgba(255,255,255,.9);-webkit-text-stroke:0;-webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,1) 20%,rgba(0,0,0,.45) 65%,rgba(0,0,0,.05) 100%);mask-image:linear-gradient(to bottom,rgba(0,0,0,1) 20%,rgba(0,0,0,.45) 65%,rgba(0,0,0,.05) 100%);text-shadow:0 10px 30px rgba(30,58,95,.15);mix-blend-mode:soft-light}
+/* Header top scrim so content fades before logo/nav */
+.nav-scrim::before{content:"";position:absolute;inset:0 0 auto;height:7.5rem;pointer-events:none;background:linear-gradient(to bottom,rgba(8,10,12,.52),rgba(8,10,12,.22) 55%,transparent)}
+/* Native filmstrip (no pin): snap scroll, hidden scrollbar, drag */
+.filmstrip{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;cursor:grab}
+.filmstrip::-webkit-scrollbar{display:none}
+.filmstrip:active{cursor:grabbing}
+.filmstrip>*{scroll-snap-align:start}
+@media (prefers-reduced-motion:reduce){.shade-divider::before,.shade-divider::after{filter:none}}

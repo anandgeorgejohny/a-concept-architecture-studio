@@ -3,7 +3,7 @@ import Image from "next/image";
 import { ArrowRight, ArrowUpRight, Award, Leaf, Wind, Sun, Play } from "lucide-react";
 import { Reveal, EditorialCard, Magnetic, EnquiryForm, InstagramStrip, KineticText, ReelEmbed, Instagram } from "@/components/client";
 import { HomeHero, HeroBand } from "@/components/hero";
-import { VelocityMarquee, ScrubWords, HorizontalProjects } from "@/components/motion";
+import { VelocityMarquee, ScrubWords, HorizontalProjects, ShadeDivider } from "@/components/motion";
 import { studio, projects, services, processSteps, imagery, proof, mission } from "@/lib/data";
 
 const bySlug = (slug: string) => projects.find((p) => p.slug === slug)!;
@@ -14,9 +14,10 @@ export default function Home() {
   return (
     <>
       <HomeHero />
+      <ShadeDivider tone="mist" />
 
       {/* ===== PROOF, EARLY — demonstrated, not listed ===== */}
-      <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-24" aria-label="Recognition">
+      <section id="recognition" className="mx-auto max-w-7xl scroll-mt-24 px-5 py-16 sm:px-8 sm:py-24" aria-label="Recognition">
         <Reveal>
           <p className="eyebrow" style={{ color: "var(--bronze)" }}>Recognition &amp; press</p>
           <h2 className="font-mont mt-4 max-w-3xl text-4xl leading-[1.05] font-bold sm:text-6xl">
@@ -56,12 +57,13 @@ export default function Home() {
       </section>
 
 
+      <ShadeDivider tone="dark" />
       {/* ===== HENNING-STYLE MISSION SCENE ===== */}
       <section className="relative overflow-hidden bg-black text-[#f3ede2]">
         <div className="mx-auto max-w-[100rem] px-5 pt-20 sm:px-8">
           <p className="eyebrow text-white/60">Our ambition</p>
           <h2 aria-hidden className="font-mont mt-6 text-[clamp(3.4rem,13vw,12rem)] leading-[.86] font-extrabold tracking-[-.03em] text-[#d8d4cb] uppercase">
-            <span data-scrub-x="-4" className="block">A Concept</span>
+            <span data-scrub-x="-4" className="block"><span style={{ marginRight: ".18em" }}>A</span>Concept</span>
             <span data-scrub-x="4" className="block pl-[12vw] text-white/35">Studio</span>
           </h2>
           <div className="relative z-10 -mt-6 ml-auto max-w-xl lg:-mt-24">
@@ -77,9 +79,11 @@ export default function Home() {
         </div>
       </section>
 
+      <ShadeDivider tone="dark" />
       <HeroBand />
       <VelocityMarquee />
 
+      <ShadeDivider tone="cream" />
       {/* ===== 01 SELECTED WORKS — One line. One home. ===== */}
       <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-24">
         <Reveal>
@@ -119,8 +123,10 @@ export default function Home() {
         <Reveal className="mt-12 text-center"><Link href="/projects" className="btn-liquid">All {projects.length} projects in the index <ArrowRight size={16} /></Link></Reveal>
       </section>
 
+      <ShadeDivider tone="mist" />
       <HorizontalProjects heading={<>The <span className="font-serif-i normal-case" style={{ color: "var(--bronze2)" }}>filmstrip</span></>} />
 
+      <ShadeDivider tone="cream" />
       {/* ===== PROJECT INDEX ===== */}
       <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-24">
         <Reveal>
@@ -143,18 +149,23 @@ export default function Home() {
         <p className="mt-6 text-xs" style={{ color: "var(--faint)" }}>Each project links to its real post on the studio Instagram. Imagery shows the studio&apos;s design language; project photography is documented home by home.</p>
       </section>
 
+      <ShadeDivider tone="mist" />
       {/* ===== 02 ABOUT / MISSION ===== */}
       <section className="relative overflow-hidden" style={{ background: "var(--bg2)" }}>
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-2">
           <Reveal>
             <p className="eyebrow" style={{ color: "var(--bronze)" }}>02 — About the Studio · Rooted in Wayanad</p>
-            <h2 className="font-mont mt-4 text-5xl leading-[1] font-bold sm:text-7xl">Let&apos;s begin with<br /><span className="font-serif-i font-medium" style={{ color: "var(--bronze2)" }}>a concept.</span></h2>
-            <ScrubWords className="mt-7 max-w-xl text-lg leading-relaxed" text={mission} />
+            <h2 className="font-mont mt-4 text-4xl leading-[1.04] font-bold uppercase sm:text-6xl">One diagonal line.<br />One clear concept.<br /><span className="font-serif-i font-medium normal-case" style={{ color: "var(--bronze2)" }}>A home that breathes.</span></h2>
+            <p className="mt-7 max-w-xl text-lg leading-relaxed" style={{ color: "var(--muted)" }}>
+              Every site carries its own climate, slope, and silence. We strip away visual noise to design residences anchored in natural stone, warm timber, and effortless indoor-outdoor flow.
+            </p>
+            <ScrubWords className="mt-6 max-w-xl leading-relaxed" text={mission} />
             <p className="mt-6 max-w-xl leading-relaxed" style={{ color: "var(--muted)" }}>
-              Founded by {studio.founder}, a studio of the hills proven beyond them — homes and interiors across Wayanad and Kochi, each beginning with a single clear concept.
+              Led by {studio.founder} in Wayanad, A CONCEPT designs climate-responsive residences, boutique holiday homes, and tactile workspaces shaped around monsoon light, local stone, and living terrain.
             </p>
             <div className="mt-9 grid gap-3 sm:grid-cols-3">
-              {[{ icon: Wind, t: "Breeze first", d: "Openings placed for wind before view" }, { icon: Leaf, t: "Rooted in green", d: "Laterite, timber, tile and rain" }, { icon: Sun, t: "Warm, calm, elegant", d: "Light composed through the day" }].map(({ icon: Icon, t, d }) => (
+              {/* Single Accountability: one studio, sketch to handover */}
+              {[{ icon: Wind, t: "Site First", d: "We read wind, monsoon runoff, and canopy shadow before drawing a single wall." }, { icon: Leaf, t: "Honest Material", d: "Locally quarried laterite, seasoned teak, and raw lime plaster chosen to weather gracefully." }, { icon: Sun, t: "Quiet Thresholds", d: "Deep eaves and courtyards blur the boundary between sheltered room and open forest." }].map(({ icon: Icon, t, d }) => (
                 <div key={t} className="neu rounded-3xl p-5"><Icon size={22} style={{ color: "var(--green)" }} /><p className="font-mont mt-3 font-bold">{t}</p><p className="mt-1 text-xs leading-relaxed" style={{ color: "var(--muted)" }}>{d}</p></div>
               ))}
             </div>
@@ -172,12 +183,13 @@ export default function Home() {
         </div>
       </section>
 
+      <ShadeDivider tone="cream" />
       {/* ===== 03 SERVICES ===== */}
       <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
         <Reveal>
           <p className="eyebrow" style={{ color: "var(--bronze)" }}>03 — Services</p>
-          <h2 className="font-mont mt-4 text-5xl leading-[1] font-bold sm:text-7xl">Three crafts,<br /><span className="font-serif-i font-medium" style={{ color: "var(--bronze2)" }}>one hand.</span></h2>
-          <p className="mt-4 text-sm" style={{ color: "var(--muted)" }}>Architecture · Interior · Landscape — and renovation, the second life.</p>
+          <h2 className="font-mont mt-4 text-5xl leading-[1] font-bold sm:text-7xl">Three disciplines.<br /><span className="font-serif-i font-medium" style={{ color: "var(--bronze2)" }}>Zero compromise.</span></h2>
+          <p className="mt-4 text-sm" style={{ color: "var(--muted)" }}>Architecture, interior spatial design and landscape &amp; terrain — and renovation, the second life. Single accountability: from first sketch to final handover, one studio guides it all.</p>
         </Reveal>
         <div className="mt-12 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
           {services.map((s, i) => (
@@ -198,11 +210,12 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ===== ACHIEVEMENTS / MINISTER ===== */}
+      <ShadeDivider tone="dark" />
+      {/* ===== 04 ACHIEVEMENTS / MINISTER ===== */}
       <section className="relative overflow-hidden bg-[#0b0b0b] text-[#f3ede2]">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-[1fr_auto]">
           <Reveal>
-            <p className="eyebrow text-[#e2c298]">05 — With Gratitude</p>
+            <p className="eyebrow text-[#e2c298]">04 — With Gratitude</p>
             <h2 className="font-mont mt-4 text-4xl leading-[1.08] font-bold sm:text-6xl">A home is finished twice — once on site, and once in the <span className="font-serif-i font-medium text-[#e2c298]">appreciation</span> of the people who live in it.</h2>
             <p className="mt-6 max-w-xl leading-relaxed text-white/80">From a Vanitha cover in Kochi to appreciation from Kerala Agriculture Minister Shri T. Siddique for our design and interior work at N Kreatives, Wayanad — the recognition we value most is the trust of families who hand us their land, their apartment, their everyday life.</p>
             <div className="mt-8 flex flex-wrap gap-3">
@@ -214,13 +227,14 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ===== 04 PROCESS ===== */}
-      <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
+      <ShadeDivider tone="cream" />
+      {/* ===== 05 PROCESS ===== */}
+      <section id="process" className="mx-auto max-w-7xl scroll-mt-24 px-5 py-20 sm:px-8 sm:py-28">
         <Reveal>
-          <p className="eyebrow" style={{ color: "var(--bronze)" }}>04 — Process</p>
-          <h2 className="font-mont mt-4 text-5xl leading-[1] font-bold sm:text-7xl">From a line<br /><span className="font-serif-i font-medium" style={{ color: "var(--bronze2)" }}>to move-in.</span></h2>
+          <p className="eyebrow" style={{ color: "var(--bronze)" }}>05 — Process</p>
+          <h2 className="font-mont mt-4 text-5xl leading-[1] font-bold sm:text-7xl">From a line<br /><span className="font-serif-i font-medium" style={{ color: "var(--bronze2)" }}>to living.</span></h2>
         </Reveal>
-        <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+        <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-5">
           {processSteps.map((st, i) => (
             <Reveal key={st.index} delay={i * 0.06}>
               <div className="neu h-full rounded-[1.8rem] p-7">
@@ -233,8 +247,9 @@ export default function Home() {
         </div>
       </section>
 
+      <ShadeDivider tone="mist" />
       {/* ===== 06 STORIES ===== */}
-      <section className="mx-auto max-w-7xl px-5 pb-20 sm:px-8 sm:pb-28">
+      <section id="journal" className="mx-auto max-w-7xl scroll-mt-24 px-5 pb-20 sm:px-8 sm:pb-28">
         <Reveal>
           <p className="eyebrow" style={{ color: "var(--bronze)" }}>06 — Journal</p>
           <h2 className="font-mont mt-4 text-5xl leading-[1] font-bold sm:text-7xl">Stories from<br /><span className="font-serif-i font-medium" style={{ color: "var(--bronze2)" }}>the site.</span></h2>
@@ -256,6 +271,7 @@ export default function Home() {
         <div className="mt-14"><InstagramStrip /></div>
       </section>
 
+      <ShadeDivider tone="dark" />
       {/* ===== CTA / ENQUIRY ===== */}
       <section className="relative overflow-hidden bg-[#0b0b0b] text-[#f3ede2]">
         <Image src={imagery.heroNight} alt="" fill sizes="100vw" className="object-cover opacity-45" />
@@ -264,7 +280,7 @@ export default function Home() {
           <Reveal>
             <p className="eyebrow text-[#e2c298]">Start a project</p>
             <h2 className="font-mont mt-4 text-5xl leading-[1.02] font-bold sm:text-7xl">Have a plot<br />in the green?<br /><span className="font-serif-i font-medium text-[#e2c298]">Let&apos;s draw the line.</span></h2>
-            <p className="mt-6 max-w-md leading-relaxed text-white/82">Tell us what you&apos;re dreaming of. Shape your enquiry and it opens in WhatsApp, ready to send — the first conversation is simply that, a conversation.</p>
+            <p className="mt-6 max-w-md leading-relaxed text-white/82">Share your site location, approximate plot area, and vision. Our principal architect reviews every inquiry directly — {studio.founder} and the studio read each one personally.</p>
             <a href={studio.instagram} target="_blank" rel="noreferrer" className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-[#e2c298]"><Instagram size={16} /> {studio.instagramHandle}</a>
           </Reveal>
           <Reveal delay={0.12}><div className="liquid liquid-strong rounded-[2rem] p-6 text-white sm:p-8"><EnquiryForm compact /></div></Reveal>

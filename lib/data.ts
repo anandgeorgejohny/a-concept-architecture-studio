@@ -303,7 +303,7 @@ export const services = [
     slug: "architecture",
     index: "01",
     title: "Architecture",
-    line: "Homes and spaces shaped by land, light and breeze.",
+    line: "Climate-responsive villas and private estates engineered for natural cross-ventilation, deep overhangs, and panoramic framing.",
     description:
       "From the first concept sketch to drawings a builder can trust, we design buildings that belong to their place — oriented for Kerala's sun and monsoon, opened to green, and planned around real daily life.",
     scope: ["Concept design & massing", "Floor plans & elevations", "Working drawings & detailing", "Site coordination support"],
@@ -312,8 +312,8 @@ export const services = [
   {
     slug: "interior",
     index: "02",
-    title: "Interior",
-    line: "Rooms with warmth, proportion and calm.",
+    title: "Interior Spatial Design",
+    line: "Tactile material palettes — raw limestone, brushed bronze, and custom teak joinery — crafted to age with quiet warmth.",
     description:
       "Interiors treated as architecture at close range — material, colour, light and furniture composed so a space feels considered the moment you step in, and effortless every day after.",
     scope: ["Space planning & layouts", "Material & colour palettes", "Custom furniture & joinery", "Lighting design"],
@@ -322,8 +322,8 @@ export const services = [
   {
     slug: "landscape",
     index: "03",
-    title: "Landscape",
-    line: "Gardens that let Wayanad into the home.",
+    title: "Landscape & Terrain",
+    line: "Native planting, reflective water bodies, and contoured stonework that dissolve the boundary between house and forest.",
     description:
       "Courtyards, decks, planting and pathways that stitch a building into its landscape — so the green outside and the life inside are one continuous experience.",
     scope: ["Courtyard & garden design", "Planting plans", "Decks, paths & outdoor rooms", "Water & shade elements"],
@@ -342,19 +342,18 @@ export const services = [
 ];
 
 export const processSteps = [
-  { index: "01", title: "Listen & Site", text: "We walk the plot and read it: breeze, slope, green, neighbours, light." },
-  { index: "02", title: "Concept", text: "One clear line everything hangs on — the idea the whole home answers to." },
-  { index: "03", title: "Design & Materials", text: "Plans and views you can step into; materials chosen for character, not show." },
-  { index: "04", title: "Detail & Drawings", text: "Joinery, screens, stone and tile — every junction drawn before it is built." },
-  { index: "05", title: "Build Coordination", text: "On site with the craftsmen, holding the concept steady through every course." },
-  { index: "06", title: "Styling & Handover", text: "The rewarding moment — keys, and a home that already knows your rhythm." },
+  { index: "01", title: "Site Immersion", text: "Topographical mapping, sun-path studies, and soil analysis before a single line is drawn — we walk the plot and read its wind, slope and silence." },
+  { index: "02", title: "Concept & Massing", text: "One clear concept: spatial volumes, diagonal sightlines, and material moodboards tailored to how you live." },
+  { index: "03", title: "Technical Resolution", text: "Detailed structural, services and custom millwork documentation — joinery, screens, stone and tile drawn before they are built." },
+  { index: "04", title: "Craft & Construction", text: "On-site architectural supervision ensuring every joint, shadow gap, and finish meets specification." },
+  { index: "05", title: "Handover & Living", text: "Final commissioning, landscape maturity planning, and a home built to endure generations." },
 ];
 
-export const stats = [
-  { value: 4, suffix: "", label: "Crafts, one hand" },
-  { value: 16, suffix: "", label: "Projects in the index" },
-  { value: 90, suffix: "", label: "Stories on Instagram" },
-  { value: 3.5, suffix: "k", label: "Community following the work", decimals: 1 },
+export const stats: { value: number; suffix: string; label: string; decimals?: number }[] = [
+  { value: 3, suffix: "", label: "Disciplines, one hand" },
+  { value: 16, suffix: "", label: "Featured projects" },
+  { value: 1, suffix: "", label: "Vanitha magazine cover" },
+  { value: 1, suffix: "", label: "Volume Zero feature" },
 ];
 
 

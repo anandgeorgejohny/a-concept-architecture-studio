@@ -4,6 +4,7 @@ import Image from "next/image";
 import { ArrowRight, Wind, Leaf, Sun, Compass } from "lucide-react";
 import { PageHero } from "@/components/page-hero";
 import { Reveal, Counter, InstagramStrip, LogoMark, Instagram } from "@/components/client";
+import { ShadeDivider } from "@/components/motion";
 import { studio, stats, imagery } from "@/lib/data";
 export const metadata: Metadata = {
   title: "The Studio",
@@ -16,12 +17,13 @@ export default function StudioPage() {
         text="A CONCEPT Architecture Studio is a young Kerala practice with an old soul — designing homes, interiors and landscapes that listen to land, breeze and light before they say anything at all."
         image={imagery.wayanadMist} alt="Green forest hills — illustrative imagery" />
 
+      <ShadeDivider tone="cream" />
       <section className="relative overflow-hidden" style={{ background: "#e8e6e0", color: "#141414" }} aria-label="Studio composition">
         <div className="grid lg:grid-cols-2">
           <div className="relative flex min-h-[70svh] flex-col justify-between overflow-hidden p-6 sm:p-10">
             <div className="flex flex-wrap gap-2">{["Our Story","Founder","Philosophy","Recognition"].map(x=><span key={x} className="rounded-full border border-black/35 px-4 py-2 text-[.65rem] font-semibold tracking-[.2em] uppercase">{x}</span>)}</div>
             <div aria-hidden className="relative select-none">
-              <span className="font-serif-i block text-[clamp(4.5rem,13vw,11rem)] leading-[.82] font-semibold tracking-[-.02em]">A CONCEPT</span>
+              <span className="font-serif-i block text-[clamp(4.5rem,13vw,11rem)] leading-[.82] font-semibold tracking-[-.02em]"><span style={{ marginRight: ".18em" }}>A</span>CONCEPT</span>
               <span className="font-serif-i block pl-[18%] text-[clamp(3.4rem,10vw,8.5rem)] leading-[.85] text-black/55">STUDIO</span>
             </div>
             <p className="max-w-sm text-sm leading-relaxed text-black/65">Architecture · Interior · Landscape · Renovation — composed as one thought from Wayanad, Kerala, by {studio.founder}.</p>
@@ -36,6 +38,7 @@ export default function StudioPage() {
         </div>
       </section>
 
+      <ShadeDivider tone="mist" />
       <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20">
         <div className="grid items-center gap-12 lg:grid-cols-2">
           <Reveal>

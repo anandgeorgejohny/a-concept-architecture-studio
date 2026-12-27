@@ -3,7 +3,7 @@ import { Inter, Oswald, Fraunces, Anton, Pinyon_Script, Montserrat, Cormorant_Ga
 import Link from "next/link";
 import { Phone, Mail, MapPin, ArrowUpRight } from "lucide-react";
 import { Nav, Preloader, Cursor, MobileCTA, LogoLockup, LogoMark, Instagram } from "@/components/client";
-import { SmoothScroll, ScrollProgress } from "@/components/motion";
+import { SmoothScroll, ScrollProgress, ShadeDivider } from "@/components/motion";
 import { studio } from "@/lib/data";
 import "./globals.css";
 
@@ -46,6 +46,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Cursor />
         <Nav />
         <main>{children}</main>
+        <ShadeDivider tone="mist" />
         <footer className="relative overflow-hidden" style={{ background: "var(--bg2)", borderTop: "1px solid var(--line)" }}>
           <div className="pointer-events-none absolute -right-10 -bottom-24 opacity-[.05]" aria-hidden>
             <LogoMark size={380} />
@@ -87,7 +88,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               </div>
             </div>
             <div aria-hidden className="pointer-events-none mt-16 overflow-hidden text-center select-none">
-              <span data-footer-mega className="font-giant mega text-shade block translate-y-[.3em] text-[clamp(3.6rem,16.5vw,15rem)] opacity-30">A CONCEPT</span>
+              <span data-footer-mega className="font-giant mega text-shade block translate-y-[.3em] text-[clamp(3.6rem,16.5vw,15rem)] opacity-30"><span style={{ marginRight: ".18em" }}>A</span>CONCEPT</span>
             </div>
             <div className="mt-2 flex flex-col items-start justify-between gap-3 pt-6 text-xs sm:flex-row sm:items-center" style={{ borderTop: "1px solid var(--line)", color: "var(--faint)" }}>
               <p>© {new Date().getFullYear()} A CONCEPT Architecture Studio · Founded by {studio.founder}</p>
