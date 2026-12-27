@@ -18,7 +18,17 @@ const img = (id: string, w = 1400) =>
   `https://images.unsplash.com/photo-${id}?w=${w}&q=85&auto=format&fit=crop`;
 
 export const imagery = {
-  heroPoster: img("1613490493576-7fde63acd811", 1920),
+  heroDay: "/media/hero-day.webp",
+  heroNight: "/media/hero-night.webp",
+  heroFgDay: "/media/hero-fg-day.webp",
+  heroFgNight: "/media/hero-fg-night.webp",
+  poolHome: "/media/pool-home.webp",
+  glassHouse: "/media/glass-house.webp",
+  palmHome: "/media/palm-home.webp",
+  courtyard: "/media/courtyard.webp",
+  modernHome: "/media/modern-home.webp",
+  wayanadMist: "/media/wayanad-mist.webp",
+  heroPoster: "/media/hero-night.webp",
   heroVideoDesktop:
     "https://videos.pexels.com/video-files/7578541/7578541-hd_1920_1080_30fps.mp4",
   heroVideoMobile:
@@ -31,7 +41,7 @@ export const imagery = {
   studioDesk: img("1524758631624-e2822e304c36"),
 };
 
-export type Category = "Residence" | "Interior" | "Workspace" | "Holiday Home";
+export type Category = "Residence" | "Interior" | "Workspace" | "Holiday Home" | "Commercial" | "Institutional";
 
 export interface Project {
   slug: string;
@@ -71,7 +81,7 @@ export const projects: Project[] = [
       { label: "Studio", value: "A CONCEPT Architecture Studio" },
     ],
     instagram: "https://www.instagram.com/p/DVVAOAjE40R/",
-    image: img("1613490493576-7fde63acd811"),
+    image: imagery.modernHome,
     gallery: [img("1613977257363-707ba9348227"), img("1600607687920-4e2a09cf159d"), img("1512917774080-9991f1c4c750")],
     featured: true,
   },
@@ -92,7 +102,7 @@ export const projects: Project[] = [
       { label: "Type", value: "Residence" },
     ],
     instagram: "https://www.instagram.com/p/DP3zpZ2kz9O/",
-    image: img("1600585154340-be6161a56a0c"),
+    image: imagery.heroDay,
     gallery: [img("1600566753086-00f18fb6b3ea"), img("1616486338812-3dadae4b4ace"), img("1416879595882-3373a0480b5b")],
     featured: true,
   },
@@ -112,7 +122,7 @@ export const projects: Project[] = [
       { label: "Type", value: "Holiday Home" },
     ],
     instagram: "https://www.instagram.com/p/DfpCblUE8Ie/",
-    image: img("1518780664697-55e3ad937233"),
+    image: imagery.palmHome,
     gallery: [img("1470770841072-f978cf4d019e"), img("1441974231531-c6227db76b6e"), img("1586023492125-27b2c045efd7")],
   },
   {
@@ -131,7 +141,7 @@ export const projects: Project[] = [
       { label: "Studio", value: "A CONCEPT Architecture Studio" },
     ],
     instagram: "https://www.instagram.com/reel/Dgcsrejho-I/",
-    image: img("1600047509807-ba8f99d2cdde"),
+    image: imagery.courtyard,
     gallery: [img("1600585154526-990dced4db0d"), img("1598928506311-c55ded91a20c"), img("1466692476868-aef1dfb1e735")],
   },
   {
@@ -151,7 +161,7 @@ export const projects: Project[] = [
       { label: "Scope", value: "Interior Works" },
     ],
     instagram: "https://www.instagram.com/reel/DgNgxQUBeOz/",
-    image: img("1618221195710-dd6b41faaea6"),
+    image: imagery.glassHouse,
     gallery: [img("1600121848594-d8644e57abab"), img("1567016432779-094069958ea5"), img("1615873968403-89e068629265")],
   },
   {
@@ -170,7 +180,7 @@ export const projects: Project[] = [
       { label: "Scope", value: "Design by A CONCEPT" },
     ],
     instagram: "https://www.instagram.com/reel/DgCmbvhh6gd/",
-    image: img("1497366216548-37526070297c"),
+    image: imagery.poolHome,
     gallery: [img("1524758631624-e2822e304c36"), img("1493809842364-78817add7ffb"), img("1554995207-c18c203602cb")],
   },
   {
@@ -213,6 +223,79 @@ export const projects: Project[] = [
     image: img("1512917774080-9991f1c4c750"),
     gallery: [img("1613977257363-707ba9348227"), img("1522708323590-d24dbb6b0267"), img("1487958449943-2429e8be8625")],
   },
+  {
+    slug: "gopura", title: "GOPURA", category: "Interior", location: "Sobha Marina One, Kochi",
+    summary: "Cozy, colorful, elegant and peaceful — the apartment interior that travelled from concept to the cover of Vanitha Veedu.",
+    story: [
+      "GOPURA is our completed apartment interior at Sobha Marina One, Kochi, for actors Govind Padmasoorya (GP) and Gopika Anil — a home where vibrancy and calm share the same space.",
+      "The work became the cover of the famous Malayalam magazine Vanitha (Vanitha Veedu) — concept to cover. GP and Gopika's own video testimony says the rest better than we can.",
+    ],
+    facts: [
+      { label: "Location", value: "Sobha Marina One, Kochi" },
+      { label: "Clients", value: "Govind Padmasoorya & Gopika Anil" },
+      { label: "Recognition", value: "Vanitha Veedu magazine cover" },
+      { label: "Type", value: "Apartment Interior" },
+    ],
+    instagram: "https://www.instagram.com/reel/DIP8gFYy8qH/",
+    image: imagery.glassHouse, gallery: [imagery.poolHome, imagery.courtyard, imagery.modernHome], featured: true,
+  },
+  {
+    slug: "sibi-residence", title: "Sibi Residence", category: "Residence", location: "Amarakuni, Wayanad",
+    summary: "A Wayanad residence shared in short films from the site and the finished rooms.",
+    story: ["The Sibi Residence at Amarakuni, Wayanad, is part of the studio's growing body of homes in the green — documented in short videos on our Instagram."],
+    facts: [{ label: "Location", value: "Amarakuni, Wayanad" }, { label: "Type", value: "Residence" }],
+    instagram: "https://www.instagram.com/reel/CxgJN6-Scr0/",
+    image: imagery.palmHome, gallery: [imagery.heroDay, imagery.wayanadMist, imagery.courtyard],
+  },
+  {
+    slug: "dharan-villa", title: "Dharan Villa (Proposed)", category: "Residence", location: "Kenichira, Wayanad",
+    summary: "A proposed villa at Kenichira, Wayanad — one clear concept drawn from the land.",
+    story: ["Dharan is a proposed villa at Kenichira in Wayanad, shared by the studio as design views — the concept stage where every A CONCEPT home begins."],
+    facts: [{ label: "Location", value: "Kenichira, Wayanad" }, { label: "Status", value: "Proposed" }, { label: "Type", value: "Villa" }],
+    instagram: "https://www.instagram.com/p/DNlDFw3yj_-/",
+    image: imagery.modernHome, gallery: [imagery.heroNight, imagery.poolHome, imagery.wayanadMist],
+  },
+  {
+    slug: "dawn-meadow", title: "Dawn Meadow", category: "Residence", location: "Wayanad, Kerala", area: "715 sq.ft",
+    summary: "A compact 715 sq.ft home in Wayanad — small footprint, full life.",
+    story: ["Dawn Meadow proves a home does not need size to hold a life: 715 sq.ft in Wayanad, composed with the same care as our largest residences."],
+    facts: [{ label: "Location", value: "Wayanad, Kerala" }, { label: "Area", value: "715 sq.ft" }, { label: "Type", value: "Residence" }],
+    instagram: "https://www.instagram.com/p/CztexteSjK6/",
+    image: imagery.wayanadMist, gallery: [imagery.palmHome, imagery.heroDay, imagery.courtyard],
+  },
+  {
+    slug: "lvl-7-residence", title: "LVL 7 Residence", category: "Residence", location: "Wayanad, Kerala", area: "2,300 sq.ft",
+    summary: "2,300 sq.ft with an indoor courtyard merged with the workspace — green at the centre of work and home.",
+    story: ["LVL 7 Residence in Wayanad merges an indoor courtyard with the workspace across 2,300 sq.ft — landscape brought inside, so work and home breathe together."],
+    facts: [{ label: "Location", value: "Wayanad, Kerala" }, { label: "Area", value: "2,300 sq.ft" }, { label: "Idea", value: "Indoor courtyard + workspace" }],
+    instagram: "https://www.instagram.com/reel/C3acNxfSDNO/",
+    image: imagery.courtyard, gallery: [imagery.glassHouse, imagery.poolHome, imagery.modernHome], featured: true,
+  },
+  {
+    slug: "mattathil-residence", title: "Mattathil Residence", category: "Residence", location: "Amarakuni, Wayanad",
+    summary: "A family residence at Amarakuni, Wayanad, rooted in green.",
+    story: ["The Mattathil Residence at Amarakuni continues the studio's Wayanad story — homes shaped by breeze, shade and the rhythm of family life."],
+    facts: [{ label: "Location", value: "Amarakuni, Wayanad" }, { label: "Type", value: "Residence" }],
+    instagram: "https://www.instagram.com/p/CsinR6AyloU/",
+    image: imagery.heroDay, gallery: [imagery.palmHome, imagery.wayanadMist, imagery.glassHouse],
+  },
+  {
+    slug: "adoration-convent", title: "Adoration Convent", category: "Institutional", location: "Pulpally, Wayanad", area: "5,500 sq.ft",
+    summary: "A 5,500 sq.ft convent at Pulpally — quiet architecture for a life of prayer.",
+    story: ["The Adoration Convent at Pulpally, Wayanad, spans 5,500 sq.ft — institutional work held to the same standard of calm, light and material honesty as our homes."],
+    facts: [{ label: "Location", value: "Pulpally, Wayanad" }, { label: "Area", value: "5,500 sq.ft" }, { label: "Type", value: "Institutional" }],
+    instagram: "https://www.instagram.com/p/CuCBK9RygHM/",
+    image: imagery.wayanadMist, gallery: [imagery.heroDay, imagery.courtyard, imagery.palmHome],
+  },
+  {
+    slug: "holiday-home-850", title: "Holiday Home", category: "Holiday Home", location: "Wayanad, Kerala", area: "850 sq.ft",
+    summary: "An 850 sq.ft holiday home — a small retreat composed around green and quiet.",
+    story: ["This 850 sq.ft holiday home is a retreat in miniature: arrive, exhale, and let Wayanad's green do the rest."],
+    facts: [{ label: "Area", value: "850 sq.ft" }, { label: "Type", value: "Holiday Home" }],
+    instagram: "https://www.instagram.com/p/DMIWnh5yBwQ/",
+    image: imagery.poolHome, gallery: [imagery.heroNight, imagery.palmHome, imagery.wayanadMist],
+  },
+
 ];
 
 export const services = [
@@ -224,7 +307,7 @@ export const services = [
     description:
       "From the first concept sketch to drawings a builder can trust, we design buildings that belong to their place — oriented for Kerala's sun and monsoon, opened to green, and planned around real daily life.",
     scope: ["Concept design & massing", "Floor plans & elevations", "Working drawings & detailing", "Site coordination support"],
-    image: imagery.architecture,
+    image: imagery.heroDay,
   },
   {
     slug: "interior",
@@ -234,7 +317,7 @@ export const services = [
     description:
       "Interiors treated as architecture at close range — material, colour, light and furniture composed so a space feels considered the moment you step in, and effortless every day after.",
     scope: ["Space planning & layouts", "Material & colour palettes", "Custom furniture & joinery", "Lighting design"],
-    image: imagery.interior,
+    image: imagery.glassHouse,
   },
   {
     slug: "landscape",
@@ -244,21 +327,42 @@ export const services = [
     description:
       "Courtyards, decks, planting and pathways that stitch a building into its landscape — so the green outside and the life inside are one continuous experience.",
     scope: ["Courtyard & garden design", "Planting plans", "Decks, paths & outdoor rooms", "Water & shade elements"],
-    image: imagery.landscape,
+    image: imagery.wayanadMist,
+  },
+  {
+    slug: "renovation",
+    index: "04",
+    title: "Renovation",
+    line: "Old buildings, second lives — adaptive reuse with respect for what stands.",
+    description:
+      "We give existing buildings a second life — reading what is sound and beautiful in them, and composing the new around it rather than erasing it.",
+    scope: ["Adaptive reuse studies", "Renovation design", "Interior transformation", "Heritage-sensitive detailing"],
+    image: imagery.palmHome,
   },
 ];
 
 export const processSteps = [
-  { index: "01", title: "Concept", text: "Every project begins with A Concept — one clear idea drawn from your land, your life and your light." },
-  { index: "02", title: "Design", text: "Plans, forms and materials take shape together, reviewed with you at every step." },
-  { index: "03", title: "Detail", text: "Drawings and details are resolved so what is built matches what was imagined." },
-  { index: "04", title: "Build", text: "We stay close to the site as the work rises, guarding the idea through construction." },
-  { index: "05", title: "Handover", text: "You receive a finished space — and a home that already feels like yours." },
+  { index: "01", title: "Listen & Site", text: "We walk the plot and read it: breeze, slope, green, neighbours, light." },
+  { index: "02", title: "Concept", text: "One clear line everything hangs on — the idea the whole home answers to." },
+  { index: "03", title: "Design & Materials", text: "Plans and views you can step into; materials chosen for character, not show." },
+  { index: "04", title: "Detail & Drawings", text: "Joinery, screens, stone and tile — every junction drawn before it is built." },
+  { index: "05", title: "Build Coordination", text: "On site with the craftsmen, holding the concept steady through every course." },
+  { index: "06", title: "Styling & Handover", text: "The rewarding moment — keys, and a home that already knows your rhythm." },
 ];
 
 export const stats = [
-  { value: 3, suffix: "", label: "Design disciplines" },
-  { value: 8, suffix: "", label: "Featured projects" },
+  { value: 4, suffix: "", label: "Crafts, one hand" },
+  { value: 16, suffix: "", label: "Projects in the index" },
   { value: 90, suffix: "", label: "Stories on Instagram" },
   { value: 3.5, suffix: "k", label: "Community following the work", decimals: 1 },
+];
+
+
+export const mission = "In A Concept Studio, we ensure spaces that respond to the needs of people and the environment. We are rooted in technical excellence, driven by imagination and focused on a solitary goal: to deliver solutions that inspire clients and communities.";
+
+export const proof = [
+  { title: "Vanitha Cover", project: "GOPURA · Sobha Marina One, Kochi", text: "Our completed apartment interior for Govind Padmasoorya & Gopika Anil became the cover of Vanitha Veedu magazine — concept to cover.", reel: "DIP8gFYy8qH", href: "https://www.instagram.com/reel/DIP8gFYy8qH/" },
+  { title: "Celebrity Testimony", project: "Govind Padmasoorya (GP) & Gopika Anil", text: "Not just a testimonial — a video testimony from the actors themselves, in the home we designed for them.", reel: "DBlgKZ0yrTn", href: "https://www.instagram.com/reel/DBlgKZ0yrTn/" },
+  { title: "Minister Appreciation", project: "N Kreatives · Wayanad", text: "Design and interior work appreciated by Kerala Agriculture Minister Shri T. Siddique at the N Kreatives inauguration.", reel: "DgFtdQ0BjYC", href: "https://www.instagram.com/reel/DgFtdQ0BjYC/" },
+  { title: "Volume Zero Feature", project: "Vinu & Nisha Residence · Kochi", text: "Architecture by A CONCEPT Studio featured by Volume Zero architecture magazine.", reel: null, href: "https://www.instagram.com/p/De1mhffjmV7/" },
 ];

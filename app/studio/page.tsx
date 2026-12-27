@@ -14,12 +14,33 @@ export default function StudioPage() {
     <>
       <PageHero eyebrow="The studio" title="Rooted in" accent="green of Wayanad"
         text="A CONCEPT Architecture Studio is a young Kerala practice with an old soul — designing homes, interiors and landscapes that listen to land, breeze and light before they say anything at all."
-        image={imagery.forest} alt="Green forest hills — illustrative imagery" />
+        image={imagery.wayanadMist} alt="Green forest hills — illustrative imagery" />
+
+      <section className="relative overflow-hidden" style={{ background: "#e8e6e0", color: "#141414" }} aria-label="Studio composition">
+        <div className="grid lg:grid-cols-2">
+          <div className="relative flex min-h-[70svh] flex-col justify-between overflow-hidden p-6 sm:p-10">
+            <div className="flex flex-wrap gap-2">{["Our Story","Founder","Philosophy","Recognition"].map(x=><span key={x} className="rounded-full border border-black/35 px-4 py-2 text-[.65rem] font-semibold tracking-[.2em] uppercase">{x}</span>)}</div>
+            <div aria-hidden className="relative select-none">
+              <span className="font-serif-i block text-[clamp(4.5rem,13vw,11rem)] leading-[.82] font-semibold tracking-[-.02em]">A CONCEPT</span>
+              <span className="font-serif-i block pl-[18%] text-[clamp(3.4rem,10vw,8.5rem)] leading-[.85] text-black/55">STUDIO</span>
+            </div>
+            <p className="max-w-sm text-sm leading-relaxed text-black/65">Architecture · Interior · Landscape · Renovation — composed as one thought from Wayanad, Kerala, by {studio.founder}.</p>
+          </div>
+          <div className="relative min-h-[70svh] overflow-hidden bg-[#111]">
+            <Image src={imagery.heroNight} alt="Kerala home at dusk — illustrative imagery" fill sizes="(max-width:1024px) 100vw, 50vw" className="object-cover" />
+            <span className="ember-circle top-[12%] left-[8%] h-56 w-56" aria-hidden />
+            <span className="ember-circle right-[10%] bottom-[16%] h-80 w-80" style={{ animationDelay: "-4s" }} aria-hidden />
+            <span aria-hidden className="absolute top-0 left-[38%] h-full w-px rotate-[24deg] bg-white/45" />
+            <p className="font-serif-i absolute bottom-8 left-8 max-w-xs text-2xl text-[#f5f1e8]">“Let&apos;s begin with A Concept!”</p>
+          </div>
+        </div>
+      </section>
+
       <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20">
         <div className="grid items-center gap-12 lg:grid-cols-2">
           <Reveal>
             <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem]" style={{ boxShadow: "var(--shadow)" }}>
-              <Image src={imagery.studioDesk} alt="Studio workspace — illustrative imagery" fill sizes="(max-width:1024px) 92vw, 46vw" quality={82} className="object-cover" />
+              <Image src={imagery.courtyard} alt="Studio workspace — illustrative imagery" fill sizes="(max-width:1024px) 92vw, 46vw" quality={82} className="object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
               <div className="absolute bottom-0 left-0 p-7 text-[#f3ede2]">
                 <p className="eyebrow text-[#e2c298]">Founder &amp; Principal Architect</p>

@@ -7,14 +7,14 @@ import { Reveal, Magnetic } from "@/components/client";
 import { services, processSteps, imagery } from "@/lib/data";
 export const metadata: Metadata = {
   title: "Services — Architecture, Interior, Landscape",
-  description: "The three disciplines of A CONCEPT Architecture Studio, Wayanad: architecture, interior and landscape design composed as one idea.",
+  description: "The crafts of A CONCEPT Architecture Studio, Wayanad: architecture, interior, landscape and renovation composed as one idea.",
 };
 export default function ServicesPage() {
   return (
     <>
       <PageHero eyebrow="What we do" title="Services" accent="one composition"
-        text="Architecture, interior and landscape are not three separate purchases at A CONCEPT — they are one idea, drawn once and carried through every scale, from the roofline to the garden path."
-        image={imagery.interior} alt="Warm modern interior — illustrative imagery" />
+        text="Architecture, interior, landscape and renovation are not separate purchases at A CONCEPT — they are one idea, drawn once and carried through every scale, from the roofline to the garden path."
+        image={imagery.glassHouse} alt="Warm modern interior — illustrative imagery" />
       <section className="mx-auto max-w-7xl space-y-8 px-5 py-16 sm:px-8 sm:py-20">
         {services.map((s, i) => (
           <Reveal key={s.slug}>

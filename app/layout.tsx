@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Oswald, Fraunces, Anton, Pinyon_Script } from "next/font/google";
+import { Inter, Oswald, Fraunces, Anton, Pinyon_Script, Montserrat, Cormorant_Garamond, Manrope } from "next/font/google";
 import Link from "next/link";
 import { Phone, Mail, MapPin, ArrowUpRight } from "lucide-react";
 import { Nav, Preloader, Cursor, MobileCTA, LogoLockup, LogoMark, Instagram } from "@/components/client";
@@ -12,6 +12,9 @@ const oswald = Oswald({ subsets: ["latin"], variable: "--font-oswald", display: 
 const fraunces = Fraunces({ subsets: ["latin"], variable: "--font-fraunces", style: ["italic"], display: "swap" });
 const anton = Anton({ subsets: ["latin"], weight: "400", variable: "--font-anton", display: "swap" });
 const script = Pinyon_Script({ subsets: ["latin"], weight: "400", variable: "--font-script", display: "swap" });
+const mont = Montserrat({ subsets: ["latin"], weight: ["400","500","600","700","800"], variable: "--font-mont", display: "swap" });
+const cormorant = Cormorant_Garamond({ subsets: ["latin"], style: ["italic"], weight: ["500","600"], variable: "--font-cormorant", display: "swap" });
+const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", display: "swap" });
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://a-concept-architecture-studio.vercel.app";
 
@@ -24,17 +27,17 @@ export const metadata: Metadata = {
     title: "A CONCEPT Architecture Studio — Let's begin with A Concept!",
     description: "Architecture · Interior · Landscape from Wayanad, Kerala. Homes designed for the breeze, the green and slow living.",
     type: "website", locale: "en_IN",
-    images: [{ url: "https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=1600&q=85&auto=format&fit=crop", width: 1600, height: 900, alt: "A CONCEPT Architecture Studio" }],
+    images: [{ url: "/media/hero-night.webp", width: 1920, height: 1080, alt: "A CONCEPT Architecture Studio" }],
   },
   twitter: { card: "summary_large_image", title: "A CONCEPT Architecture Studio", description: "Architecture · Interior · Landscape — Wayanad, Kerala." },
   robots: { index: true, follow: true },
 };
 
-const themeScript = `(function(){try{var t=localStorage.getItem('ac-theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'dark';}catch(e){document.documentElement.dataset.theme='dark';}})();`;
+const themeScript = `(function(){try{var t=localStorage.getItem('ac-theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'light';}catch(e){document.documentElement.dataset.theme='light';}})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-theme="dark" suppressHydrationWarning className={`${inter.variable} ${oswald.variable} ${fraunces.variable} ${anton.variable} ${script.variable}`}>
+    <html lang="en" data-theme="light" suppressHydrationWarning className={`${inter.variable} ${oswald.variable} ${fraunces.variable} ${anton.variable} ${script.variable} ${mont.variable} ${cormorant.variable} ${manrope.variable}`}>
       <head><script dangerouslySetInnerHTML={{ __html: themeScript }} /></head>
       <body>
         <SmoothScroll />
@@ -70,7 +73,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <div>
                 <p className="eyebrow" style={{ color: "var(--faint)" }}>Disciplines</p>
                 <ul className="mt-4 space-y-2.5 text-sm" style={{ color: "var(--muted)" }}>
-                  <li>Architecture</li><li>Interior</li><li>Landscape</li>
+                  <li>Architecture</li><li>Interior</li><li>Landscape</li><li>Renovation</li>
                 </ul>
               </div>
               <div>

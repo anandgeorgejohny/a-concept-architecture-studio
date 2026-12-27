@@ -9,7 +9,7 @@
   --neu-a: rgba(255,255,255,.05); --neu-b: rgba(0,0,0,.6);
 }
 [data-theme="light"] {
-  --bg: #f3ede2; --bg2: #ece3d2; --surface: #faf6ec; --surface2: #fffdf6;
+  --bg: #f5f1e8; --bg2: #ede9df; --surface: #faf6ec; --surface2: #fffdf6;
   --text: #171512; --muted: rgba(23,21,18,.64); --faint: rgba(23,21,18,.4);
   --line: rgba(23,21,18,.14); --bronze: #9a6f3f; --bronze2: #b98a52;
   --green: #3f6b45; --glass: rgba(255,253,246,.55); --glass-strong: rgba(250,246,236,.72);
@@ -19,7 +19,7 @@
 html { scroll-behavior: smooth; }
 body { background: var(--bg); color: var(--text); font-family: var(--font-inter), system-ui, sans-serif; overflow-x: hidden; transition: background .5s ease, color .5s ease; }
 ::selection { background: var(--bronze); color: #0b0b0b; }
-.font-display { font-family: var(--font-oswald), sans-serif; }
+.font-display { font-family: var(--font-mont), var(--font-oswald), sans-serif; }
 .font-serif-i { font-family: var(--font-fraunces), serif; font-style: italic; }
 .eyebrow { letter-spacing: .34em; text-transform: uppercase; font-size: .68rem; font-weight: 600; }
 
@@ -235,3 +235,23 @@ html.lenis, html.lenis body { height: auto; }
 .btn-outline:hover{background:#f3ede2;color:#0b0b0b;transform:translateY(-2px)}
 .scene-frame{transform-origin:50% 60%}
 @media (prefers-reduced-motion:reduce){.editorial-img,.hover-swap{transition:none}}
+
+/* v5 attached-design language: cream editorial + day/night hero */
+body{font-family:var(--font-manrope),var(--font-inter),system-ui,sans-serif}
+.font-mont{font-family:var(--font-mont),sans-serif}
+.font-serif-i{font-family:var(--font-cormorant),var(--font-fraunces),serif}
+.hero-layer{transition:opacity .8s ease}
+.layer-night{opacity:0}
+[data-theme="dark"] .layer-night{opacity:1}
+[data-theme="dark"] .layer-day{opacity:0}
+@media (prefers-reduced-motion:reduce){.hero-layer{transition:none}}
+/* v5 reference scenes: EMBER / Henning Larsen / Booking / go.arch adaptations */
+.halftone{position:relative;overflow:hidden}
+.halftone img{filter:grayscale(1) contrast(1.25) brightness(.82)}
+.halftone::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle,rgba(0,0,0,.88) 1.1px,transparent 1.5px);background-size:5px 5px;mix-blend-mode:multiply;opacity:.72}
+.blob-glass{border-radius:42% 58% 55% 45%/48% 42% 58% 52%;background:linear-gradient(135deg,rgba(243,237,226,.16),rgba(243,237,226,.05));border:1px solid rgba(243,237,226,.28);backdrop-filter:blur(14px) saturate(140%);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 30px 80px rgba(0,0,0,.5);transition:border-radius 1.4s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1)}
+.blob-glass:hover{border-radius:55% 45% 42% 58%/45% 58% 42% 55%;transform:translateY(-6px) rotate(-.6deg)}
+@keyframes circle-drift{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(26px,-18px) rotate(8deg)}}
+.ember-circle{position:absolute;border:1px solid rgba(245,241,232,.75);border-radius:999px;pointer-events:none;animation:circle-drift 11s ease-in-out infinite}
+.booking-panel{background:linear-gradient(165deg,rgba(245,241,232,.94),rgba(237,233,223,.78) 55%,rgba(196,154,108,.55));backdrop-filter:blur(16px) saturate(140%)}
+@media (prefers-reduced-motion:reduce){.ember-circle{animation:none}.blob-glass{transition:none}}

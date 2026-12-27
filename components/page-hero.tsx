@@ -1,52 +1,41 @@
 import Image from "next/image";
-import { Reveal, HeroFx, GlassWord } from "@/components/client";
+import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
+import { Reveal, HeroFx } from "@/components/client";
 
-/* v2 typographic page hero: giant image-filled title, outline echo,
-   script accent, glass stripes, corner meta — same system as the home poster. */
+/* v5 inner-page hero — attached cream editorial: framed image, Montserrat
+   title, Cormorant accent, thin rules, breadcrumb, parallax scrub. */
 export function PageHero({ eyebrow, title, accent, text, image, alt }: {
   eyebrow: string; title: string; accent?: string; text: string; image: string; alt: string;
 }) {
-  const words = title.toUpperCase();
   return (
-    <section className="vignette relative overflow-hidden bg-[#0b0b0b] text-[#f3ede2]">
-      <HeroFx className="relative">
-        <Image data-hero-bg src={image} alt={alt} fill priority quality={85} sizes="100vw" className="object-cover opacity-60" />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/35 to-[#0b0b0b]" />
-        <div className="glass-stripes opacity-70" aria-hidden />
-        <div className="beam absolute inset-0" aria-hidden
-          style={{ transform: "translateX(calc((var(--mx, .5) - .5) * 50px))", transition: "transform 1s cubic-bezier(.22,1,.36,1)" }} />
-        <div className="relative z-[2] mx-auto max-w-[100rem] px-5 pt-32 sm:px-8 sm:pt-36">
-          <div className="flex items-start justify-between gap-4 text-[.62rem] font-semibold tracking-[.32em] uppercase text-white/70">
-            <span>{eyebrow}</span>
-            <span className="hidden md:block">A CONCEPT — Architecture Studio</span>
-            <span className="text-right">Wayanad · Kerala</span>
+    <section className="relative overflow-hidden" style={{ background: "var(--bg)" }}>
+      <div className="p-2.5 pt-[5.5rem] sm:p-3.5 sm:pt-24">
+        <HeroFx className="relative overflow-hidden rounded-[26px] bg-[#101820] text-[#f5f1e8] sm:rounded-[32px]">
+          <div className="relative flex min-h-[72svh] flex-col justify-end">
+            <Image data-hero-bg src={image} alt={alt} fill priority quality={85} sizes="100vw" className="object-cover" />
+            <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/15 to-black/72" aria-hidden />
+            <div className="relative z-[2] mx-auto w-full max-w-[100rem] px-5 pt-16 sm:px-8">
+              <div className="flex items-center justify-between gap-4 text-[.62rem] font-semibold tracking-[.3em] uppercase text-white/80">
+                <span>{eyebrow}</span><span className="hidden md:block">A CONCEPT — Architecture Studio</span><span>Wayanad · Kerala</span>
+              </div>
+              <nav aria-label="Breadcrumb" className="mt-6 text-xs tracking-[.18em] uppercase text-white/70">
+                <Link href="/" className="hover:text-white">Home</Link><span aria-hidden> / </span><span aria-current="page" className="text-white">{title}</span>
+              </nav>
+            </div>
+            <div className="relative z-[2] mx-auto w-full max-w-[100rem] px-5 pt-10 pb-14 sm:px-8 sm:pb-16">
+              <Reveal>
+                <h1 className="font-mont text-[clamp(3rem,10vw,8.5rem)] leading-[.94] font-extrabold tracking-[-.02em] uppercase">
+                  {title}
+                  {accent && <span className="font-serif-i block text-[clamp(1.8rem,4.5vw,3.6rem)] font-medium normal-case" style={{ color: "#f0dfc2" }}>{accent}</span>}
+                </h1>
+                <p className="mt-7 max-w-2xl border-l-2 border-[#c49a6c] pl-5 leading-relaxed text-white/88 sm:text-lg">{text}</p>
+                <Link href="/" className="mt-8 inline-flex items-center gap-2 text-xs font-semibold tracking-[.24em] uppercase text-white/75 hover:text-white"><ArrowLeft size={14} /> Back home</Link>
+              </Reveal>
+            </div>
           </div>
-        </div>
-        <div className="relative z-[2] px-2 pt-8 sm:px-4">
-          <h1 className="sr-only">{title}{accent ? ` — ${accent}` : ""}</h1>
-          <div aria-hidden className="relative text-center select-none">
-            <span data-scrub-x="-3" className="block">
-              <GlassWord text={words} img={image}
-                style={{ fontSize: `clamp(3rem, ${Math.min(19, 168 / Math.max(words.length, 1))}vw, 16rem)` }} />
-            </span>
-            {accent && (
-              <span data-float-scrub className="font-script absolute right-[4%] -bottom-[.34em] max-w-[92%] rotate-[-3deg] text-[clamp(2.3rem,6.5vw,5.5rem)] leading-none whitespace-nowrap text-[#e2c298] drop-shadow-[0_6px_24px_rgba(0,0,0,.7)]">
-                {accent}
-              </span>
-            )}
-          </div>
-        </div>
-        <div className="relative z-[2] mx-auto max-w-[100rem] px-5 pt-20 pb-16 sm:px-8 sm:pb-20">
-          <Reveal delay={.15}>
-            <p className="max-w-2xl border-l-2 border-[#c49a6c] pl-5 leading-relaxed text-white/85 sm:text-lg">{text}</p>
-          </Reveal>
-        </div>
-        <div aria-hidden className="relative overflow-hidden select-none">
-          <span className="font-giant mega text-outline-cream block translate-y-[.38em] text-center text-[clamp(3.4rem,16vw,15rem)] opacity-25">
-            {words}
-          </span>
-        </div>
-      </HeroFx>
+        </HeroFx>
+      </div>
     </section>
   );
 }

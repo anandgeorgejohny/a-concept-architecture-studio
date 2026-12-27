@@ -18,8 +18,13 @@ export default function ContactPage() {
     <>
       <PageHero eyebrow="Begin a conversation" title="Let's begin" accent="with A Concept!"
         text="A plot in Wayanad, a family home anywhere in Kerala, an interior that needs warmth, a garden that needs a soul — tell us the dream. The studio reads every enquiry personally."
-        image={imagery.garden} alt="Green garden — illustrative imagery" />
-      <section className="mx-auto grid max-w-7xl gap-10 px-5 py-16 pb-24 sm:px-8 lg:grid-cols-[1fr_1.25fr]">
+        image={imagery.palmHome} alt="Green garden — illustrative imagery" />
+      <section className="mx-auto max-w-7xl px-5 py-16 pb-24 sm:px-8">
+        <div className="mb-12 flex flex-wrap items-end justify-between gap-4">
+          <h2 className="font-mont text-5xl font-extrabold tracking-tight uppercase sm:text-7xl">Get in <span className="font-serif-i font-medium normal-case" style={{ color: "var(--bronze2)" }}>touch</span></h2>
+          <p className="text-xs font-semibold tracking-[.26em] uppercase" style={{ color: "var(--faint)" }}>{studio.phoneDisplay} · {studio.email}</p>
+        </div>
+        <div className="grid gap-10 lg:grid-cols-[1fr_1.25fr]">
         <Reveal>
           <div className="space-y-4">
             {channels.map(({ icon: Icon, label, value, href }) => (
@@ -44,7 +49,8 @@ export default function ContactPage() {
             </div>
           </div>
         </Reveal>
-        <Reveal delay={.12}><EnquiryForm /></Reveal>
+        <Reveal delay={.12}><div className="rounded-[2rem] bg-[#111110] p-2 text-[#f3ede2]"><EnquiryForm /></div></Reveal>
+        </div>
       </section>
     </>
   );

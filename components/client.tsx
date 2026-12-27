@@ -440,7 +440,7 @@ export function EnquiryForm({ compact = false }: { compact?: boolean }) {
 }
 
 /* ---------- Projects filter explorer ---------- */
-const filters = ["All", "Residence", "Interior", "Workspace", "Holiday Home"] as const;
+const filters = ["All", "Residence", "Interior", "Workspace", "Holiday Home", "Commercial", "Institutional"] as const;
 export function ProjectsExplorer() {
   const [active, setActive] = useState<(typeof filters)[number]>("All");
   const list = active === "All" ? projects : projects.filter((p) => p.category === active);
@@ -585,5 +585,62 @@ export function EditorialCard({ project, index }: { project: Project; index: num
         View project <ArrowRight size={14} className="transition group-hover:translate-x-1" />
       </span>
     </Link>
+  );
+}
+
+/* ---------- Instagram reel embed with click-to-load facade ---------- */
+export function ReelEmbed({ reel, title, poster }: { reel: string; title: string; poster: string }) {
+  const [load, setLoad] = useState(false);
+  return (
+    <div className="relative mx-auto aspect-[9/16] w-full max-w-[340px] overflow-hidden rounded-[1.6rem] bg-black" style={{ boxShadow: "var(--shadow)" }}>
+      {load ? (
+        <iframe src={`https://www.instagram.com/reel/${reel}/embed`} title={title} loading="lazy"
+          className="absolute inset-0 h-full w-full border-0" allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen />
+      ) : (
+        <button type="button" onClick={() => setLoad(true)} className="group absolute inset-0 text-left" aria-label={`Play Instagram reel: ${title}`}>
+          <Image src={poster} alt="" fill sizes="340px" className="object-cover opacity-80 transition duration-700 group-hover:scale-105" />
+          <span className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" aria-hidden />
+          <span className="absolute top-1/2 left-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/50 bg-white/15 text-white backdrop-blur-md transition group-hover:scale-110" aria-hidden>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+          </span>
+          <span className="absolute right-4 bottom-4 left-4 text-sm font-semibold text-white">{title}
+            <span className="mt-1 block text-[.65rem] font-medium tracking-[.22em] uppercase opacity-75">Watch on Instagram</span>
+          </span>
+        </button>
+      )}
+    </div>
+  );
+}
+
+/* ---------- Gallery with lightbox ---------- */
+export function GalleryLightbox({ images, title }: { images: string[]; title: string }) {
+  const [open, setOpen] = useState<number | null>(null);
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(null); if (open !== null && e.key === "ArrowRight") setOpen((open + 1) % images.length); if (open !== null && e.key === "ArrowLeft") setOpen((open - 1 + images.length) % images.length); };
+    window.addEventListener("keydown", onKey); return () => window.removeEventListener("keydown", onKey);
+  }, [open, images.length]);
+  return (
+    <>
+      <div className="grid gap-4 sm:grid-cols-3">
+        {images.map((g, i) => (
+          <button key={g + i} type="button" onClick={() => setOpen(i)} aria-label={`Open image ${i + 1} of ${title}`}
+            className={`group relative overflow-hidden rounded-[1.6rem] ${i === 0 ? "aspect-[4/5] sm:translate-y-6" : "aspect-[4/5]"}`}>
+            <Image src={g} alt={`${title} atmosphere ${i + 1} — illustrative imagery`} fill sizes="(max-width:640px) 92vw, 30vw" quality={82} className="editorial-img object-cover" />
+            <span className="chip absolute bottom-4 left-4 opacity-0 transition group-hover:opacity-100">View</span>
+          </button>
+        ))}
+      </div>
+      {open !== null && (
+        <div className="fixed inset-0 z-[90] flex items-center justify-center bg-black/92 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label={`${title} gallery`} onClick={() => setOpen(null)}>
+          <div className="relative aspect-[4/3] w-full max-w-5xl overflow-hidden rounded-[1.6rem]" onClick={(e) => e.stopPropagation()}>
+            <Image src={images[open]} alt={`${title} image ${open + 1}`} fill sizes="100vw" quality={88} className="object-cover" />
+            <button type="button" onClick={() => setOpen(null)} aria-label="Close" className="liquid absolute top-4 right-4 flex h-11 w-11 items-center justify-center rounded-full text-white"><X size={18} /></button>
+            <button type="button" onClick={() => setOpen((open - 1 + images.length) % images.length)} aria-label="Previous image" className="liquid absolute top-1/2 left-4 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full text-white"><ChevronLeft size={18} /></button>
+            <button type="button" onClick={() => setOpen((open + 1) % images.length)} aria-label="Next image" className="liquid absolute top-1/2 right-4 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full text-white"><ChevronRight size={18} /></button>
+            <span className="chip absolute bottom-4 left-1/2 -translate-x-1/2">{open + 1} / {images.length}</span>
+          </div>
+        </div>
+      )}
+    </>
   );
 }

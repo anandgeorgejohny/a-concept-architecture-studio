@@ -1,13 +1,15 @@
 {
   "name": "a-concept-architecture-studio",
-  "version": "4.0.0",
+  "version": "5.0.0",
   "private": true,
   "description": "A CONCEPT Architecture Studio \u2014 Architecture, Interior, Landscape. Wayanad, Kerala. Complete website: Next.js frontend + API backend, dark/light themes, enquiry system with optional Postgres persistence.",
   "engines": {
     "node": ">=20"
   },
   "scripts": {
+    "predev": "node scripts/prepare-assets.mjs",
     "dev": "next dev",
+    "prebuild": "node scripts/prepare-assets.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "next lint"

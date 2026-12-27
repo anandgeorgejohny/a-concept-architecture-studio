@@ -2,21 +2,17 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, MapPin } from "lucide-react";
-import { Reveal, TiltCard, Magnetic, Instagram, HeroFx, GlassWord } from "@/components/client";
-import { projects } from "@/lib/data";
+import { ArrowLeft, ArrowRight, MapPin, Award } from "lucide-react";
+import { Reveal, TiltCard, Magnetic, Instagram, HeroFx, ReelEmbed, GalleryLightbox } from "@/components/client";
+import { projects, imagery } from "@/lib/data";
 
 export function generateStaticParams() { return projects.map((p) => ({ slug: p.slug })); }
-
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const p = projects.find((x) => x.slug === slug);
   if (!p) return { title: "Project not found" };
-  return {
-    title: p.title,
-    description: `${p.title}${p.location ? `, ${p.location}` : ""} — ${p.summary} By A CONCEPT Architecture Studio, Wayanad.`,
-    openGraph: { title: `${p.title} · A CONCEPT Architecture Studio`, description: p.summary, images: [{ url: p.image }] },
-  };
+  return { title: p.title, description: `${p.title}${p.location ? `, ${p.location}` : ""} — ${p.summary} By A CONCEPT Architecture Studio, Wayanad.`,
+    openGraph: { title: `${p.title} · A CONCEPT Architecture Studio`, description: p.summary, images: [{ url: p.image }] } };
 }
 
 export default async function ProjectDetail({ params }: { params: Promise<{ slug: string }> }) {
@@ -26,60 +22,44 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
   const p = projects[idx];
   const next = projects[(idx + 1) % projects.length];
   const related = projects.filter((x) => x.slug !== p.slug && x.category === p.category).slice(0, 2);
-  const more = (related.length ? related : projects.filter((x) => x.slug !== p.slug).slice(0, 2));
+  const more = related.length ? related : projects.filter((x) => x.slug !== p.slug).slice(0, 2);
   return (
     <>
-      <section className="vignette relative overflow-hidden bg-[#0b0b0b] text-[#f3ede2]">
-       <HeroFx className="relative flex min-h-[92svh] flex-col justify-end">
-        <Image data-hero-bg src={p.image} alt={`${p.title} — illustrative architectural imagery`} fill priority quality={85} sizes="100vw" className="object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/20 to-[#0b0b0b]" />
-        <div className="glass-stripes opacity-60" aria-hidden />
-        <div className="beam absolute inset-0" aria-hidden
-          style={{ transform: "translateX(calc((var(--mx, .5) - .5) * 50px))", transition: "transform 1s cubic-bezier(.22,1,.36,1)" }} />
-        <div className="relative z-[2] mx-auto w-full max-w-[100rem] px-5 pt-40 pb-14 sm:px-8">
-          <Reveal>
-            <Link href="/projects" className="liquid inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-medium text-white">
-              <ArrowLeft size={15} /> All projects
-            </Link>
-          </Reveal>
-          <Reveal delay={.08}>
-            <p className="eyebrow mt-8 flex flex-wrap items-center gap-3 text-[#e2c298]">
-              {p.category}{p.location && <span className="flex items-center gap-1.5 normal-case tracking-normal"><MapPin size={13} />{p.location}</span>}{p.area && <span>· {p.area}</span>}
-            </p>
-            <h1 className="sr-only">{p.title}</h1>
-            <div aria-hidden className="relative mt-4 select-none">
-              <span data-scrub-x="-3" className="block">
-                <GlassWord text={p.title.toUpperCase()} img={p.image}
-                  style={{ fontSize: `clamp(2.6rem, ${Math.min(15, 150 / Math.max(p.title.length, 1))}vw, 12.5rem)` }} />
-              </span>
-              <span className="font-script absolute right-[2%] -bottom-[.36em] rotate-[-3deg] text-[clamp(2.2rem,6vw,5rem)] leading-none whitespace-nowrap text-[#e2c298] drop-shadow-[0_6px_24px_rgba(0,0,0,.7)]">
-                {p.category.toLowerCase()}
-              </span>
+      <section className="relative overflow-hidden" style={{ background: "var(--bg)" }}>
+        <div className="p-2.5 pt-[5.5rem] sm:p-3.5 sm:pt-24">
+          <HeroFx className="relative overflow-hidden rounded-[26px] bg-[#101820] text-[#f5f1e8] sm:rounded-[32px]">
+            <div className="relative flex min-h-[86svh] flex-col justify-end">
+              <Image data-hero-bg src={p.image} alt={`${p.title} — illustrative architectural imagery`} fill priority quality={85} sizes="100vw" className="object-cover" />
+              <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/15 to-black/75" aria-hidden />
+              <div className="relative z-[2] mx-auto w-full max-w-[100rem] px-5 pt-14 sm:px-8">
+                <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-3 text-xs tracking-[.18em] uppercase text-white/75">
+                  <Link href="/" className="hover:text-white">Home</Link><span aria-hidden>/</span>
+                  <Link href="/projects" className="hover:text-white">Projects</Link><span aria-hidden>/</span>
+                  <span aria-current="page" className="text-white">{p.title}</span>
+                  <Link href="/projects" className="liquid ml-auto inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-medium normal-case tracking-normal text-white"><ArrowLeft size={15} /> All projects</Link>
+                </nav>
+              </div>
+              <div className="relative z-[2] mx-auto w-full max-w-[100rem] px-5 pt-16 pb-14 sm:px-8 sm:pb-16">
+                <Reveal>
+                  <p className="eyebrow flex flex-wrap items-center gap-3 text-[#f0dfc2]">{String(idx + 1).padStart(2, "0")} · {p.category}
+                    {p.location && <span className="flex items-center gap-1.5 normal-case tracking-normal"><MapPin size={13} />{p.location}</span>}{p.area && <span>· {p.area}</span>}</p>
+                  <h1 className="font-mont mt-4 text-[clamp(2.8rem,9vw,8rem)] leading-[.94] font-extrabold tracking-[-.02em] uppercase">{p.title}</h1>
+                  <p className="font-serif-i mt-5 max-w-2xl text-2xl text-white/92 sm:text-3xl">{p.summary}</p>
+                </Reveal>
+              </div>
             </div>
-            <p className="font-serif-i mt-14 max-w-2xl text-xl text-white/90 sm:text-2xl">{p.summary}</p>
-          </Reveal>
+          </HeroFx>
         </div>
-       </HeroFx>
       </section>
 
       <section className="mx-auto grid max-w-7xl gap-12 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-[1.5fr_1fr]">
         <Reveal>
           <p className="eyebrow" style={{ color: "var(--bronze)" }}>The story</p>
-          {p.story.map((para) => (
-            <p key={para.slice(0, 24)} className="mt-5 text-lg leading-relaxed" style={{ color: "var(--muted)" }}>{para}</p>
-          ))}
-          <div className="mt-10 grid gap-4 sm:grid-cols-3">
-            {p.gallery.map((g, i) => (
-              <div key={g} className={`relative overflow-hidden rounded-3xl ${i === 0 ? "aspect-[4/5] sm:translate-y-6" : "aspect-[4/5]"}`}>
-                <Image src={g} alt={`${p.title} atmosphere ${i + 1} — illustrative imagery`} fill sizes="(max-width:640px) 92vw, 30vw" quality={82} className="object-cover" />
-              </div>
-            ))}
-          </div>
-          <p className="mt-10 text-xs" style={{ color: "var(--faint)" }}>
-            Imagery on this page is illustrative atmosphere, not photography of {p.title}. See the studio&apos;s own post for the real project.
-          </p>
+          {p.story.map((para) => <p key={para.slice(0, 24)} className="mt-5 text-lg leading-relaxed" style={{ color: "var(--muted)" }}>{para}</p>)}
+          <div className="mt-12"><GalleryLightbox images={p.gallery} title={p.title} /></div>
+          <p className="mt-12 text-xs" style={{ color: "var(--faint)" }}>Imagery is illustrative of the studio&apos;s design language, not photography of {p.title}. See the studio&apos;s own post for the real project.</p>
         </Reveal>
-        <Reveal delay={.12}>
+        <Reveal delay={0.12}>
           <aside className="liquid sticky top-28 rounded-[1.8rem] p-7">
             <p className="eyebrow relative z-10" style={{ color: "var(--bronze)" }}>Project facts</p>
             <dl className="relative z-10 mt-5 space-y-4">
@@ -90,29 +70,55 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
                 </div>
               ))}
             </dl>
-            <a href={p.instagram} target="_blank" rel="noreferrer" className="btn-liquid relative z-10 mt-6 w-full justify-center">
-              <Instagram size={16} /> View on Instagram
-            </a>
-            <Magnetic>
-              <Link href="/contact" className="btn-liquid btn-bronze relative z-10 mt-3 w-full justify-center">
-                Dreaming of something like this? <ArrowRight size={16} />
-              </Link>
-            </Magnetic>
+            <a href={p.instagram} target="_blank" rel="noreferrer" className="btn-liquid relative z-10 mt-6 w-full justify-center"><Instagram size={16} /> View on Instagram</a>
+            <Magnetic><Link href="/contact" className="btn-liquid btn-bronze relative z-10 mt-3 w-full justify-center">Dreaming of something like this? <ArrowRight size={16} /></Link></Magnetic>
           </aside>
         </Reveal>
       </section>
 
-      <section className="mx-auto max-w-7xl px-5 pb-24 sm:px-8">
-        <Reveal>
-          <div className="mb-9 flex flex-wrap items-end justify-between gap-4">
-            <h2 className="font-display text-3xl font-medium uppercase sm:text-4xl">More concepts</h2>
-            <Link href={`/projects/${next.slug}`} className="btn-liquid">Next: {next.title} <ArrowRight size={15} /></Link>
+      {p.slug === "gopura" && (
+        <section className="relative overflow-hidden bg-[#0b0b0b] text-[#f3ede2]">
+          <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8">
+            <Reveal>
+              <p className="eyebrow flex items-center gap-2 text-[#e2c298]"><Award size={15} /> Concept to cover</p>
+              <h2 className="font-mont mt-4 max-w-3xl text-4xl leading-tight font-bold sm:text-6xl">The Vanitha cover, and the clients <span className="font-serif-i font-medium text-[#e2c298]">in their own words.</span></h2>
+            </Reveal>
+            <div className="mt-12 grid gap-10 md:grid-cols-3">
+              <Reveal><ReelEmbed reel="DIP8gFYy8qH" title="GOPURA — Vanitha Veedu cover" poster={imagery.glassHouse} /></Reveal>
+              <Reveal delay={0.08}><ReelEmbed reel="DBlgKZ0yrTn" title="GP & Gopika Anil — video testimony" poster={imagery.courtyard} /></Reveal>
+              <Reveal delay={0.16}><ReelEmbed reel="DCJwLRnydVX" title="GOPURA — short bites" poster={imagery.poolHome} /></Reveal>
+            </div>
           </div>
-        </Reveal>
-        <div className="grid gap-6 sm:grid-cols-2">
-          {more.map((m, i) => <Reveal key={m.slug} delay={i * .1}><TiltCard project={m} /></Reveal>)}
-        </div>
+        </section>
+      )}
+      {p.slug === "n-kreatives" && (
+        <section className="relative overflow-hidden bg-[#0b0b0b] text-[#f3ede2]">
+          <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-20 sm:px-8 lg:grid-cols-[1fr_auto]">
+            <Reveal>
+              <p className="eyebrow flex items-center gap-2 text-[#e2c298]"><Award size={15} /> Minister appreciation</p>
+              <h2 className="font-mont mt-4 text-4xl leading-tight font-bold sm:text-6xl">Appreciated by Kerala Agriculture Minister <span className="font-serif-i font-medium text-[#e2c298]">Shri T. Siddique.</span></h2>
+              <p className="mt-5 max-w-xl leading-relaxed text-white/80">Recognition for our design and interior work at N Kreatives, Wayanad — carried with gratitude.</p>
+            </Reveal>
+            <Reveal delay={0.1}><ReelEmbed reel="DgFtdQ0BjYC" title="Minister appreciation — N Kreatives" poster={imagery.poolHome} /></Reveal>
+          </div>
+        </section>
+      )}
+
+      <section className="mx-auto max-w-7xl px-5 py-16 pb-20 sm:px-8">
+        <Reveal><h2 className="font-mont mb-9 text-3xl font-bold sm:text-5xl">Related <span className="font-serif-i font-medium" style={{ color: "var(--bronze2)" }}>concepts</span></h2></Reveal>
+        <div className="grid gap-6 sm:grid-cols-2">{more.map((m, i) => <Reveal key={m.slug} delay={i * 0.1}><TiltCard project={m} /></Reveal>)}</div>
       </section>
+
+      <Link href={`/projects/${next.slug}`} className="group relative block overflow-hidden bg-black text-white">
+        <div className="relative flex min-h-[52svh] flex-col items-center justify-center px-5 py-20 text-center">
+          <Image src={next.image} alt="" fill sizes="100vw" className="editorial-img object-cover opacity-55" />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-black/75" aria-hidden />
+          <p className="eyebrow relative text-[#f0dfc2]">Next project</p>
+          <p className="font-mont relative mt-4 text-[clamp(2.6rem,8vw,6.5rem)] leading-none font-extrabold uppercase">{next.title}</p>
+          <p className="font-serif-i relative mt-3 text-2xl text-white/88">{next.location || next.category} — continue the journey</p>
+          <span className="btn-liquid btn-bronze relative mt-8">View next <ArrowRight size={16} /></span>
+        </div>
+      </Link>
     </>
   );
 }

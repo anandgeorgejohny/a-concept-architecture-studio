@@ -1,208 +1,196 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, ArrowUpRight, ArrowDown, Compass, Leaf, Wind, Sun } from "lucide-react";
-import { Reveal, EditorialCard, Counter, Magnetic, EnquiryForm, InstagramStrip, LogoMark, Instagram, KineticText, GlassWord } from "@/components/client";
+import { ArrowRight, ArrowUpRight, Award, Leaf, Wind, Sun, Play } from "lucide-react";
+import { Reveal, EditorialCard, Magnetic, EnquiryForm, InstagramStrip, KineticText, ReelEmbed, Instagram } from "@/components/client";
 import { HomeHero, HeroBand } from "@/components/hero";
 import { VelocityMarquee, ScrubWords, HorizontalProjects } from "@/components/motion";
-import { studio, projects, services, processSteps, stats, imagery } from "@/lib/data";
+import { studio, projects, services, processSteps, imagery, proof, mission } from "@/lib/data";
+
+const bySlug = (slug: string) => projects.find((p) => p.slug === slug)!;
 
 export default function Home() {
-  const featured = projects.filter((p) => p.featured);
-  const sebastian = projects.find((p) => p.slug === "sebastian-residence")!;
+  const gopura = bySlug("gopura");
+  const selected = ["sebastian-residence", "olivet-villa", "holiday-home-kenichira"].map(bySlug);
   return (
     <>
       <HomeHero />
-      <HeroBand />
 
-      <VelocityMarquee />
-
-      {/* ============ MANIFESTO ============ */}
-      <section className="relative mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
-        <div className="grid items-center gap-12 lg:grid-cols-2">
-          <Reveal>
-            <p className="eyebrow" style={{ color: "var(--bronze)" }}>The studio idea</p>
-            <h2 className="font-display mt-4 text-4xl leading-[1.02] font-medium uppercase sm:text-6xl">
-              One diagonal line.<br />
-              <span className="font-serif-i normal-case" style={{ color: "var(--bronze2)" }}>One clear concept.</span><br />
-              A home that breathes.
-            </h2>
-            <ScrubWords className="mt-6 max-w-lg text-lg leading-relaxed"
-              text="Our mark is a single diagonal cutting a square — the simplest possible idea, drawn with intent. Every A CONCEPT project works the same way: begin with one honest concept drawn from your land, then let architecture, interior and landscape grow from it together. No decoration for its own sake. Just light, air, green and proportion, composed for Kerala life." />
-            <div className="mt-9 grid grid-cols-3 gap-3">
-              {[{ icon: Wind, t: "Breeze first", d: "Planned for cross-ventilation" },
-                { icon: Leaf, t: "Rooted in green", d: "Landscape as a room" },
-                { icon: Sun, t: "Light, composed", d: "Shade where it matters" }].map(({ icon: Icon, t, d }) => (
-                <div key={t} className="neu rounded-3xl p-4 sm:p-5">
-                  <Icon size={22} style={{ color: "var(--green)" }} />
-                  <p className="font-display mt-3 text-sm tracking-wide uppercase sm:text-base">{t}</p>
-                  <p className="mt-1 text-xs leading-relaxed" style={{ color: "var(--muted)" }}>{d}</p>
-                </div>
-              ))}
-            </div>
-          </Reveal>
-          <Reveal delay={.15}>
-            <div className="relative overflow-hidden rounded-[2rem] bg-[#0b0b0b] px-6 pt-8 pb-24 text-[#f3ede2]" style={{ boxShadow: "var(--shadow)" }}>
-              <div className="beam absolute inset-0" aria-hidden />
-              <p className="eyebrow relative text-[#e2c298]">The mark</p>
-              <div aria-hidden className="relative text-center select-none">
-                <KineticText text="A" className="font-giant mega text-image-fill block text-[clamp(13rem,42vw,26rem)]"
-                  style={{ ["--fill-img" as string]: `url(${imagery.forest})` }} />
-                <span className="font-script absolute right-[6%] bottom-[2%] rotate-[-4deg] text-6xl text-[#e2c298] drop-shadow-[0_6px_20px_rgba(0,0,0,.7)]">slow living</span>
-              </div>
-              <div className="liquid liquid-strong absolute right-5 bottom-5 left-5 flex items-center gap-4 rounded-3xl px-5 py-4 text-white sm:right-8 sm:left-8">
-                <Compass size={26} style={{ color: "var(--bronze2)" }} />
-                <div className="relative z-10">
-                  <p className="font-display tracking-wide uppercase">Wayanad, Kerala</p>
-                  <p className="text-xs opacity-75">“Designed for the breeze, the green, and the gentle rhythm of slow living.”</p>
-                </div>
-              </div>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* ============ SELECTED WORK ============ */}
-      <section className="mx-auto max-w-7xl px-5 pb-8 sm:px-8">
+      {/* ===== PROOF, EARLY — demonstrated, not listed ===== */}
+      <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-24" aria-label="Recognition">
         <Reveal>
-          <div className="mb-10 flex flex-wrap items-end justify-between gap-5">
-            <div>
-              <p className="eyebrow" style={{ color: "var(--bronze)" }}>Selected work</p>
-              <h2 className="mt-2">
-                <span data-scrub-x="-7" className="block"><KineticText text="HOMES" className="font-giant mega block text-[clamp(4rem,15vw,11rem)]" /></span>
-                <span className="font-script -mt-[.35em] block pl-[.4em] text-[clamp(2.2rem,5.5vw,4.5rem)] leading-none" ><span style={{ color: "var(--bronze2)" }}>with a concept</span></span>
-              </h2>
-            </div>
-            <Link href="/projects" className="btn-liquid">All {projects.length} projects <ArrowRight size={16} /></Link>
-          </div>
+          <p className="eyebrow" style={{ color: "var(--bronze)" }}>Recognition &amp; press</p>
+          <h2 className="font-mont mt-4 max-w-3xl text-4xl leading-[1.05] font-bold sm:text-6xl">
+            “Concept to cover.” <span className="font-serif-i font-medium" style={{ color: "var(--bronze2)" }}>Proven, in public.</span>
+          </h2>
         </Reveal>
-        <div className="grid gap-x-8 gap-y-14 md:grid-cols-3">
-          {featured.map((p, i) => (
-            <Reveal key={p.slug} delay={i * .08}>
-              <EditorialCard project={p} index={i} />
+        <div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+          {proof.map((pr, i) => (
+            <Reveal key={pr.title} delay={i * 0.08}>
+              <article className="neu group flex h-full flex-col rounded-[1.8rem] p-6">
+                <Award size={26} style={{ color: "var(--bronze)" }} />
+                <h3 className="font-mont mt-4 text-xl font-bold">{pr.title}</h3>
+                <p className="mt-1 text-[.68rem] font-semibold tracking-[.2em] uppercase" style={{ color: "var(--bronze2)" }}>{pr.project}</p>
+                <p className="mt-3 flex-1 text-sm leading-relaxed" style={{ color: "var(--muted)" }}>{pr.text}</p>
+                <a href={pr.href} target="_blank" rel="noreferrer" className="mt-5 inline-flex items-center gap-2 border-t pt-4 text-sm font-semibold" style={{ borderColor: "var(--line)" }}>
+                  <Play size={14} /> Watch / view proof <ArrowUpRight size={14} className="transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </a>
+              </article>
             </Reveal>
           ))}
         </div>
+        <div className="mt-14 grid items-center gap-10 rounded-[2rem] p-6 sm:p-10 lg:grid-cols-[1fr_auto]" style={{ background: "var(--surface)", border: "1px solid var(--line)", boxShadow: "var(--shadow)" }}>
+          <Reveal>
+            <p className="eyebrow" style={{ color: "var(--bronze)" }}>Video testimony — GOPURA, Kochi</p>
+            <h3 className="font-mont mt-4 text-3xl leading-tight font-bold sm:text-5xl">Govind Padmasoorya &amp; Gopika Anil,<br /><span className="font-serif-i font-medium" style={{ color: "var(--bronze2)" }}>in their own words.</span></h3>
+            <p className="mt-5 max-w-xl leading-relaxed" style={{ color: "var(--muted)" }}>
+              The actors whose Sobha Marina One apartment became the Vanitha Veedu cover speak about the home we designed for them — then see the cover story and the short bites from the same work.
+            </p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <a href="https://www.instagram.com/reel/DIP8gFYy8qH/" target="_blank" rel="noreferrer" className="btn-liquid btn-bronze">Vanitha cover reel <ArrowUpRight size={15} /></a>
+              <a href="https://www.instagram.com/reel/DCJwLRnydVX/" target="_blank" rel="noreferrer" className="btn-liquid">Short bites <ArrowUpRight size={15} /></a>
+              <Link href="/projects/gopura" className="btn-liquid">Open GOPURA <ArrowRight size={15} /></Link>
+            </div>
+          </Reveal>
+          <Reveal delay={0.12}><ReelEmbed reel="DBlgKZ0yrTn" title="GP & Gopika Anil — video testimony" poster={imagery.glassHouse} /></Reveal>
+        </div>
       </section>
 
-      <HorizontalProjects heading={
-        <Reveal>
-          <p className="eyebrow" style={{ color: "var(--bronze)" }}>The full collection</p>
-          <h2 className="font-display mt-3 text-3xl font-medium uppercase sm:text-5xl">
-            Every project, <span className="font-serif-i normal-case" style={{ color: "var(--bronze2)" }}>one idea</span>
-          </h2>
-        </Reveal>
-      } />
 
-      {/* ============ FOG — Richwell mist section ============ */}
-      <section className="relative overflow-hidden bg-[#0b0b0b] text-[#f3ede2]">
-        <div className="absolute inset-0">
-          <Image data-parallax src={imagery.forest} alt="Mist over the green hills of Wayanad — illustrative imagery" fill sizes="100vw" quality={82} className="duotone object-cover" />
-        </div>
-        <div className="fog absolute inset-0" aria-hidden />
-        <div className="fog-band absolute inset-x-0 top-[38%] h-40" aria-hidden />
-        <div className="relative mx-auto max-w-[100rem] px-5 pt-24 sm:px-8 sm:pt-32">
-          <div className="flex items-start justify-between text-[.62rem] font-semibold tracking-[.32em] uppercase text-[#171512]/70">
-            <span>A CONCEPT — Architecture Studio</span>
-            <span className="hidden sm:block">Architecture · Interior · Landscape</span>
-            <span>Wayanad, Kerala</span>
+      {/* ===== HENNING-STYLE MISSION SCENE ===== */}
+      <section className="relative overflow-hidden bg-black text-[#f3ede2]">
+        <div className="mx-auto max-w-[100rem] px-5 pt-20 sm:px-8">
+          <p className="eyebrow text-white/60">Our ambition</p>
+          <h2 aria-hidden className="font-mont mt-6 text-[clamp(3.4rem,13vw,12rem)] leading-[.86] font-extrabold tracking-[-.03em] text-[#d8d4cb] uppercase">
+            <span data-scrub-x="-4" className="block">A Concept</span>
+            <span data-scrub-x="4" className="block pl-[12vw] text-white/35">Studio</span>
+          </h2>
+          <div className="relative z-10 -mt-6 ml-auto max-w-xl lg:-mt-24">
+            <Reveal><div className="blob-glass p-9 sm:p-12">
+              <p className="font-serif-i text-2xl leading-snug sm:text-[1.7rem]">“{mission}”</p>
+              <p className="mt-6 text-[.68rem] font-semibold tracking-[.26em] uppercase text-white/65">Vanitha Cover · Celebrity Testimony · Minister Appreciation</p>
+            </div></Reveal>
           </div>
+        </div>
+        <div className="halftone relative mt-16 h-[34vh] min-h-[240px]">
+          <Image src={imagery.modernHome} alt="" fill sizes="100vw" className="object-cover" />
+          <span className="absolute bottom-5 left-5 z-10 text-[.65rem] font-semibold tracking-[.3em] uppercase text-white/85 sm:left-8">Rooted in Wayanad — proven beyond it</span>
+        </div>
+      </section>
+
+      <HeroBand />
+      <VelocityMarquee />
+
+      {/* ===== 01 SELECTED WORKS — One line. One home. ===== */}
+      <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-24">
+        <Reveal>
+          <p className="eyebrow" style={{ color: "var(--bronze)" }}>01 — Selected Works</p>
+          <div className="mt-4 flex flex-wrap items-end justify-between gap-6">
+            <h2 className="font-mont text-5xl leading-[.98] font-bold sm:text-7xl">One line.<br /><span className="font-serif-i font-medium" style={{ color: "var(--bronze2)" }}>One home.</span></h2>
+            <p className="max-w-md leading-relaxed" style={{ color: "var(--muted)" }}>Residences in the green, apartment interiors in the city, holiday homes, workplaces — every project begins the same way: one clear concept, drawn from the land and the life it will hold.</p>
+          </div>
+        </Reveal>
+        <Reveal className="mt-12">
+          <article className="group grid overflow-hidden rounded-[2rem] lg:grid-cols-[42%_58%]" style={{ boxShadow: "var(--shadow)" }}>
+            <div className="booking-panel relative flex flex-col justify-between p-8 text-[#171512] sm:p-12">
+              <div>
+                <p className="text-sm font-semibold tracking-[.3em]" style={{ color: "var(--bronze)" }}>01</p>
+                <span aria-hidden className="font-giant text-image-fill block text-[clamp(7rem,16vw,13rem)] leading-[.8]" style={{ ["--fill-img" as string]: `url(${gopura.image})` }}>G</span>
+                <h3 className="font-mont mt-4 text-4xl font-extrabold tracking-tight uppercase sm:text-5xl">GOPURA</h3>
+                <p className="font-serif-i mt-1 text-2xl" style={{ color: "var(--bronze2)" }}>vibrancy &amp; calm</p>
+                <p className="mt-5 max-w-sm leading-relaxed" style={{ color: "var(--muted)" }}>Cozy, colorful, elegant and peaceful — for Govind Padmasoorya &amp; Gopika Anil. Later, the cover of Vanitha Veedu.</p>
+              </div>
+              <dl className="mt-10 grid grid-cols-3 gap-4 border-t pt-6 text-xs" style={{ borderColor: "var(--line)" }}>
+                <div><dt className="tracking-[.2em] uppercase" style={{ color: "var(--faint)" }}>Place</dt><dd className="mt-1 font-bold">Marina One, Kochi</dd></div>
+                <div><dt className="tracking-[.2em] uppercase" style={{ color: "var(--faint)" }}>Clients</dt><dd className="mt-1 font-bold">GP &amp; Gopika</dd></div>
+                <div><dt className="tracking-[.2em] uppercase" style={{ color: "var(--faint)" }}>Proof</dt><dd className="mt-1 font-bold">Vanitha Cover</dd></div>
+              </dl>
+              <Link href="/projects/gopura" className="btn-liquid btn-bronze mt-8 self-start">Open the project <ArrowRight size={16} /></Link>
+            </div>
+            <div className="relative min-h-[420px] overflow-hidden bg-black lg:min-h-[640px]">
+              <Image src={gopura.image} alt="GOPURA apartment interior, Sobha Marina One Kochi" fill sizes="(max-width:1024px) 100vw, 760px" className="editorial-img object-cover" />
+              <span className="chip absolute top-5 right-5">Featured · Completed</span>
+              <span className="absolute bottom-5 left-5 flex h-12 w-12 items-center justify-center rounded-full bg-[#39c95a] text-white" aria-hidden><ArrowRight size={18} className="rotate-90" /></span>
+            </div>
+          </article>
+        </Reveal>
+        <div className="mt-14 grid gap-x-8 gap-y-14 md:grid-cols-3">
+          {selected.map((p, i) => (<Reveal key={p.slug} delay={i * 0.08}><EditorialCard project={p} index={i} /></Reveal>))}
+        </div>
+        <Reveal className="mt-12 text-center"><Link href="/projects" className="btn-liquid">All {projects.length} projects in the index <ArrowRight size={16} /></Link></Reveal>
+      </section>
+
+      <HorizontalProjects heading={<>The <span className="font-serif-i normal-case" style={{ color: "var(--bronze2)" }}>filmstrip</span></>} />
+
+      {/* ===== PROJECT INDEX ===== */}
+      <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-24">
+        <Reveal>
+          <p className="eyebrow" style={{ color: "var(--bronze)" }}>The Project Index</p>
+          <h2 className="font-mont mt-4 text-4xl font-bold sm:text-6xl">Every work, <span className="font-serif-i font-medium" style={{ color: "var(--bronze2)" }}>one line each.</span></h2>
+        </Reveal>
+        <div className="mt-10 border-t" style={{ borderColor: "var(--line)" }}>
+          {projects.map((p, i) => (
+            <Reveal key={p.slug}>
+              <Link href={`/projects/${p.slug}`} className="group grid grid-cols-[auto_1fr_auto] items-baseline gap-4 border-b py-5 transition hover:pl-3 sm:grid-cols-[3.5rem_1.2fr_1fr_auto_auto] sm:gap-8" style={{ borderColor: "var(--line)" }}>
+                <span className="text-sm font-semibold" style={{ color: "var(--bronze)" }}>{String(i + 1).padStart(2, "0")}</span>
+                <span className="font-mont text-lg font-bold sm:text-2xl">{p.title}<span className="mt-0.5 block text-sm font-normal" style={{ color: "var(--muted)" }}>{p.summary}</span></span>
+                <span className="hidden text-sm sm:block" style={{ color: "var(--muted)" }}>{p.location || "Kerala"}{p.area ? ` · ${p.area}` : ""}</span>
+                <span className="hidden text-[.68rem] font-semibold tracking-[.2em] uppercase md:block" style={{ color: "var(--faint)" }}>{p.category}</span>
+                <ArrowUpRight size={18} className="transition group-hover:translate-x-1 group-hover:-translate-y-1" />
+              </Link>
+            </Reveal>
+          ))}
+        </div>
+        <p className="mt-6 text-xs" style={{ color: "var(--faint)" }}>Each project links to its real post on the studio Instagram. Imagery shows the studio&apos;s design language; project photography is documented home by home.</p>
+      </section>
+
+      {/* ===== 02 ABOUT / MISSION ===== */}
+      <section className="relative overflow-hidden" style={{ background: "var(--bg2)" }}>
+        <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-2">
           <Reveal>
-            <p className="mt-16 max-w-md text-sm leading-relaxed text-[#171512]/80 sm:mt-24">
-              In the hills, a home should arrive the way mist does — quietly, and exactly
-              where the land invites it. That is the studio&apos;s whole method.
+            <p className="eyebrow" style={{ color: "var(--bronze)" }}>02 — About the Studio · Rooted in Wayanad</p>
+            <h2 className="font-mont mt-4 text-5xl leading-[1] font-bold sm:text-7xl">Let&apos;s begin with<br /><span className="font-serif-i font-medium" style={{ color: "var(--bronze2)" }}>a concept.</span></h2>
+            <ScrubWords className="mt-7 max-w-xl text-lg leading-relaxed" text={mission} />
+            <p className="mt-6 max-w-xl leading-relaxed" style={{ color: "var(--muted)" }}>
+              Founded by {studio.founder}, a studio of the hills proven beyond them — homes and interiors across Wayanad and Kochi, each beginning with a single clear concept.
             </p>
-            <p className="font-giant mega mt-6 text-right text-[clamp(2.4rem,6vw,5rem)] text-[#171512]">
-              Rooted in<br />the green
-            </p>
+            <div className="mt-9 grid gap-3 sm:grid-cols-3">
+              {[{ icon: Wind, t: "Breeze first", d: "Openings placed for wind before view" }, { icon: Leaf, t: "Rooted in green", d: "Laterite, timber, tile and rain" }, { icon: Sun, t: "Warm, calm, elegant", d: "Light composed through the day" }].map(({ icon: Icon, t, d }) => (
+                <div key={t} className="neu rounded-3xl p-5"><Icon size={22} style={{ color: "var(--green)" }} /><p className="font-mont mt-3 font-bold">{t}</p><p className="mt-1 text-xs leading-relaxed" style={{ color: "var(--muted)" }}>{d}</p></div>
+              ))}
+            </div>
+          </Reveal>
+          <Reveal delay={0.12}>
+            <div className="relative overflow-hidden rounded-[2rem]" style={{ boxShadow: "var(--shadow)" }}>
+              <div className="relative aspect-[4/5] max-h-[720px] w-full">
+                <Image src={imagery.wayanadMist} alt="Mist over Wayanad's green hills at dawn" fill sizes="(max-width:1024px) 100vw, 640px" className="object-cover" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" aria-hidden />
+                <span data-scrub-x="-6" className="font-giant mega absolute bottom-16 left-5 text-[clamp(3rem,9vw,6.5rem)] text-white/92">WAYANAD</span>
+                <p className="absolute bottom-6 left-5 text-sm text-white/85">{studio.founder} · Founder, A CONCEPT Architecture Studio</p>
+              </div>
+            </div>
           </Reveal>
         </div>
-        <div aria-hidden className="relative mt-10 overflow-hidden select-none">
-          <span data-scrub-x="9" className="block"><KineticText text="WAYANAD" className="font-giant mega block translate-y-[.22em] text-center text-[clamp(4.6rem,19.5vw,20rem)] text-white/[.16]" /></span>
-        </div>
       </section>
 
-      {/* ============ FEATURED — TERRA-style giant type + script + glass card + hotspots ============ */}
-      <section className="vignette relative overflow-hidden bg-[#0b0b0b] text-[#f3ede2]">
-        <div data-zoom-scene className="scene-frame absolute inset-0"><Image src={sebastian.image} alt="Sebastian Residence setting — illustrative imagery" fill sizes="100vw" quality={85} className="object-cover" /></div>
-        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/20 to-black/80" />
-        <div className="glass-stripes opacity-60" aria-hidden />
-        <button type="button" className="hotspot hidden sm:flex" style={{ left: "24%", top: "42%" }} aria-label="Planned for cross-breeze">
-          <i /><span>Breeze first</span>
-        </button>
-        <button type="button" className="hotspot hidden sm:flex" style={{ left: "68%", top: "34%" }} aria-label="Shade where it matters">
-          <i /><span>Shade, composed</span>
-        </button>
-        <button type="button" className="hotspot hidden sm:flex" style={{ left: "84%", top: "58%" }} aria-label="Landscape as a room">
-          <i /><span>Green as a room</span>
-        </button>
-        <div className="relative z-[2] mx-auto max-w-[100rem] px-5 pt-24 pb-16 sm:px-8 sm:pt-32">
-          <div className="flex items-start justify-between text-[.62rem] font-semibold tracking-[.32em] uppercase text-white/70">
-            <span>Featured project — 02</span>
-            <span className="hidden md:block">Sulthan Bathery · Wayanad</span>
-            <span>2,950 sq.ft</span>
-          </div>
-          <div aria-hidden className="relative mt-8 select-none">
-            <span data-scrub-x="-4" className="block"><GlassWord text="SEBASTIAN" img={sebastian.image} className="text-[clamp(3rem,17.2vw,17rem)]" /></span>
-            <span className="font-script absolute right-[3%] -bottom-[.3em] rotate-[-4deg] text-[clamp(2.6rem,7.5vw,6.5rem)] leading-none text-[#e2c298] drop-shadow-[0_6px_24px_rgba(0,0,0,.7)]">residence</span>
-          </div>
-          <div className="mt-20 grid items-end gap-8 lg:grid-cols-[1fr_1.1fr]">
-            <Reveal>
-              <div className="liquid liquid-strong max-w-md rounded-[1.8rem] p-7 text-white">
-                <div className="relative z-10 grid grid-cols-2 gap-6">
-                  {[["Location", "Sulthan Bathery"], ["Area", "2,950 sq.ft"], ["Type", "Residence"], ["Idea", "Breeze · Green · Slow living"]].map(([k, v]) => (
-                    <div key={k}>
-                      <p className="text-[.62rem] tracking-[.28em] uppercase opacity-60">{k}</p>
-                      <p className="font-display mt-1.5 text-base tracking-wide uppercase">{v}</p>
-                    </div>
-                  ))}
-                </div>
-                <p className="relative z-10 mt-6 border-t border-white/15 pt-4 text-xs leading-relaxed opacity-70">
-                  Imagery is illustrative atmosphere. The studio&apos;s own photography of this home lives on its Instagram.
-                </p>
-              </div>
-            </Reveal>
-            <Reveal delay={.12} className="lg:text-right">
-              <p className="font-serif-i text-2xl text-white/95 sm:text-3xl">
-                “Designed for the breeze, the green, and the gentle rhythm of slow living.”
-              </p>
-              <p className="mt-4 text-sm leading-relaxed text-white/75 lg:ml-auto lg:max-w-md">
-                A family home planned around how a Kerala day actually unfolds — open to air and
-                garden, shaded from the hard sun, quiet where it needs to be.
-              </p>
-              <div className="mt-8 flex flex-wrap gap-3 lg:justify-end">
-                <Magnetic><Link href="/projects/sebastian-residence" className="btn-liquid btn-bronze">View the project <ArrowRight size={16} /></Link></Magnetic>
-                <a href={sebastian.instagram} target="_blank" rel="noreferrer" className="btn-liquid text-white"><Instagram size={16} /> See it on Instagram</a>
-              </div>
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
-      {/* ============ SERVICES ============ */}
+      {/* ===== 03 SERVICES ===== */}
       <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
         <Reveal>
-          <p className="eyebrow" style={{ color: "var(--bronze)" }}>What we do</p>
-          <h2 className="font-display mt-3 text-4xl font-medium uppercase sm:text-6xl">Three disciplines,<br /><span className="font-serif-i normal-case" style={{ color: "var(--bronze2)" }}>one composition</span></h2>
+          <p className="eyebrow" style={{ color: "var(--bronze)" }}>03 — Services</p>
+          <h2 className="font-mont mt-4 text-5xl leading-[1] font-bold sm:text-7xl">Three crafts,<br /><span className="font-serif-i font-medium" style={{ color: "var(--bronze2)" }}>one hand.</span></h2>
+          <p className="mt-4 text-sm" style={{ color: "var(--muted)" }}>Architecture · Interior · Landscape — and renovation, the second life.</p>
         </Reveal>
-        <div className="mt-12 grid gap-6 lg:grid-cols-3">
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
           {services.map((s, i) => (
-            <Reveal key={s.slug} delay={i * .1}>
-              <Link href={`/services#${s.slug}`} data-cursor="Explore" className="neu group block overflow-hidden rounded-[1.8rem]">
-                <div className="relative aspect-[16/10] overflow-hidden">
-                  <Image src={s.image} alt={`${s.title} — illustrative imagery`} fill sizes="(max-width:1024px) 92vw, 32vw" quality={85}
-                    className="object-cover" />
-                  <Image src={i === 0 ? imagery.interior : i === 1 ? imagery.landscape : imagery.forest} alt="" aria-hidden fill sizes="(max-width:1024px) 92vw, 32vw" quality={80} className="hover-swap object-cover" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-                  <span aria-hidden className="font-giant mega text-image-fill absolute -bottom-2 left-4 text-8xl drop-shadow-[0_4px_18px_rgba(0,0,0,.45)]"
-                    style={{ ["--fill-img" as string]: `url(${s.image})` }}>{s.index}</span>
+            <Reveal key={s.slug} delay={i * 0.07}>
+              <Link href="/services" className="group block overflow-hidden rounded-[1.8rem]" style={{ background: "var(--surface)", border: "1px solid var(--line)", boxShadow: "var(--shadow)" }}>
+                <div className="relative aspect-[4/3] overflow-hidden">
+                  <Image src={s.image} alt={s.title} fill sizes="(max-width:768px) 100vw, 420px" className="editorial-img object-cover" />
+                  <span className="absolute top-4 left-4 text-sm font-bold text-white drop-shadow">/ {s.index}</span>
                 </div>
-                <div className="p-6 sm:p-7">
-                  <h3 className="font-display text-2xl font-medium tracking-wide uppercase">{s.title}</h3>
-                  <p className="font-serif-i mt-1.5" style={{ color: "var(--bronze2)" }}>{s.line}</p>
-                  <p className="mt-3 line-clamp-3 text-sm leading-relaxed" style={{ color: "var(--muted)" }}>{s.description}</p>
-                  <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold" style={{ color: "var(--bronze)" }}>
-                    Explore {s.title.toLowerCase()} <ArrowRight size={15} className="transition group-hover:translate-x-1" />
-                  </span>
+                <div className="p-6">
+                  <h3 className="font-mont text-2xl font-bold">{s.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed" style={{ color: "var(--muted)" }}>{s.line}</p>
+                  <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold" style={{ color: "var(--bronze2)" }}>Explore <ArrowRight size={14} /></span>
                 </div>
               </Link>
             </Reveal>
@@ -210,111 +198,79 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ============ PROCESS ============ */}
-      <section className="diag-clip-r py-20 sm:py-24" style={{ background: "var(--bg2)" }}>
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+      {/* ===== ACHIEVEMENTS / MINISTER ===== */}
+      <section className="relative overflow-hidden bg-[#0b0b0b] text-[#f3ede2]">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-[1fr_auto]">
           <Reveal>
-            <p className="eyebrow" style={{ color: "var(--bronze)" }}>How a concept becomes a home</p>
-            <h2 className="font-display mt-3 text-4xl font-medium uppercase sm:text-5xl">The process</h2>
+            <p className="eyebrow text-[#e2c298]">05 — With Gratitude</p>
+            <h2 className="font-mont mt-4 text-4xl leading-[1.08] font-bold sm:text-6xl">A home is finished twice — once on site, and once in the <span className="font-serif-i font-medium text-[#e2c298]">appreciation</span> of the people who live in it.</h2>
+            <p className="mt-6 max-w-xl leading-relaxed text-white/80">From a Vanitha cover in Kochi to appreciation from Kerala Agriculture Minister Shri T. Siddique for our design and interior work at N Kreatives, Wayanad — the recognition we value most is the trust of families who hand us their land, their apartment, their everyday life.</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link href="/projects/n-kreatives" className="btn-liquid btn-bronze">N Kreatives project <ArrowRight size={15} /></Link>
+              <a href="https://www.instagram.com/reel/DgFtdQ0BjYC/" target="_blank" rel="noreferrer" className="btn-liquid text-white">Minister appreciation reel <ArrowUpRight size={15} /></a>
+            </div>
           </Reveal>
-          <div className="relative mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-            <div aria-hidden className="absolute top-8 right-0 left-0 hidden h-px lg:block" style={{ background: "linear-gradient(90deg, transparent, var(--bronze), transparent)" }} />
-            {processSteps.map((step, i) => (
-              <Reveal key={step.index} delay={i * .09}>
-                <div className="liquid group h-full rounded-3xl p-6 transition-transform duration-500 hover:-translate-y-2">
-                  <p aria-hidden className="font-giant mega text-shade relative z-10 text-6xl">{step.index}</p>
-                  <h3 className="font-display relative z-10 mt-4 text-lg tracking-wide uppercase">{step.title}</h3>
-                  <p className="relative z-10 mt-2 text-sm leading-relaxed" style={{ color: "var(--muted)" }}>{step.text}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
+          <Reveal delay={0.12}><ReelEmbed reel="DgFtdQ0BjYC" title="Minister appreciation — N Kreatives" poster={imagery.poolHome} /></Reveal>
         </div>
       </section>
 
-      {/* ============ STUDIO / FOUNDER ============ */}
+      {/* ===== 04 PROCESS ===== */}
       <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
-        <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.15fr]">
-          <Reveal>
-            <div className="relative">
-              <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem]" style={{ boxShadow: "var(--shadow)" }}>
-                <Image src={imagery.studioDesk} alt="The studio at work — illustrative imagery" fill sizes="(max-width:1024px) 92vw, 42vw" quality={85} className="object-cover" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
-                <div className="absolute bottom-0 left-0 p-6 text-[#f3ede2]">
-                  <p className="eyebrow text-[#e2c298]">Founder</p>
-                  <p className="font-display mt-2 text-3xl font-medium tracking-wide uppercase">{studio.founder}</p>
-                  <a href={studio.founderInstagram} target="_blank" rel="noreferrer" className="mt-2 inline-flex items-center gap-2 text-sm opacity-85 hover:opacity-100">
-                    <Instagram size={15} /> @ar.amal_benny
-                  </a>
-                </div>
+        <Reveal>
+          <p className="eyebrow" style={{ color: "var(--bronze)" }}>04 — Process</p>
+          <h2 className="font-mont mt-4 text-5xl leading-[1] font-bold sm:text-7xl">From a line<br /><span className="font-serif-i font-medium" style={{ color: "var(--bronze2)" }}>to move-in.</span></h2>
+        </Reveal>
+        <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+          {processSteps.map((st, i) => (
+            <Reveal key={st.index} delay={i * 0.06}>
+              <div className="neu h-full rounded-[1.8rem] p-7">
+                <p className="font-giant text-5xl" style={{ color: "var(--bronze)" }}>{st.index}</p>
+                <h3 className="font-mont mt-4 text-xl font-bold">{st.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed" style={{ color: "var(--muted)" }}>{st.text}</p>
               </div>
-              <div className="liquid liquid-strong absolute -top-5 -right-3 rounded-3xl px-5 py-4 text-white sm:-right-5">
-                <p className="font-display relative z-10 text-2xl"><Counter value={3.5} suffix="k" decimals={1} /></p>
-                <p className="relative z-10 text-[.6rem] tracking-[.2em] uppercase opacity-70">Community following</p>
-              </div>
-            </div>
-          </Reveal>
-          <Reveal delay={.12}>
-            <p className="eyebrow" style={{ color: "var(--bronze)" }}>The studio</p>
-            <h2 className="font-display mt-4 text-4xl leading-[1.02] font-medium uppercase sm:text-5xl">
-              A young practice,<br /><span className="font-serif-i normal-case" style={{ color: "var(--bronze2)" }}>rooted in Wayanad</span>
-            </h2>
-            <p className="mt-6 leading-relaxed" style={{ color: "var(--muted)" }}>
-              A CONCEPT Architecture Studio was founded by {studio.founder} with a simple conviction:
-              great homes begin with one clear concept, honestly drawn from place and life.
-              From residences across Wayanad to a magazine-featured home in Kochi and a creative
-              workspace inaugurated in the presence of Kerala&apos;s Agriculture Minister, the studio&apos;s
-              work keeps proving that quiet, place-led design travels far.
-            </p>
-            <ul className="mt-7 space-y-3 text-sm">
-              {["Architecture, interior & landscape under one roof", "Homes across Wayanad — and a Volume Zero-featured residence in Kochi", "A creative workspace & podcast studio designed in Wayanad"].map((t) => (
-                <li key={t} className="flex gap-3"><span className="mt-1.5 h-2 w-2 shrink-0 rotate-45" style={{ background: "var(--bronze)" }} /><span style={{ color: "var(--muted)" }}>{t}</span></li>
-              ))}
-            </ul>
-            <Link href="/studio" className="btn-liquid mt-9">Meet the studio <ArrowRight size={16} /></Link>
-          </Reveal>
+            </Reveal>
+          ))}
         </div>
       </section>
 
-      {/* ============ INSTAGRAM ============ */}
-      <section className="mx-auto max-w-7xl px-5 pb-20 sm:px-8 sm:pb-24">
+      {/* ===== 06 STORIES ===== */}
+      <section className="mx-auto max-w-7xl px-5 pb-20 sm:px-8 sm:pb-28">
         <Reveal>
-          <div className="mb-9 flex flex-wrap items-end justify-between gap-5">
-            <div>
-              <p className="eyebrow" style={{ color: "var(--bronze)" }}>From the studio feed</p>
-              <h2 className="font-display mt-3 text-3xl font-medium uppercase sm:text-5xl">{studio.instagramHandle}</h2>
-            </div>
-            <a href={studio.instagram} target="_blank" rel="noreferrer" className="btn-liquid"><Instagram size={16} /> Follow the work</a>
-          </div>
+          <p className="eyebrow" style={{ color: "var(--bronze)" }}>06 — Journal</p>
+          <h2 className="font-mont mt-4 text-5xl leading-[1] font-bold sm:text-7xl">Stories from<br /><span className="font-serif-i font-medium" style={{ color: "var(--bronze2)" }}>the site.</span></h2>
         </Reveal>
-        <InstagramStrip />
+        <div className="mt-12 grid gap-6 md:grid-cols-3">
+          {[
+            { k: "Stories", t: "Concept to Cover — the GOPURA journey", d: "How a cozy, colorful Kochi apartment travelled from first sketch to the cover of Vanitha Veedu.", href: "/projects/gopura", img: imagery.glassHouse },
+            { k: "Site Diary", t: "Homes rising in the green", d: "Live updates from our Wayanad sites — Dharan at Kenichira, LVL 7's courtyard, Dawn Meadow.", href: "/projects/dharan-villa", img: imagery.modernHome },
+            { k: "Material Notes", t: "Choices that shape character", d: "Laterite, timber, tile — notes from our material-selection table and the homes they shaped.", href: "/studio", img: imagery.palmHome },
+          ].map((c, i) => (
+            <Reveal key={c.t} delay={i * 0.08}>
+              <Link href={c.href} className="group block overflow-hidden rounded-[1.8rem]" style={{ background: "var(--surface)", border: "1px solid var(--line)" }}>
+                <div className="relative aspect-[16/10] overflow-hidden"><Image src={c.img} alt="" fill sizes="(max-width:768px) 100vw, 420px" className="editorial-img object-cover" /></div>
+                <div className="p-6"><p className="eyebrow" style={{ color: "var(--bronze)" }}>{c.k}</p><h3 className="font-mont mt-3 text-xl leading-snug font-bold">{c.t}</h3><p className="mt-2 text-sm leading-relaxed" style={{ color: "var(--muted)" }}>{c.d}</p><span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold" style={{ color: "var(--bronze2)" }}>Read the story <ArrowRight size={14} /></span></div>
+              </Link>
+            </Reveal>
+          ))}
+        </div>
+        <div className="mt-14"><InstagramStrip /></div>
       </section>
 
-      {/* ============ ENQUIRY CTA ============ */}
-      <section className="relative overflow-hidden bg-[#0b0b0b] py-20 text-[#f3ede2] sm:py-28">
-        <Image src={imagery.architecture} alt="" aria-hidden fill sizes="100vw" quality={82} className="object-cover opacity-45" />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/55 to-black/90" aria-hidden />
-        <div aria-hidden data-scrub-x="10" className="font-giant mega pointer-events-none absolute -bottom-10 left-0 text-[24vw] select-none lg:text-[19rem]"
-          style={{ opacity: .16 }}><span className="text-shade">BEGIN</span></div>
-        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-2">
+      {/* ===== CTA / ENQUIRY ===== */}
+      <section className="relative overflow-hidden bg-[#0b0b0b] text-[#f3ede2]">
+        <Image src={imagery.heroNight} alt="" fill sizes="100vw" className="object-cover opacity-45" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/45 to-black/85" aria-hidden />
+        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 py-24 sm:px-8 lg:grid-cols-2">
           <Reveal>
-            <p className="eyebrow" style={{ color: "var(--bronze)" }}>Your land. Your life. Your concept.</p>
-            <h2 className="font-display mt-4 text-5xl leading-[.95] font-medium uppercase sm:text-7xl">
-              Let&apos;s begin<br /><span className="font-serif-i normal-case" style={{ color: "var(--bronze2)" }}>with A Concept</span>
-            </h2>
-            <p className="mt-6 max-w-md leading-relaxed text-white/75">
-              Tell us about the home, interior or garden you are dreaming of. The studio reads every
-              enquiry personally — or reach us instantly on WhatsApp at {studio.phoneDisplay}.
-            </p>
-            <div className="mt-8 flex items-center gap-4">
-              <LogoMark size={52} />
-              <div>
-                <p className="font-display tracking-[.2em] uppercase">A Concept</p>
-                <p className="text-xs tracking-[.3em] uppercase" style={{ color: "var(--faint)" }}>Architecture Studio · Wayanad</p>
-              </div>
-            </div>
+            <p className="eyebrow text-[#e2c298]">Start a project</p>
+            <h2 className="font-mont mt-4 text-5xl leading-[1.02] font-bold sm:text-7xl">Have a plot<br />in the green?<br /><span className="font-serif-i font-medium text-[#e2c298]">Let&apos;s draw the line.</span></h2>
+            <p className="mt-6 max-w-md leading-relaxed text-white/82">Tell us what you&apos;re dreaming of. Shape your enquiry and it opens in WhatsApp, ready to send — the first conversation is simply that, a conversation.</p>
+            <a href={studio.instagram} target="_blank" rel="noreferrer" className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-[#e2c298]"><Instagram size={16} /> {studio.instagramHandle}</a>
           </Reveal>
-          <Reveal delay={.12}><EnquiryForm compact /></Reveal>
+          <Reveal delay={0.12}><div className="liquid liquid-strong rounded-[2rem] p-6 text-white sm:p-8"><EnquiryForm compact /></div></Reveal>
+        </div>
+        <div aria-hidden className="pointer-events-none relative overflow-hidden text-center select-none">
+          <KineticText text="BEGIN" className="font-giant mega block translate-y-[.28em] text-[clamp(5rem,22vw,20rem)] text-white/14" />
         </div>
       </section>
     </>

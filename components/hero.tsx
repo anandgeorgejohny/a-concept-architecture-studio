@@ -4,17 +4,14 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight, ArrowDown } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { HeroVideo, GlassWord, Magnetic, Counter, Instagram } from "@/components/client";
+import { Magnetic, Counter } from "@/components/client";
 import { studio, projects, stats, imagery } from "@/lib/data";
 
-/*
- * v3 hero — LOFTEC frosted-glass letterforms + glass ring over the film,
- * TERRA script/glass-card/hotspots/pill meta, Zaha black poster band below.
- * Mouse parallax depth (lerped) + GSAP pin/scrub scroll-out.
- */
+/* v5 hero — attached design: rounded frame, day/night Kerala home layers,
+   giant A CONCEPT sandwiched between bg and sky-removed fg (depth),
+   editorial copy bottom-left. GSAP scrub zoom + parallax, short pin. */
 export function HomeHero() {
   const root = useRef<HTMLElement>(null);
-
   useEffect(() => {
     if (!root.current) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -22,219 +19,112 @@ export function HomeHero() {
     const q = gsap.utils.selector(root);
     const ctx = gsap.context(() => {
       if (reduce) return;
-      /* Slow Ken Burns on the film (inner layer; scrub zooms the outer) */
-      gsap.fromTo(q("[data-ken]"), { scale: 1.06 }, {
-        scale: 1.12, duration: 24, ease: "sine.inOut", yoyo: true, repeat: -1,
-      });
-      /* Intro — waits for the first-visit preloader */
       const firstVisit = !sessionStorage.getItem("ac-hero-seen");
       sessionStorage.setItem("ac-hero-seen", "1");
-      const tl = gsap.timeline({ delay: firstVisit ? 1.15 : 0.1, defaults: { ease: "power4.out" } });
-      tl.fromTo(q("[data-hero-bgwrap]"), { scale: 1.22 }, { scale: 1.08, duration: 2.2, ease: "power3.out" }, 0)
-        .fromTo(q("[data-hero-meta]"), { y: -24, opacity: 0 }, { y: 0, opacity: 1, duration: 1, stagger: 0.12 }, 0.2)
-        .fromTo(q("[data-hero-a]"), { yPercent: 34, opacity: 0, rotate: 2 }, { yPercent: 0, opacity: 1, rotate: 0, duration: 1.5 }, 0.25)
-        .fromTo(q("[data-hero-ring]"), { scale: 0.72, opacity: 0, rotate: -14 }, { scale: 1, opacity: 1, rotate: 0, duration: 1.9, ease: "power3.out" }, 0.55)
-        .fromTo(q("[data-hero-script]"), { opacity: 0, x: 70, rotate: 4 }, { opacity: 1, x: 0, rotate: -4, duration: 1.2 }, 0.95)
-        .fromTo(q("[data-hero-card]"), { y: 56, opacity: 0 }, { y: 0, opacity: 1, duration: 1.2 }, 1.05)
-        .fromTo(q("[data-hero-side]"), { y: 44, opacity: 0 }, { y: 0, opacity: 1, duration: 1.2 }, 1.18)
-        .fromTo(q("[data-hero-hotspot]"), { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.7, stagger: 0.14, ease: "back.out(2.2)" }, 1.3);
-
-      /* Pin + scrub scroll-out: zoom, letters expand/blur/fade, fog rises */
+      const tl = gsap.timeline({ delay: firstVisit ? 1.0 : 0.1, defaults: { ease: "power4.out" } });
+      tl.fromTo(q("[data-hero-frame]"), { scale: 1.06, opacity: 0 }, { scale: 1, opacity: 1, duration: 1.6, ease: "power3.out" }, 0)
+        .fromTo(q("[data-hero-title]"), { yPercent: 46, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 1.4 }, 0.25)
+        .fromTo(q("[data-hero-copy]"), { y: 48, opacity: 0 }, { y: 0, opacity: 1, duration: 1.1 }, 0.7)
+        .fromTo(q("[data-hero-meta]"), { y: -18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, stagger: 0.1 }, 0.85);
       const mm = gsap.matchMedia();
-      mm.add("(min-width: 768px)", () => {
-        const st = gsap.timeline({
-          scrollTrigger: {
-            trigger: root.current, start: "top top", end: "+=55%",
-            pin: true, pinType: "transform", scrub: 0.6, anticipatePin: 1,
-          },
-        });
-        st.to(q("[data-hero-bgwrap]"), { scale: 1.34, yPercent: 7, ease: "none" }, 0)
-          .to(q("[data-hero-letters]"), { scale: 1.22, yPercent: -7, opacity: 0.15, ease: "none" }, 0)
-          .to(q("[data-hero-ring]"), { scale: 1.55, rotate: 22, opacity: 0.25, ease: "none" }, 0)
-          .to(q("[data-hero-script]"), { xPercent: 46, opacity: 0, ease: "none" }, 0)
-          .to(q("[data-hero-card]"), { y: 110, opacity: 0, ease: "none" }, 0)
-          .to(q("[data-hero-side]"), { y: 90, opacity: 0, ease: "none" }, 0)
-          .to(q("[data-hero-meta]"), { y: -50, opacity: 0, ease: "none" }, 0)
-          .fromTo(q("[data-hero-fog]"), { opacity: 0.25, yPercent: 34 }, { opacity: 1, yPercent: 0, ease: "none" }, 0);
-        return () => { st.scrollTrigger?.kill(); st.kill(); };
-      });
-      mm.add("(max-width: 767px)", () => {
-        const st = gsap.timeline({
-          scrollTrigger: {
-            trigger: root.current, start: "top top", end: "+=35%",
-            pin: true, pinType: "transform", scrub: 0.6, anticipatePin: 1,
-          },
-        });
-        st.to(q("[data-hero-bgwrap]"), { scale: 1.28, yPercent: 6, ease: "none" }, 0)
-          .to(q("[data-hero-letters]"), { scale: 1.16, yPercent: -6, opacity: 0.2, ease: "none" }, 0)
-          .to(q("[data-hero-card]"), { y: 80, opacity: 0, ease: "none" }, 0)
-          .to(q("[data-hero-side]"), { y: 60, opacity: 0, ease: "none" }, 0)
-          .fromTo(q("[data-hero-fog]"), { opacity: 0.25, yPercent: 34 }, { opacity: 1, yPercent: 0, ease: "none" }, 0);
-        return () => { st.scrollTrigger?.kill(); st.kill(); };
-      });
-
-      /* Mouse parallax depth — lerped via quickTo */
+      const scrub = (end: string) => gsap.timeline({ scrollTrigger: { trigger: root.current, start: "top top", end, pin: true, pinType: "transform", scrub: 0.6, anticipatePin: 1 } })
+        .to(q("[data-hero-bg]"), { scale: 1.18, yPercent: 5, ease: "none" }, 0)
+        .to(q("[data-hero-fg]"), { scale: 1.1, yPercent: 2, ease: "none" }, 0)
+        .to(q("[data-hero-title]"), { scale: 1.14, yPercent: -10, opacity: 0.12, ease: "none" }, 0)
+        .to(q("[data-hero-copy]"), { y: 90, opacity: 0, ease: "none" }, 0)
+        .to(q("[data-hero-frame]"), { borderRadius: 0, ease: "none" }, 0);
+      mm.add("(min-width: 768px)", () => { const st = scrub("+=45%"); return () => { st.scrollTrigger?.kill(); st.kill(); }; });
+      mm.add("(max-width: 767px)", () => { const st = scrub("+=30%"); return () => { st.scrollTrigger?.kill(); st.kill(); }; });
       if (window.matchMedia("(pointer:fine)").matches) {
-        const layers: [string, number][] = [
-          ["[data-hero-bgwrap]", -10], ["[data-hero-letters]", 14],
-        ];
-        const setters = layers.map(([sel, f]) => {
-          const el = root.current!.querySelector(sel);
-          return el ? {
-            x: gsap.quickTo(el, "x", { duration: 1.1, ease: "power3" }),
-            y: gsap.quickTo(el, "y", { duration: 1.1, ease: "power3" }), f,
-          } : null;
-        }).filter(Boolean) as { x: (v: number) => void; y: (v: number) => void; f: number }[];
-        const move = (e: MouseEvent) => {
-          const nx = e.clientX / window.innerWidth - 0.5;
-          const ny = e.clientY / window.innerHeight - 0.5;
-          setters.forEach((s) => { s.x(nx * s.f); s.y(ny * s.f * 0.6); });
-        };
-        const el = root.current;
-        el?.addEventListener("mousemove", move);
+        const layers: [string, number][] = [["[data-hero-bg]", -8], ["[data-hero-title]", 12], ["[data-hero-fg]", 5]];
+        const setters = layers.map(([sel, f]) => { const el = root.current!.querySelector(sel); return el ? { x: gsap.quickTo(el, "x", { duration: 1.1, ease: "power3" }), y: gsap.quickTo(el, "y", { duration: 1.1, ease: "power3" }), f } : null; }).filter(Boolean) as { x:(v:number)=>void; y:(v:number)=>void; f:number }[];
+        const move = (e: MouseEvent) => { const nx = e.clientX / window.innerWidth - 0.5, ny = e.clientY / window.innerHeight - 0.5; setters.forEach(s => { s.x(nx * s.f); s.y(ny * s.f * 0.55); }); };
+        const el = root.current; el?.addEventListener("mousemove", move);
         return () => el?.removeEventListener("mousemove", move);
       }
     }, root);
     return () => ctx.revert();
   }, []);
-
   return (
-    <section ref={root} className="vignette relative overflow-hidden bg-[#0b0b0b] text-[#f3ede2]">
-      <div className="relative flex min-h-[100svh] flex-col overflow-hidden">
-        {/* Film background */}
-        <div data-hero-bgwrap className="absolute inset-0">
-          <div data-ken className="kenburns absolute inset-0" style={{ filter: "brightness(.68) saturate(.82) contrast(1.06)" }}>
-            <HeroVideo />
+    <section ref={root} className="relative overflow-hidden" style={{ background: "var(--bg)" }}>
+      <div className="relative h-[100svh] p-2.5 sm:p-3.5">
+        <div data-hero-frame className="relative h-full overflow-hidden rounded-[26px] bg-[#101820] sm:rounded-[32px]">
+          <div data-hero-bg className="absolute inset-0 will-change-transform">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={imagery.heroDay} alt="Tropical modern Kerala home in daylight — laterite, timber screens, sloped tiled roof, palms" className="hero-layer layer-day absolute inset-0 h-full w-full object-cover" fetchPriority="high" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={imagery.heroNight} alt="" aria-hidden className="hero-layer layer-night absolute inset-0 h-full w-full object-cover" />
           </div>
-        </div>
-        <div className="absolute inset-0 bg-gradient-to-b from-black/78 via-black/42 to-black/92" aria-hidden />
-        <div className="glass-stripes opacity-25" aria-hidden />
-        <div data-hero-beam className="beam absolute inset-0" aria-hidden />
-        {/* Giant frosted-glass ring (LOFTEC O), cropped right */}
-        <div data-hero-ring aria-hidden
-          className="glass-ring absolute top-[16%] -right-[16vw] h-[54vmin] w-[54vmin] opacity-80 lg:-right-[9vw] lg:h-[62vmin] lg:w-[62vmin] lg:opacity-90"
-          style={{ ["--ring-w" as string]: "clamp(52px, 9vmin, 110px)" }} />
-        <div aria-hidden className="glass-diag absolute bottom-0 left-0 h-[46vh] w-[34vw] opacity-45" />
-
-        {/* Corner meta */}
-        <div className="relative z-[3] mx-auto flex w-full max-w-[100rem] items-start justify-between gap-4 px-5 pt-28 text-[.62rem] font-semibold tracking-[.32em] uppercase text-white/75 sm:px-8 sm:pt-32">
-          <span data-hero-meta>Architecture · Interior · Landscape</span>
-          <span data-hero-meta className="hidden md:block">Founded by {studio.founder}</span>
-          <span data-hero-meta className="text-right">Wayanad · Kerala · India</span>
-        </div>
-
-        {/* Giant glass typography */}
-        <div className="relative z-[3] flex flex-1 flex-col justify-center px-2 pt-4 sm:px-4">
-          <h1 className="sr-only">A CONCEPT Architecture Studio — Let&apos;s begin with A Concept!</h1>
-          <div data-hero-letters aria-hidden className="relative text-center select-none">
-            <span data-hero-a className="block">
-              <GlassWord text="A CONCEPT" img={imagery.heroPoster}
-                className="text-[18vw] lg:text-[16.8vw]" />
-            </span>
-            <span data-hero-script
-              className="font-script absolute right-[7%] -bottom-[.42em] rotate-[-4deg] text-[clamp(2.6rem,11vw,7rem)] lg:text-[clamp(4rem,7vw,7rem)] leading-none text-[#e8cba0] drop-shadow-[0_8px_28px_rgba(0,0,0,.75)]">
-              wayanad
-            </span>
+          <div className="absolute inset-0 bg-gradient-to-b from-black/25 via-transparent to-black/55" aria-hidden />
+          <h1 className="sr-only">A CONCEPT Architecture Studio — Where Vision Meets Built Reality</h1>
+          <div data-hero-title aria-hidden className="absolute inset-x-0 top-[15%] sm:top-[13%] z-[2] text-center select-none will-change-transform">
+            <span className="font-mont block text-[11.8vw] sm:text-[13.5vw] leading-[.86] font-extrabold tracking-[-.02em] text-[#f5f1e8] drop-shadow-[0_18px_50px_rgba(0,0,0,.45)] lg:text-[11.5vw]">A CONCEPT</span>
+            <span className="font-serif-i mt-1 block text-[clamp(1.6rem,4vw,3rem)] text-[#f0dfc2]">architecture studio · wayanad</span>
           </div>
-        </div>
-
-        <div className="relative z-[3] flex flex-wrap items-center justify-center gap-2 px-5 pb-2" aria-hidden>
-          <span className="chip">Architecture</span><span className="chip">Interior</span><span className="chip">Landscape</span>
-          <span className="chip hidden sm:inline-flex">01 — 03 · Wayanad</span>
-        </div>
-        {/* Hotspots (TERRA) */}
-        <button type="button" data-hero-hotspot className="hotspot hidden lg:flex" style={{ left: "11%", top: "58%" }} aria-label="Planned for cross-breeze">
-          <i /><span>Breeze first</span>
-        </button>
-        <button type="button" data-hero-hotspot className="hotspot hidden lg:flex" style={{ left: "76%", top: "38%" }} aria-label="Shade where it matters">
-          <i /><span>Shade, composed</span>
-        </button>
-        <button type="button" data-hero-hotspot className="hotspot hidden lg:flex" style={{ left: "88%", top: "64%" }} aria-label="Landscape as a room">
-          <i /><span>Green as a room</span>
-        </button>
-
-        {/* Bottom row: glass fact card + statement/CTAs */}
-        <div className="relative z-[3] mx-auto grid w-full max-w-[100rem] items-end gap-6 px-5 pb-24 sm:px-8 lg:grid-cols-[auto_1fr] lg:pb-14">
-          <div data-hero-card className="liquid liquid-strong order-2 max-w-sm rounded-[1.7rem] p-6 text-white lg:order-1">
-            <p className="relative z-10 text-[.62rem] tracking-[.3em] uppercase opacity-65">Featured — Sebastian Residence</p>
-            <div className="relative z-10 mt-4 grid grid-cols-3 gap-5">
-              {[["Location", "Sulthan Bathery"], ["Area", "2,950 sq.ft"], ["Idea", "Slow living"]].map(([k, v]) => (
-                <div key={k}>
-                  <p className="text-[.58rem] tracking-[.24em] uppercase opacity-55">{k}</p>
-                  <p className="font-display mt-1 text-sm tracking-wide uppercase">{v}</p>
-                </div>
-              ))}
+          <div data-hero-fg className="pointer-events-none absolute inset-0 z-[3] will-change-transform" aria-hidden>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={imagery.heroFgDay} alt="" className="hero-layer layer-day absolute inset-0 h-full w-full object-cover" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={imagery.heroFgNight} alt="" className="hero-layer layer-night absolute inset-0 h-full w-full object-cover" />
+          </div>
+          <div className="absolute inset-x-0 top-0 z-[5] flex items-start justify-between px-5 pt-24 text-[.6rem] font-semibold tracking-[.3em] text-white/85 uppercase sm:px-8 sm:pt-28">
+            <span data-hero-meta className="hidden sm:block">Architecture · Interior · Landscape</span>
+            <span data-hero-meta className="hidden md:block">Vanitha Cover · GOPURA, Kochi</span>
+            <span data-hero-meta className="hidden text-right sm:block">Wayanad · Kerala</span>
+          </div>
+          <div data-hero-copy className="absolute bottom-24 left-5 sm:bottom-20 z-[5] max-w-xl text-[#f5f1e8] sm:left-8 lg:bottom-16">
+            <p className="eyebrow flex items-center gap-3"><span className="inline-block h-px w-9 -rotate-[38deg] bg-[#f5f1e8]" />A Concept Studio</p>
+            <p className="font-mont mt-4 text-[clamp(2.1rem,4.6vw,3.9rem)] leading-[1.04] font-bold">Where Vision Meets<br />Built Reality</p>
+            <p className="mt-4 max-w-md text-[.98rem] leading-relaxed text-white/92">Rooted in technical excellence and driven by imagination — designing spaces that inspire clients and communities, one detail at a time.</p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Magnetic><Link href="/projects" className="btn-liquid btn-solid">View Portfolio <ArrowRight size={16} /></Link></Magnetic>
+              <Magnetic><a href={`${studio.whatsapp}?text=${encodeURIComponent("Hello A CONCEPT, I'd like to book a consultation.")}`} target="_blank" rel="noreferrer" className="btn-liquid text-white">Book a Consultation <ArrowUpRight size={16} /></a></Magnetic>
             </div>
-            <Link href="/projects/sebastian-residence"
-              className="relative z-10 mt-5 inline-flex items-center gap-2 border-t border-white/15 pt-4 text-sm font-semibold text-[#e8cba0] hover:text-white">
-              View the project <ArrowRight size={15} />
-            </Link>
           </div>
-          <div data-hero-side className="order-1 lg:order-2 lg:justify-self-end lg:text-right">
-            <p className="max-w-md text-base leading-relaxed text-white/90 sm:text-lg lg:ml-auto">
-              Homes designed for the breeze, the green, and the gentle rhythm of slow living.
-            </p>
-            <div className="mt-6 flex flex-wrap gap-3 lg:justify-end">
-              <Magnetic><Link href="/projects" className="btn-liquid btn-bronze">Explore projects <ArrowRight size={17} /></Link></Magnetic>
-              <Magnetic><Link href="/contact" className="btn-liquid text-white">Start your concept <ArrowUpRight size={17} /></Link></Magnetic>
-            </div>
-            <p className="mt-7 hidden items-center gap-2 text-[.62rem] tracking-[.3em] uppercase text-white/55 lg:flex lg:justify-end">
-              <ArrowDown size={13} className="animate-bounce" /> Scroll — <Instagram size={13} /> {studio.instagramHandle}
-            </p>
+          <div data-hero-meta className="absolute right-6 bottom-20 z-[5] hidden text-center text-[#f5f1e8] lg:block">
+            <p className="font-mont text-sm font-bold tracking-[.2em] uppercase">Step<br />Inside</p>
+            <ArrowDown className="mx-auto mt-3 animate-bounce" size={18} />
+          </div>
+          <div className="absolute inset-x-0 bottom-0 z-[5] hidden flex-wrap items-center justify-center gap-2 px-4 pb-5 sm:flex" aria-hidden>
+            <span className="chip">Vanitha Cover</span><span className="chip hidden sm:inline-flex">Minister Appreciation</span><span className="chip hidden md:inline-flex">Celebrity Testimony</span>
           </div>
         </div>
-
-        <div data-hero-fog className="hero-fog pointer-events-none absolute inset-x-0 bottom-0 z-[4] h-[46vh]" aria-hidden />
       </div>
     </section>
   );
 }
 
-/* Zaha poster band: black negative space, statement left, stacked type right,
-   honest stats + real project index. */
 export function HeroBand() {
   return (
     <section className="relative overflow-hidden bg-[#0b0b0b] text-[#f3ede2]">
       <div className="mx-auto w-full max-w-[100rem] px-5 pt-16 pb-12 sm:px-8 sm:pt-20">
         <div className="grid items-end gap-10 lg:grid-cols-2">
           <p className="max-w-md text-lg leading-relaxed text-white/88">
-            “Architecture is not decoration. It is the way a family wakes to light,
-            breathes with the breeze, and lives slowly with the green.”
-            <span className="mt-4 block text-xs tracking-[.28em] uppercase text-white/55">
-              The A CONCEPT idea — homes rooted in Wayanad
-            </span>
+            “In A Concept Studio, we ensure spaces that respond to the needs of people and the environment.”
+            <span className="mt-4 block text-xs tracking-[.28em] uppercase text-white/55">Our mission — technical excellence, driven by imagination</span>
           </p>
           <p aria-hidden className="font-giant mega text-[clamp(3rem,8.5vw,7.6rem)] lg:text-right">
-            Let&apos;s begin<br />
-            <span className="text-outline-cream">with A</span><br />
-            <span className="text-shade">Concept.</span>
+            Let&apos;s begin<br /><span className="text-outline-cream">with A</span><br /><span className="text-shade">Concept.</span>
           </p>
         </div>
         <div className="stat-row mt-14 grid grid-cols-2 border-t border-white/20 lg:grid-cols-4">
           {stats.map((st) => (
             <div key={st.label} className="px-4 py-6 first:pl-0 sm:px-6">
-              <p className="font-giant text-4xl sm:text-5xl">
-                <Counter value={st.value} suffix={st.suffix} decimals={st.decimals || 0} />
-              </p>
+              <p className="font-giant text-4xl sm:text-5xl"><Counter value={st.value} suffix={st.suffix} decimals={st.decimals || 0} /></p>
               <p className="mt-1 text-[.62rem] tracking-[.22em] uppercase text-white/65">{st.label}</p>
             </div>
           ))}
         </div>
         <div className="grid grid-cols-2 gap-x-6 gap-y-3 border-t border-white/15 pt-6 text-[.68rem] tracking-[.18em] uppercase lg:grid-cols-4">
           {projects.slice(0, 4).map((pr, i) => (
-            <Link key={pr.slug} href={`/projects/${pr.slug}`}
-              className="group flex items-baseline gap-3 text-white/70 transition hover:text-white">
+            <Link key={pr.slug} href={`/projects/${pr.slug}`} className="group flex items-baseline gap-3 text-white/70 transition hover:text-white">
               <span className="text-[#c49a6c]">0{i + 1}</span>
-              <span>{pr.title}
-                <span className="block normal-case tracking-normal text-white/45">{pr.location || pr.category}</span>
-              </span>
+              <span>{pr.title}<span className="block normal-case tracking-normal text-white/45">{pr.location || pr.category}</span></span>
               <ArrowUpRight size={13} className="ml-auto shrink-0 opacity-0 transition group-hover:opacity-100" />
             </Link>
           ))}
         </div>
       </div>
-      <div data-beam-progress aria-hidden className="h-[3px] origin-left"
-        style={{ background: "linear-gradient(90deg, transparent, var(--bronze), var(--bronze2), transparent)" }} />
     </section>
   );
 }
