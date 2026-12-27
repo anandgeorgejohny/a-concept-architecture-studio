@@ -17,7 +17,7 @@ export default function ServicesPage() {
         text="Architecture, interior, landscape and renovation are not separate purchases at A CONCEPT — they are one idea, drawn once and carried through every scale, from the roofline to the garden path."
         image={imagery.glassHouse} alt="Warm modern interior — illustrative imagery" />
       <ShadeDivider tone="cream" />
-      <section className="mx-auto max-w-7xl space-y-8 px-5 py-16 sm:px-8 sm:py-20">
+      <section data-shade="2" className="shade-section"><div className="mx-auto max-w-7xl space-y-8 px-5 py-16 sm:px-8 sm:py-20">
         {services.map((s, i) => (
           <Reveal key={s.slug}>
             <article id={s.slug} className="neu grid overflow-hidden rounded-[2rem] lg:grid-cols-2">
@@ -47,9 +47,9 @@ export default function ServicesPage() {
             </article>
           </Reveal>
         ))}
-      </section>
+      </div></section>
       <ShadeDivider tone="mist" />
-      <section className="py-20" style={{ background: "var(--bg2)" }}>
+      <section data-shade="3" className="shade-section py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <Reveal>
             <p className="eyebrow" style={{ color: "var(--bronze)" }}>From idea to handover</p>

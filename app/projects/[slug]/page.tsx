@@ -26,7 +26,7 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
   const more = related.length ? related : projects.filter((x) => x.slug !== p.slug).slice(0, 2);
   return (
     <>
-      <section className="relative overflow-hidden" style={{ background: "var(--bg)" }}>
+      <section data-shade="1" className="shade-section shade-first relative overflow-hidden">
         <div className="p-2.5 pt-[5.5rem] sm:p-3.5 sm:pt-24">
           <HeroFx className="relative overflow-hidden rounded-[26px] bg-[#101820] text-[#f5f1e8] sm:rounded-[32px]">
             <div className="relative flex min-h-[86svh] flex-col justify-end">
@@ -54,7 +54,7 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
       </section>
 
       <ShadeDivider tone="cream" />
-      <section className="mx-auto grid max-w-7xl gap-12 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-[1.5fr_1fr]">
+      <section data-shade="2" className="shade-section"><div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-[1.5fr_1fr]">
         <Reveal>
           <p className="eyebrow" style={{ color: "var(--bronze)" }}>The story</p>
           {p.story.map((para) => <p key={para.slice(0, 24)} className="mt-5 text-lg leading-relaxed" style={{ color: "var(--muted)" }}>{para}</p>)}
@@ -76,11 +76,11 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
             <Magnetic><Link href="/contact" className="btn-liquid btn-bronze relative z-10 mt-3 w-full justify-center">Dreaming of something like this? <ArrowRight size={16} /></Link></Magnetic>
           </aside>
         </Reveal>
-      </section>
+      </div></section>
 
       {p.slug === "gopura" && (<>
         <ShadeDivider tone="dark" />
-        <section className="relative overflow-hidden bg-[#0b0b0b] text-[#f3ede2]">
+        <section data-shade="3" className="shade-scene relative overflow-hidden text-[#f3ede2]">
           <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8">
             <Reveal>
               <p className="eyebrow flex items-center gap-2 text-[#e2c298]"><Award size={15} /> Concept to cover</p>
@@ -96,7 +96,7 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
         </>)}
       {p.slug === "n-kreatives" && (<>
         <ShadeDivider tone="dark" />
-        <section className="relative overflow-hidden bg-[#0b0b0b] text-[#f3ede2]">
+        <section data-shade="3" className="shade-scene relative overflow-hidden text-[#f3ede2]">
           <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-20 sm:px-8 lg:grid-cols-[1fr_auto]">
             <Reveal>
               <p className="eyebrow flex items-center gap-2 text-[#e2c298]"><Award size={15} /> Minister appreciation</p>
@@ -109,15 +109,15 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
         </>)}
 
       <ShadeDivider tone="mist" />
-      <section className="mx-auto max-w-7xl px-5 py-16 pb-20 sm:px-8">
+      <section data-shade={p.slug === "gopura" || p.slug === "n-kreatives" ? "4" : "3"} className={`shade-section ${p.slug === "gopura" || p.slug === "n-kreatives" ? "shade-after-scene" : ""}`}><div className="mx-auto max-w-7xl px-5 py-16 pb-20 sm:px-8">
         <Reveal><h2 className="font-mont mb-9 text-3xl font-bold sm:text-5xl">Related <span className="font-serif-i font-medium" style={{ color: "var(--bronze2)" }}>concepts</span></h2></Reveal>
         <div className="grid gap-6 sm:grid-cols-2">{more.map((m, i) => <Reveal key={m.slug} delay={i * 0.1}><TiltCard project={m} /></Reveal>)}</div>
-      </section>
+      </div></section>
 
       <ShadeDivider tone="dark" />
-      <Link href={`/projects/${next.slug}`} className="group relative block overflow-hidden bg-black text-white">
+      <Link href={`/projects/${next.slug}`} data-shade={p.slug === "gopura" || p.slug === "n-kreatives" ? "1" : "4"} className="shade-scene group relative block overflow-hidden text-white">
         <div className="relative flex min-h-[52svh] flex-col items-center justify-center px-5 py-20 text-center">
-          <Image src={next.image} alt="" fill sizes="100vw" className="editorial-img object-cover opacity-55" />
+          <Image src={next.image} alt="" fill sizes="100vw" className="editorial-img shade-img-mask object-cover opacity-55" />
           <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-black/75" aria-hidden />
           <p className="eyebrow relative text-[#f0dfc2]">Next project</p>
           <p className="font-mont relative mt-4 text-[clamp(2.6rem,8vw,6.5rem)] leading-none font-extrabold uppercase">{next.title}</p>

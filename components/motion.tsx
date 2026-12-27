@@ -15,8 +15,10 @@ const reduced = () =>
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* Fog/shade gradient band blending section backgrounds (v6 annotation) */
-export function ShadeDivider({ tone = "mist" }: { tone?: "mist" | "dark" | "cream" }) {
-  return <div aria-hidden className={`shade-divider ${tone === "dark" ? "shade-dark" : tone === "cream" ? "shade-cream" : ""}`} />;
+export function ShadeDivider(_props: { tone?: "mist" | "dark" | "cream" }) {
+  /* v7: blending is done by each section's own shade gradient — a separate
+     fog band read as a dividing stripe, so this renders nothing. */
+  return null;
 }
 
 /* ---------- Lenis smooth scroll + GSAP ScrollTrigger sync + data-attr effects ---------- */
@@ -133,7 +135,7 @@ export function ScrollProgress() {
 export function VelocityMarquee() {
   const words = ["Architecture", "Interior", "Landscape", "Wayanad", "Slow Living", "Begin with A"];
   return (
-    <div className="overflow-hidden py-5" style={{ borderBlock: "1px solid var(--line)", background: "var(--bg2)" }} aria-hidden>
+    <div data-shade="1" className="shade-section shade-after-scene shade-thin overflow-hidden py-5" aria-hidden>
       <div className="marquee-track flex w-max items-center gap-8 pr-8">
         {[0, 1].map((n) => (
           <div key={n} className="flex items-center gap-8">
@@ -184,7 +186,7 @@ export function HorizontalProjects({ heading }: { heading: ReactNode }) {
   };
   const nudge = (dir: number) => scroller.current?.scrollBy({ left: dir * Math.min(520, window.innerWidth * 0.85), behavior: "smooth" });
   return (
-    <section className="relative overflow-hidden py-20 sm:py-24" aria-label="Project filmstrip">
+    <section data-shade="3" className="shade-section relative overflow-hidden py-20 sm:py-24" aria-label="Project filmstrip">
       <div className="mx-auto flex w-full max-w-7xl items-end justify-between gap-6 px-5 sm:px-8">
         <div>{heading}</div>
         <div className="hidden shrink-0 gap-2 sm:flex">

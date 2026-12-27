@@ -21,7 +21,7 @@ export default function ContactPage() {
         text="A plot in Wayanad, a family home anywhere in Kerala, an interior that needs warmth, a garden that needs a soul — tell us the dream. The studio reads every enquiry personally."
         image={imagery.palmHome} alt="Green garden — illustrative imagery" />
       <ShadeDivider tone="cream" />
-      <section className="mx-auto max-w-7xl px-5 py-16 pb-24 sm:px-8">
+      <section data-shade="2" className="shade-section"><div className="mx-auto max-w-7xl px-5 py-16 pb-24 sm:px-8">
         <div className="mb-12 flex flex-wrap items-end justify-between gap-4">
           <h2 className="font-mont text-5xl font-extrabold tracking-tight uppercase sm:text-7xl">Get in <span className="font-serif-i font-medium normal-case" style={{ color: "var(--bronze2)" }}>touch</span></h2>
           <p className="text-xs font-semibold tracking-[.26em] uppercase" style={{ color: "var(--faint)" }}>{studio.phoneDisplay} · {studio.email}</p>
@@ -53,7 +53,7 @@ export default function ContactPage() {
         </Reveal>
         <Reveal delay={.12}><div className="rounded-[2rem] bg-[#111110] p-2 text-[#f3ede2]"><EnquiryForm /></div></Reveal>
         </div>
-      </section>
+      </div></section>
     </>
   );
 }

@@ -3,7 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { LogoMark } from "@/components/client";
 export default function NotFound() {
   return (
-    <section className="relative flex min-h-[92svh] flex-col items-center justify-center overflow-hidden px-5 pt-32 pb-24 text-center">
+    <section data-shade="2" className="shade-section relative flex min-h-[92svh] flex-col items-center justify-center overflow-hidden px-5 pt-32 pb-24 text-center">
       <div aria-hidden className="font-display pointer-events-none absolute text-[52vw] leading-none font-semibold select-none lg:text-[26rem]"
         style={{ color: "transparent", WebkitTextStroke: "1px var(--line)" }}>A</div>
       <div className="relative">

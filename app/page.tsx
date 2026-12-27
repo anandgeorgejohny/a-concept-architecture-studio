@@ -17,7 +17,7 @@ export default function Home() {
       <ShadeDivider tone="mist" />
 
       {/* ===== PROOF, EARLY — demonstrated, not listed ===== */}
-      <section id="recognition" className="mx-auto max-w-7xl scroll-mt-24 px-5 py-16 sm:px-8 sm:py-24" aria-label="Recognition">
+      <section id="recognition" data-shade="2" className="shade-section scroll-mt-24" aria-label="Recognition"><div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-24">
         <Reveal>
           <p className="eyebrow" style={{ color: "var(--bronze)" }}>Recognition &amp; press</p>
           <h2 className="font-mont mt-4 max-w-3xl text-4xl leading-[1.05] font-bold sm:text-6xl">
@@ -54,12 +54,11 @@ export default function Home() {
           </Reveal>
           <Reveal delay={0.12}><ReelEmbed reel="DBlgKZ0yrTn" title="GP & Gopika Anil — video testimony" poster={imagery.glassHouse} /></Reveal>
         </div>
-      </section>
-
+      </div></section>
 
       <ShadeDivider tone="dark" />
       {/* ===== HENNING-STYLE MISSION SCENE ===== */}
-      <section className="relative overflow-hidden bg-black text-[#f3ede2]">
+      <section data-shade="3" className="shade-scene relative overflow-hidden text-[#f3ede2]">
         <div className="mx-auto max-w-[100rem] px-5 pt-20 sm:px-8">
           <p className="eyebrow text-white/60">Our ambition</p>
           <h2 aria-hidden className="font-mont mt-6 text-[clamp(3.4rem,13vw,12rem)] leading-[.86] font-extrabold tracking-[-.03em] text-[#d8d4cb] uppercase">
@@ -73,7 +72,7 @@ export default function Home() {
             </div></Reveal>
           </div>
         </div>
-        <div className="halftone relative mt-16 h-[34vh] min-h-[240px]">
+        <div className="halftone shade-img-mask relative mt-16 h-[34vh] min-h-[240px]">
           <Image src={imagery.modernHome} alt="" fill sizes="100vw" className="object-cover" />
           <span className="absolute bottom-5 left-5 z-10 text-[.65rem] font-semibold tracking-[.3em] uppercase text-white/85 sm:left-8">Rooted in Wayanad — proven beyond it</span>
         </div>
@@ -85,7 +84,7 @@ export default function Home() {
 
       <ShadeDivider tone="cream" />
       {/* ===== 01 SELECTED WORKS — One line. One home. ===== */}
-      <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-24">
+      <section data-shade="2" className="shade-section"><div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-24">
         <Reveal>
           <p className="eyebrow" style={{ color: "var(--bronze)" }}>01 — Selected Works</p>
           <div className="mt-4 flex flex-wrap items-end justify-between gap-6">
@@ -121,14 +120,14 @@ export default function Home() {
           {selected.map((p, i) => (<Reveal key={p.slug} delay={i * 0.08}><EditorialCard project={p} index={i} /></Reveal>))}
         </div>
         <Reveal className="mt-12 text-center"><Link href="/projects" className="btn-liquid">All {projects.length} projects in the index <ArrowRight size={16} /></Link></Reveal>
-      </section>
+      </div></section>
 
       <ShadeDivider tone="mist" />
       <HorizontalProjects heading={<>The <span className="font-serif-i normal-case" style={{ color: "var(--bronze2)" }}>filmstrip</span></>} />
 
       <ShadeDivider tone="cream" />
       {/* ===== PROJECT INDEX ===== */}
-      <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-24">
+      <section data-shade="4" className="shade-section"><div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-24">
         <Reveal>
           <p className="eyebrow" style={{ color: "var(--bronze)" }}>The Project Index</p>
           <h2 className="font-mont mt-4 text-4xl font-bold sm:text-6xl">Every work, <span className="font-serif-i font-medium" style={{ color: "var(--bronze2)" }}>one line each.</span></h2>
@@ -147,11 +146,11 @@ export default function Home() {
           ))}
         </div>
         <p className="mt-6 text-xs" style={{ color: "var(--faint)" }}>Each project links to its real post on the studio Instagram. Imagery shows the studio&apos;s design language; project photography is documented home by home.</p>
-      </section>
+      </div></section>
 
       <ShadeDivider tone="mist" />
       {/* ===== 02 ABOUT / MISSION ===== */}
-      <section className="relative overflow-hidden" style={{ background: "var(--bg2)" }}>
+      <section data-shade="1" className="shade-section relative overflow-hidden">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-2">
           <Reveal>
             <p className="eyebrow" style={{ color: "var(--bronze)" }}>02 — About the Studio · Rooted in Wayanad</p>
@@ -185,7 +184,7 @@ export default function Home() {
 
       <ShadeDivider tone="cream" />
       {/* ===== 03 SERVICES ===== */}
-      <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
+      <section data-shade="2" className="shade-section"><div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
         <Reveal>
           <p className="eyebrow" style={{ color: "var(--bronze)" }}>03 — Services</p>
           <h2 className="font-mont mt-4 text-5xl leading-[1] font-bold sm:text-7xl">Three disciplines.<br /><span className="font-serif-i font-medium" style={{ color: "var(--bronze2)" }}>Zero compromise.</span></h2>
@@ -208,11 +207,11 @@ export default function Home() {
             </Reveal>
           ))}
         </div>
-      </section>
+      </div></section>
 
       <ShadeDivider tone="dark" />
       {/* ===== 04 ACHIEVEMENTS / MINISTER ===== */}
-      <section className="relative overflow-hidden bg-[#0b0b0b] text-[#f3ede2]">
+      <section data-shade="3" className="shade-scene relative overflow-hidden text-[#f3ede2]">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-[1fr_auto]">
           <Reveal>
             <p className="eyebrow text-[#e2c298]">04 — With Gratitude</p>
@@ -229,7 +228,7 @@ export default function Home() {
 
       <ShadeDivider tone="cream" />
       {/* ===== 05 PROCESS ===== */}
-      <section id="process" className="mx-auto max-w-7xl scroll-mt-24 px-5 py-20 sm:px-8 sm:py-28">
+      <section id="process" data-shade="4" className="shade-section shade-after-scene scroll-mt-24"><div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
         <Reveal>
           <p className="eyebrow" style={{ color: "var(--bronze)" }}>05 — Process</p>
           <h2 className="font-mont mt-4 text-5xl leading-[1] font-bold sm:text-7xl">From a line<br /><span className="font-serif-i font-medium" style={{ color: "var(--bronze2)" }}>to living.</span></h2>
@@ -245,11 +244,11 @@ export default function Home() {
             </Reveal>
           ))}
         </div>
-      </section>
+      </div></section>
 
       <ShadeDivider tone="mist" />
       {/* ===== 06 STORIES ===== */}
-      <section id="journal" className="mx-auto max-w-7xl scroll-mt-24 px-5 pb-20 sm:px-8 sm:pb-28">
+      <section id="journal" data-shade="1" className="shade-section scroll-mt-24"><div className="mx-auto max-w-7xl px-5 pt-20 pb-20 sm:px-8 sm:pt-28 sm:pb-28">
         <Reveal>
           <p className="eyebrow" style={{ color: "var(--bronze)" }}>06 — Journal</p>
           <h2 className="font-mont mt-4 text-5xl leading-[1] font-bold sm:text-7xl">Stories from<br /><span className="font-serif-i font-medium" style={{ color: "var(--bronze2)" }}>the site.</span></h2>
@@ -269,12 +268,12 @@ export default function Home() {
           ))}
         </div>
         <div className="mt-14"><InstagramStrip /></div>
-      </section>
+      </div></section>
 
       <ShadeDivider tone="dark" />
       {/* ===== CTA / ENQUIRY ===== */}
-      <section className="relative overflow-hidden bg-[#0b0b0b] text-[#f3ede2]">
-        <Image src={imagery.heroNight} alt="" fill sizes="100vw" className="object-cover opacity-45" />
+      <section data-shade="2" className="shade-scene relative overflow-hidden text-[#f3ede2]">
+        <Image src={imagery.heroNight} alt="" fill sizes="100vw" className="shade-img-mask object-cover opacity-45" />
         <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/45 to-black/85" aria-hidden />
         <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 py-24 sm:px-8 lg:grid-cols-2">
           <Reveal>

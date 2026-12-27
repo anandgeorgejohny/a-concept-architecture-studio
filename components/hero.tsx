@@ -43,7 +43,7 @@ export function HomeHero() {
     return () => ctx.revert();
   }, []);
   return (
-    <section ref={root} className="relative overflow-hidden" style={{ background: "var(--bg)" }} aria-label="A CONCEPT Architecture Studio">
+    <section ref={root} data-shade="1" className="shade-section shade-first relative overflow-hidden" aria-label="A CONCEPT Architecture Studio">
       <div className="relative h-[100svh] p-2.5 sm:p-3.5">
         <div data-hero-frame className="relative h-full overflow-hidden rounded-[26px] bg-[#101820] sm:rounded-[32px]">
           {/* Single clean background layer — no broken cutout (v6 annotation) */}
@@ -96,7 +96,7 @@ export function HomeHero() {
 
 export function HeroBand() {
   return (
-    <section className="relative overflow-hidden bg-[#0b0b0b] text-[#f3ede2]">
+    <section data-shade="4" className="shade-scene shade-scene-after-scene relative overflow-hidden text-[#f3ede2]">
       <div className="mx-auto w-full max-w-[100rem] px-5 pt-16 pb-12 sm:px-8 sm:pt-20">
         <div className="grid items-end gap-10 lg:grid-cols-2">
           <p className="max-w-md text-lg leading-relaxed text-white/88">

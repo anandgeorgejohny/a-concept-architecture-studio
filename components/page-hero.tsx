@@ -9,7 +9,7 @@ export function PageHero({ eyebrow, title, accent, text, image, alt }: {
   eyebrow: string; title: string; accent?: string; text: string; image: string; alt: string;
 }) {
   return (
-    <section className="relative overflow-hidden" style={{ background: "var(--bg)" }}>
+    <section data-shade="1" className="shade-section shade-first relative overflow-hidden">
       <div className="p-2.5 pt-[5.5rem] sm:p-3.5 sm:pt-24">
         <HeroFx className="relative overflow-hidden rounded-[26px] bg-[#101820] text-[#f5f1e8] sm:rounded-[32px]">
           <div className="relative flex min-h-[72svh] flex-col justify-end">

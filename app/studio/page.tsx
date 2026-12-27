@@ -18,7 +18,7 @@ export default function StudioPage() {
         image={imagery.wayanadMist} alt="Green forest hills — illustrative imagery" />
 
       <ShadeDivider tone="cream" />
-      <section className="relative overflow-hidden" style={{ background: "#e8e6e0", color: "#141414" }} aria-label="Studio composition">
+      <section data-shade="2" className="shade-scene relative overflow-hidden" style={{ color: "#141414", ["--scene" as string]: "#e8e6e0" }} aria-label="Studio composition">
         <div className="grid lg:grid-cols-2">
           <div className="relative flex min-h-[70svh] flex-col justify-between overflow-hidden p-6 sm:p-10">
             <div className="flex flex-wrap gap-2">{["Our Story","Founder","Philosophy","Recognition"].map(x=><span key={x} className="rounded-full border border-black/35 px-4 py-2 text-[.65rem] font-semibold tracking-[.2em] uppercase">{x}</span>)}</div>
@@ -39,7 +39,7 @@ export default function StudioPage() {
       </section>
 
       <ShadeDivider tone="mist" />
-      <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20">
+      <section data-shade="3" className="shade-section" style={{ ["--shade-prev" as string]: "#e8e6e0" }}><div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20">
         <div className="grid items-center gap-12 lg:grid-cols-2">
           <Reveal>
             <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem]" style={{ boxShadow: "var(--shadow)" }}>
@@ -123,7 +123,7 @@ export default function StudioPage() {
           </Reveal>
           <InstagramStrip />
         </div>
-      </section>
+      </div></section>
     </>
   );
 }

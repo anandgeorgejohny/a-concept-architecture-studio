@@ -3,7 +3,7 @@ import { Inter, Oswald, Fraunces, Anton, Pinyon_Script, Montserrat, Cormorant_Ga
 import Link from "next/link";
 import { Phone, Mail, MapPin, ArrowUpRight } from "lucide-react";
 import { Nav, Preloader, Cursor, MobileCTA, LogoLockup, LogoMark, Instagram } from "@/components/client";
-import { SmoothScroll, ScrollProgress, ShadeDivider } from "@/components/motion";
+import { SmoothScroll, ScrollProgress } from "@/components/motion";
 import { studio } from "@/lib/data";
 import "./globals.css";
 
@@ -46,8 +46,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Cursor />
         <Nav />
         <main>{children}</main>
-        <ShadeDivider tone="mist" />
-        <footer className="relative overflow-hidden" style={{ background: "var(--bg2)", borderTop: "1px solid var(--line)" }}>
+        <footer className="shade-section relative overflow-hidden">
           <div className="pointer-events-none absolute -right-10 -bottom-24 opacity-[.05]" aria-hidden>
             <LogoMark size={380} />
           </div>

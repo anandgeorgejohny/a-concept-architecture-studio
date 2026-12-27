@@ -161,3 +161,17 @@ More cinematic scenes (glass hero film, featured zoom-to-full-bleed, horizontal 
 
 ## v5 — attached design + real proof (2026-12-27)
 Cream editorial composition from Anand's attached redesign (Montserrat + Cormorant Garamond + Manrope, day/night layered hero with giant A CONCEPT sandwiched between background and sky-removed foreground), elevated with Lenis + GSAP cinematic scroll. Proof placed early: GOPURA Vanitha Veedu cover, Govind Padmasoorya & Gopika Anil video testimony (official Instagram embed, click-to-load facade), Kerala Agriculture Minister Shri T. Siddique appreciation at N Kreatives, Volume Zero feature. Project index expanded to 16 real projects, each linking its Instagram post. Imagery extracted from the attached design, enhanced (Lanczos upscale where small, sharpen/colour polish) and stored as base64 text in `assets-src/`; `scripts/prepare-assets.mjs` (prebuild/predev) decodes to `public/media/` (gitignored). Instagram embeds load only on click for performance.
+
+
+## v7 — Alternating section shades (blended, no dividing lines)
+
+Sections cycle `data-shade="1" -> 2 -> 3 -> 4 -> 1...` down every page; no two
+adjacent plain sections share a colour. Tokens in `app/globals.css`:
+dark `#070707` black -> `#232320` dark grey -> `#0c100d` green-charcoal ->
+`#1e1811` warm charcoal; light `#f5f1e8` cream -> `#ede9df` -> `#dde2cd`
+sage-cream -> `#eeddc2` warm sand. Each `.shade-section` background gradient
+blends in from the previous shade and out into the next over ~120-205px, so
+boundaries dissolve instead of dividing like a line. Dark cinematic scenes
+(`.shade-scene`) keep imagery and blend their edges into neighbouring shades;
+the footer continues the cycle from the page's last section. New sections:
+add `shade-section` + the next `data-shade` in cycle.
