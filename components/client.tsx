@@ -40,37 +40,86 @@ export function Instagram({ size = 18, className }: { size?: number; className?:
   );
 }
 
-/* ---------- Preloader: the diagonal draws itself ---------- */
-export function Preloader() {
-  const [gone, setGone] = useState(false);
-  const reduce = useReducedMotion();
+/* ---------- Intro: Anand's logo-reveal film, once per session ---------- */
+const INTRO_KEY = "ac-intro-seen";
+export function IntroVideo() {
+  const [state, setState] = useState<"pending" | "playing" | "fading" | "gone">("pending");
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const timers = useRef<number[]>([]);
+  const finish = () => {
+    setState((cur) => (cur === "gone" || cur === "fading" ? cur : "fading"));
+  };
   useEffect(() => {
-    if (reduce || sessionStorage.getItem("ac-seen")) { setGone(true); return; }
-    sessionStorage.setItem("ac-seen", "1");
-    const t = setTimeout(() => setGone(true), 1050);
+    let seen = false;
+    try { seen = sessionStorage.getItem(INTRO_KEY) === "1"; } catch { /* private mode */ }
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const saveData = (navigator as { connection?: { saveData?: boolean } }).connection?.saveData;
+    if (seen || reduce || saveData) { setState("gone"); return; }
+    try { sessionStorage.setItem(INTRO_KEY, "1"); } catch { /* ignore */ }
+    setState("playing");
+    // Never trap the visitor: if the film has not started within 2.5s, fade out.
+    timers.current.push(window.setTimeout(() => {
+      const v = videoRef.current;
+      if (!v || v.readyState < 2 || v.paused) finish();
+    }, 2500));
+    // Hard stop shortly after the 8s film should have ended.
+    timers.current.push(window.setTimeout(finish, 9000));
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") finish(); };
+    window.addEventListener("keydown", onKey);
+    return () => { window.removeEventListener("keydown", onKey); timers.current.forEach(clearTimeout); };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  useEffect(() => {
+    if (state !== "playing" && state !== "fading") return;
+    const prev = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = "hidden";
+    document.body.style.overflow = "hidden";
+    return () => { document.documentElement.style.overflow = prev; document.body.style.overflow = ""; };
+  }, [state]);
+  useEffect(() => {
+    if (state !== "fading") return;
+    const t = window.setTimeout(() => setState("gone"), 750);
     return () => clearTimeout(t);
-  }, [reduce]);
+  }, [state]);
+  if (state === "gone") return null;
   return (
-    <AnimatePresence>
-      {!gone && (
-        <motion.div exit={{ y: "-100%" }} transition={{ duration: .6, ease: [.76, 0, .24, 1] }}
-          className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#0b0b0b] text-[#f3ede2]">
-          <svg width="120" height="120" viewBox="0 0 100 100" aria-hidden>
-            <motion.rect x="14" y="14" width="72" height="72" fill="none" stroke="#F3EDE2" strokeWidth="1.5"
-              initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: .9, ease: "easeInOut" }} />
-            <motion.polygon points="14,86 78,22 78,86" fill="#F3EDE2"
-              initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: .75, duration: .5 }} />
-            <motion.line x1="14" y1="86" x2="78" y2="22" stroke="#C49A6C" strokeWidth="2"
-              initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: .35, duration: .7, ease: "easeInOut" }} />
-          </svg>
-          <motion.p initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .8 }}
-            className="font-display mt-6 text-xl tracking-[.4em]">A CONCEPT</motion.p>
-          <motion.p initial={{ opacity: 0 }} animate={{ opacity: .65 }} transition={{ delay: 1 }}
-            className="font-serif-i mt-2 text-sm">Let&apos;s begin with A Concept!</motion.p>
-          <button onClick={() => setGone(true)} className="absolute bottom-8 text-xs tracking-[.3em] uppercase opacity-60 hover:opacity-100 min-h-[44px] px-4">Skip</button>
-        </motion.div>
+    <div
+      role="dialog" aria-label="A CONCEPT Architecture Studio intro"
+      onClick={finish}
+      className="intro-overlay fixed inset-0 z-[120] cursor-pointer bg-black transition-all duration-700 ease-out"
+      style={{ opacity: state === "fading" ? 0 : 1, transform: state === "fading" ? "scale(1.04)" : "scale(1)", pointerEvents: state === "fading" ? "none" : "auto" }}
+    >
+      {state !== "pending" && (
+        <video
+          ref={videoRef}
+          className="h-full w-full object-contain min-[700px]:object-cover"
+          src="/media/intro.mp4" poster="/media/intro-poster.webp"
+          autoPlay muted playsInline preload="auto" disablePictureInPicture
+          onTimeUpdate={(e) => { const v = e.currentTarget; if (v.duration && v.currentTime >= v.duration - 0.6) finish(); }}
+          onEnded={finish} onError={finish}
+        />
       )}
-    </AnimatePresence>
+      <button
+        type="button" aria-label="Skip intro"
+        onClick={(e) => { e.stopPropagation(); finish(); }}
+        className="absolute right-5 bottom-6 min-h-[44px] rounded-full border border-white/25 bg-white/10 px-5 text-[.7rem] font-semibold tracking-[.3em] text-white/90 uppercase backdrop-blur-md transition hover:bg-white/20 sm:right-8 sm:bottom-8"
+      >
+        Skip
+      </button>
+    </div>
+  );
+}
+/* Back-compat alias (layout imports Preloader) */
+export const Preloader = IntroVideo;
+export function ReplayIntro() {
+  return (
+    <button
+      type="button"
+      onClick={() => { try { sessionStorage.removeItem(INTRO_KEY); } catch { /* ignore */ } window.location.href = "/"; }}
+      className="underline-offset-4 hover:underline"
+    >
+      Replay intro
+    </button>
   );
 }
 

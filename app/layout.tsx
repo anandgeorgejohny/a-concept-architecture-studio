@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Oswald, Fraunces, Anton, Pinyon_Script, Montserrat, Cormorant_Garamond, Manrope } from "next/font/google";
 import Link from "next/link";
 import { Phone, Mail, MapPin, ArrowUpRight } from "lucide-react";
-import { Nav, Preloader, Cursor, MobileCTA, LogoLockup, LogoMark, Instagram } from "@/components/client";
+import { Nav, IntroVideo, ReplayIntro, Cursor, MobileCTA, LogoLockup, LogoMark, Instagram } from "@/components/client";
 import { SmoothScroll, ScrollProgress } from "@/components/motion";
 import { studio } from "@/lib/data";
 import "./globals.css";
@@ -38,11 +38,11 @@ const themeScript = `(function(){try{var t=localStorage.getItem('ac-theme');docu
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" data-theme="light" suppressHydrationWarning className={`${inter.variable} ${oswald.variable} ${fraunces.variable} ${anton.variable} ${script.variable} ${mont.variable} ${cormorant.variable} ${manrope.variable}`}>
-      <head><script dangerouslySetInnerHTML={{ __html: themeScript }} /></head>
+      <head><script dangerouslySetInnerHTML={{ __html: themeScript }} /><noscript><style>{`.intro-overlay{display:none!important}`}</style></noscript></head>
       <body>
         <SmoothScroll />
         <ScrollProgress />
-        <Preloader />
+        <IntroVideo />
         <Cursor />
         <Nav />
         <main>{children}</main>
@@ -91,7 +91,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </div>
             <div className="mt-2 flex flex-col items-start justify-between gap-3 pt-6 text-xs sm:flex-row sm:items-center" style={{ borderTop: "1px solid var(--line)", color: "var(--faint)" }}>
               <p>© {new Date().getFullYear()} A CONCEPT Architecture Studio · Founded by {studio.founder}</p>
-              <p>Imagery illustrative — replace with studio photography. <Link href="/admin" className="underline-offset-4 hover:underline">Studio login</Link></p>
+              <p>Imagery illustrative — replace with studio photography. <ReplayIntro /> · <Link href="/admin" className="underline-offset-4 hover:underline">Studio login</Link></p>
             </div>
           </div>
         </footer>

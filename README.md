@@ -175,3 +175,7 @@ boundaries dissolve instead of dividing like a line. Dark cinematic scenes
 (`.shade-scene`) keep imagery and blend their edges into neighbouring shades;
 the footer continues the cycle from the page's last section. New sections:
 add `shade-section` + the next `data-shade` in cycle.
+
+## Intro film
+
+Anand's logo-reveal video plays once per session as a full-screen intro (skip via button, tap, or Esc; skipped automatically for reduced-motion/save-data). Source lives in `assets-src/intro.mp4.b64.txt` (+ `intro-poster.webp.b64.txt`) and decodes to `public/media/` at build via `scripts/prepare-assets.mjs`. Footer has a subtle "Replay intro" link.

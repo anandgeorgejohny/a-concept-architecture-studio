@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Decode base64-encoded WebP assets from assets-src/ into public/media/.
-// Source files: assets-src/<name>.webp.b64.txt  ->  public/media/<name>.webp
+// Decode base64-encoded assets (WebP images, intro MP4) from assets-src/ into public/media/.
+// Source files: assets-src/<name>.<ext>.b64.txt  ->  public/media/<name>.<ext>
 // Idempotent: safe to run repeatedly (predev/prebuild); unchanged files are left as-is.
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -18,17 +18,17 @@ if (!existsSync(srcDir)) {
 }
 
 const files = readdirSync(srcDir)
-  .filter((f) => f.endsWith(".webp.b64.txt"))
+  .filter((f) => f.endsWith(".b64.txt"))
   .sort();
 
 if (files.length === 0) {
-  console.warn("[prepare-assets] No *.webp.b64.txt files in assets-src/ — nothing to do.");
+  console.warn("[prepare-assets] No *.b64.txt files in assets-src/ — nothing to do.");
   process.exit(0);
 }
 
 let total = 0;
 for (const file of files) {
-  const outName = file.slice(0, -".b64.txt".length); // <name>.webp
+  const outName = file.slice(0, -".b64.txt".length); // <name>.<ext>
   const outPath = join(outDir, outName);
   const b64 = readFileSync(join(srcDir, file), "utf8").replace(/\s+/g, "");
   const data = Buffer.from(b64, "base64");
