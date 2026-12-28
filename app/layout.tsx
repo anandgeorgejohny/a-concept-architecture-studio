@@ -31,11 +31,11 @@ export const metadata: Metadata = {
   category: "Architecture",
 };
 
-const themeScript = `(function(){try{var t=localStorage.getItem('ac-theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'light';}catch(e){document.documentElement.dataset.theme='light';}})();`;
+const themeScript = `(function(){try{var t=localStorage.getItem('ac-theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'dark';}catch(e){document.documentElement.dataset.theme='dark';}})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-theme="light" suppressHydrationWarning className={`${mont.variable} ${cormorant.variable} ${manrope.variable}`}>
+    <html lang="en" data-theme="dark" suppressHydrationWarning className={`${mont.variable} ${cormorant.variable} ${manrope.variable}`}>
       <head><script dangerouslySetInnerHTML={{ __html: themeScript }} /><noscript><style>{`.intro-overlay{display:none!important}.reveal{opacity:1!important;transform:none!important}.scrub-word{opacity:1!important}`}</style></noscript></head>
       <body>
         <a href="#main" className="skip-link">Skip to content</a>

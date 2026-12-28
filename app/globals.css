@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 :root, [data-theme="dark"] {
+  color-scheme: dark;
   --bg: #070707; --bg2: #1b1b19; --surface: #1e1c19; --surface2: #26231f;
   /* v7 section shades (dark): black -> dark grey -> green-charcoal -> warm charcoal */
   --shade-1: #070707; --shade-2: #232320; --shade-3: #0c100d; --shade-4: #1e1811;
@@ -12,6 +13,7 @@
   --neu-a: rgba(255,255,255,.05); --neu-b: rgba(0,0,0,.6);
 }
 [data-theme="light"] {
+  color-scheme: light;
   --bg: #f5f1e8; --bg2: #ede9df; --surface: #faf6ec; --surface2: #fffdf6;
   /* v7 section shades (light): cream -> deeper cream -> sage-cream -> warm sand */
   --shade-1: #f5f1e8; --shade-2: #ede9df; --shade-3: #dde2cd; --shade-4: #eeddc2;

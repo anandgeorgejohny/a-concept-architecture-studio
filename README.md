@@ -17,7 +17,9 @@ enquiry backend with a protected studio inbox.
   giant solid soft-white `A CONCEPT` with extra space after the A and mask fade, repaired
   sky-removed foreground cutout with clean roof edges), bottom-left "Where Vision Meets
   Built Reality" with View Portfolio / Book a Consultation, circular STEP INSIDE
-  bottom-right. No proof chips in the hero. Day default, night in dark theme.
+  bottom-right. No proof chips in the hero. Dark theme (night hero) is the first-visit
+  default regardless of OS preference; the toggle switches to light and the visitor's
+  choice is remembered on return visits.
 - **Fog/shade gradient transitions between every section** (home + sub-pages).
 - **All GSAP pinning removed** — no duplicated hero, endless loop or black void; the
   project filmstrip is a native horizontal snap-scroll/drag row with progress. Header

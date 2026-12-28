@@ -163,12 +163,13 @@ export function Cursor() {
 
 /* ---------- Theme toggle ---------- */
 export function ThemeToggle() {
-  const [theme, setTheme] = useState("light");
-  useEffect(() => { setTheme(document.documentElement.dataset.theme || "light"); }, []);
+  const [theme, setTheme] = useState("dark");
+  useEffect(() => { setTheme(document.documentElement.dataset.theme || "dark"); }, []);
   const flip = () => {
     const next = theme === "dark" ? "light" : "dark";
     document.documentElement.dataset.theme = next;
-    localStorage.setItem("ac-theme", next); setTheme(next);
+    try { localStorage.setItem("ac-theme", next); } catch { /* theme still applies for this visit */ }
+    setTheme(next);
   };
   return (
     <button onClick={flip} aria-label={`Switch to ${theme === "dark" ? "light day" : "dark night"} theme`}
