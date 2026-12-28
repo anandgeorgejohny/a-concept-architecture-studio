@@ -9,6 +9,20 @@ around the studio's diagonal-A logo mark, liquid-glass navigation and buttons, 3
 spotlight project tiles, a drag carousel, animated cursor, theme toggle, and a working
 enquiry backend with a protected studio inbox.
 
+## v10 — AAKRITI + FORMA reference adaptation
+
+- Hero: right-side stacked glass cards with honest facts only (Vanitha Veedu cover /
+  16 featured projects / Wayanad, Kerala). No borrowed stats, years, ratings or places.
+- FORMA condensed editorial section titles (Oswald added as 4th family), thin-rule
+  labels, numbered selected work (01–04, location, View Project), "LET'S BUILD
+  SOMETHING TIMELESS." finale with Start a Project outline button.
+- AAKRITI compositions merged into existing sections (no duplication): "Inspired by
+  purpose. Driven by detail." about split + 3 principles + More About, tall glass
+  service cards, 4-card selected row + Explore All, GOPURA featured split, testimony
+  band (quote + reel, no invented rating), extraordinary-together CTA + Book
+  Consultation pill + contact. Dark-first, blended alternating shades, intro film,
+  proof-early, status honesty and illustrative labels all preserved.
+
 ## v6 — target hero, fog shades, no scroll-jacking
 
 - **Hero matched to Anand's target image**: rounded frame with cream border, black logo

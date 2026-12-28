@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Montserrat, Cormorant_Garamond, Manrope } from "next/font/google";
+import { Montserrat, Cormorant_Garamond, Manrope, Oswald } from "next/font/google";
 import Link from "next/link";
 import { Phone, Mail, MapPin, ArrowUpRight } from "lucide-react";
 import { Nav, IntroVideo, ReplayIntro, Cursor, MobileCTA, LogoLockup, LogoMark, Instagram } from "@/components/client";
@@ -7,9 +7,10 @@ import { SmoothScroll, ScrollProgress } from "@/components/motion";
 import { studio } from "@/lib/data";
 import "./globals.css";
 
-/* v9 type system (3 families): Montserrat display / Manrope body / Cormorant italic accent */
+/* v10 type: Montserrat display / Manrope body / Cormorant italic / Oswald condensed editorial (FORMA) */
 const mont = Montserrat({ subsets: ["latin"], weight: ["500","600","700","800"], variable: "--font-mont", display: "swap" });
 const cormorant = Cormorant_Garamond({ subsets: ["latin"], style: ["italic"], weight: ["500","600"], variable: "--font-cormorant", display: "swap" });
+const oswald = Oswald({ subsets: ["latin"], weight: ["400","500","600"], variable: "--font-condensed", display: "swap" });
 const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", display: "swap" });
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://a-concept-architecture-studio.vercel.app";
@@ -35,7 +36,7 @@ const themeScript = `(function(){try{var t=localStorage.getItem('ac-theme');docu
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-theme="dark" suppressHydrationWarning className={`${mont.variable} ${cormorant.variable} ${manrope.variable}`}>
+    <html lang="en" data-theme="dark" suppressHydrationWarning className={`${mont.variable} ${cormorant.variable} ${manrope.variable} ${oswald.variable}`}>
       <head><script dangerouslySetInnerHTML={{ __html: themeScript }} /><noscript><style>{`.intro-overlay{display:none!important}.reveal{opacity:1!important;transform:none!important}.scrub-word{opacity:1!important}`}</style></noscript></head>
       <body>
         <a href="#main" className="skip-link">Skip to content</a>
@@ -100,6 +101,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </div>
             <div className="mt-2 flex flex-col items-start justify-between gap-3 pt-6 text-xs sm:flex-row sm:items-center" style={{ borderTop: "1px solid var(--line)", color: "var(--faint)" }}>
               <p>© {new Date().getFullYear()} A CONCEPT Architecture Studio · Founded by {studio.founder}</p>
+              <p className="flex flex-wrap gap-x-5 gap-y-1 tracking-[.22em] uppercase"><a href={studio.instagram} target="_blank" rel="noreferrer" className="hover:underline">Instagram</a><a href={studio.whatsapp} target="_blank" rel="noreferrer" className="hover:underline">WhatsApp</a><a href={`mailto:${studio.email}`} className="normal-case tracking-normal hover:underline">{studio.email}</a></p>
               <p>Imagery illustrative — replace with studio photography. <Link href="/privacy" className="underline-offset-4 hover:underline">Privacy</Link> · <ReplayIntro /> · <Link href="/admin" className="underline-offset-4 hover:underline">Studio login</Link></p>
             </div>
           </div>

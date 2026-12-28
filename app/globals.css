@@ -332,3 +332,15 @@ main:has(> :last-child.shade-scene[data-shade="4"]) ~ footer.shade-section{--sha
 section[id],article[id]{scroll-margin-top:6.5rem}
 .caption-rail{border-left:2px solid var(--bronze);padding-left:1rem}
 @media (prefers-reduced-motion:reduce){.animate-bounce{animation:none!important}}
+
+/* ===== v10 AAKRITI + FORMA adaptation ===== */
+.font-condensed{font-family:var(--font-condensed),var(--font-mont),sans-serif;font-weight:500;letter-spacing:.01em;text-transform:uppercase}
+.forma-label{display:flex;align-items:center;gap:1.25rem}
+.forma-label::after{content:"";height:1px;flex:1;background:var(--line)}
+.hero-stat{background:rgba(16,15,13,.42);border:1px solid rgba(243,237,226,.22);backdrop-filter:blur(12px) saturate(140%);-webkit-backdrop-filter:blur(12px) saturate(140%);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 18px 44px rgba(0,0,0,.32);transition:transform .45s cubic-bezier(.22,1,.36,1),background .45s}
+.hero-stat:hover{transform:translateX(-5px);background:rgba(16,15,13,.58)}
+.service-glass{background:linear-gradient(165deg,color-mix(in srgb,var(--surface) 88%,transparent),color-mix(in srgb,var(--shade,var(--surface)) 92%,transparent));border:1px solid var(--line);backdrop-filter:blur(10px);transition:transform .55s cubic-bezier(.22,1,.36,1),border-color .45s,box-shadow .55s}
+.service-glass:hover{transform:translateY(-8px);border-color:color-mix(in srgb,var(--bronze) 55%,var(--line));box-shadow:var(--shadow)}
+.service-glass .svc-arrow{transition:transform .45s cubic-bezier(.22,1,.36,1),background .45s,color .45s}
+.service-glass:hover .svc-arrow{transform:translate(3px,-3px);background:var(--bronze);color:#14100a}
+@media (prefers-reduced-motion:reduce){.hero-stat,.service-glass{transition:none}}

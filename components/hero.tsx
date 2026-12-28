@@ -66,6 +66,19 @@ export function HomeHero() {
             <Image src={imagery.heroFgNight} alt="" aria-hidden fill quality={82} sizes="100vw" className="hero-layer layer-night object-cover object-center" />
           </div>
           
+          {/* AAKRITI-style stacked glass stat cards — honest facts only */}
+          <div data-hero-meta className="absolute top-[45%] right-4 z-[5] hidden w-44 flex-col gap-2.5 text-[#f5f1e8] min-[480px]:flex sm:right-8 sm:w-52" aria-label="Studio highlights">
+            {[
+              { big: "Vanitha Veedu", small: "Magazine cover — GOPURA, Kochi" },
+              { big: "16", small: "Featured projects, Wayanad to Kochi" },
+              { big: "Wayanad", small: "Rooted in Kerala, proven beyond it" },
+            ].map((c) => (
+              <div key={c.big} className="hero-stat rounded-2xl px-4 py-3.5">
+                <p className="font-condensed text-xl leading-none sm:text-2xl">{c.big}</p>
+                <p className="mt-1.5 text-[.68rem] leading-snug text-white/78">{c.small}</p>
+              </div>
+            ))}
+          </div>
           {/* Step Inside — bottom-right circle, as target */}
           <a href="#threshold" data-hero-meta aria-label="Step inside — scroll to selected work"
             className="absolute right-4 bottom-24 z-[5] flex h-[4.5rem] w-[4.5rem] flex-col items-center justify-center rounded-full border border-white/55 bg-black/25 text-center text-[#f5f1e8] backdrop-blur-sm transition hover:bg-black/45 sm:right-8 sm:bottom-8 sm:h-24 sm:w-24">
