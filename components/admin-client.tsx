@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState, FormEvent } from "react";
+import { useState, FormEvent } from "react";
 import { Lock, Inbox, Phone, Mail, MapPin, RefreshCw } from "lucide-react";
 import type { Enquiry } from "@/lib/store";
 
@@ -17,17 +17,12 @@ export function AdminClient() {
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error || "Could not load enquiries.");
       setEnquiries(data.enquiries); setStorage(data.storage);
-      sessionStorage.setItem("ac-admin", t);
+      /* Token kept in memory only — never persisted to web storage. */
     } catch (e) {
       setError(e instanceof Error ? e.message : "Could not load enquiries.");
       setEnquiries(null);
     } finally { setLoading(false); }
   }
-  useEffect(() => {
-    const saved = sessionStorage.getItem("ac-admin");
-    if (saved) { setToken(saved); load(saved); }
-  }, []);
-
   function submit(e: FormEvent) { e.preventDefault(); load(token); }
 
   if (!enquiries) {
@@ -58,9 +53,14 @@ export function AdminClient() {
           {enquiries.length} enquir{enquiries.length === 1 ? "y" : "ies"}
           <span className="liquid rounded-full px-3 py-1 text-xs font-medium">{storage === "postgres" ? "Postgres storage" : "In-memory (set DATABASE_URL to persist)"}</span>
         </p>
-        <button onClick={() => load(token)} disabled={loading} className="btn-liquid !px-4 !py-2.5 text-sm">
-          <RefreshCw size={15} className={loading ? "animate-spin" : ""} /> Refresh
-        </button>
+        <span className="flex gap-2">
+          <button onClick={() => load(token)} disabled={loading} className="btn-liquid !px-4 !py-2.5 text-sm">
+            <RefreshCw size={15} className={loading ? "animate-spin" : ""} /> Refresh
+          </button>
+          <button onClick={() => { setEnquiries(null); setToken(""); setStorage(""); }} className="btn-liquid !px-4 !py-2.5 text-sm">
+            <Lock size={15} /> Lock
+          </button>
+        </span>
       </div>
       {enquiries.length === 0 ? (
         <div className="liquid rounded-[1.8rem] p-12 text-center">

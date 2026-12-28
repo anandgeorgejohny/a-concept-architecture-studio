@@ -10,14 +10,47 @@ const bySlug = (slug: string) => projects.find((p) => p.slug === slug)!;
 
 export default function Home() {
   const gopura = bySlug("gopura");
-  const selected = ["sebastian-residence", "olivet-villa", "holiday-home-kenichira"].map(bySlug);
+  const threshold = bySlug("sebastian-residence");
+  const selected = ["olivet-villa", "holiday-home-kenichira", "lvl-7-residence"].map(bySlug);
   return (
     <>
       <HomeHero />
       <ShadeDivider tone="mist" />
 
+
+      {/* ===== THRESHOLD — architecture first (Concept C editorial plate) ===== */}
+      <section id="threshold" data-shade="2" className="shade-section scroll-mt-24" aria-label="Selected work"><div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-24">
+        <Reveal>
+          <p className="eyebrow" style={{ color: "var(--bronze)" }}>A closer look at the work</p>
+          <h2 className="font-mont mt-4 max-w-3xl text-4xl leading-[1.05] font-bold sm:text-6xl">Architecture first. <span className="font-serif-i font-medium" style={{ color: "var(--bronze2)" }}>Proof beside it.</span></h2>
+        </Reveal>
+        <div className="mt-12 grid items-end gap-8 lg:grid-cols-[7fr_5fr]">
+          <Reveal>
+            <Link href={`/projects/${threshold.slug}`} className="group relative block overflow-hidden rounded-[2rem]" style={{ boxShadow: "var(--shadow)" }} aria-label={`Explore ${threshold.title}`}>
+              <div className="relative aspect-[16/10] overflow-hidden">
+                <Image src={threshold.image} alt={`${threshold.title} — illustrative architectural imagery`} fill sizes="(max-width:1024px) 100vw, 760px" quality={85} className="editorial-img object-cover" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" aria-hidden />
+                <span className="chip absolute bottom-5 left-5">Illustrative imagery</span>
+              </div>
+            </Link>
+          </Reveal>
+          <Reveal delay={0.1}>
+            <div className="caption-rail">
+              <p className="text-[.68rem] font-semibold tracking-[.26em] uppercase" style={{ color: "var(--bronze)" }}>{threshold.location} · {threshold.area} · {threshold.category}</p>
+              <h3 className="font-mont mt-3 text-3xl font-bold sm:text-4xl">{threshold.title}</h3>
+              <p className="font-serif-i mt-3 text-2xl leading-snug" style={{ color: "var(--bronze2)" }}>“{threshold.summary}”</p>
+              <p className="mt-4 leading-relaxed" style={{ color: "var(--muted)" }}>Explore the documented project story — then the recognition that followed the studio&apos;s work, each claim linked to its original post.</p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <Link href={`/projects/${threshold.slug}`} className="btn-liquid btn-bronze">Explore the project <ArrowRight size={15} /></Link>
+                <Link href="/projects" className="btn-liquid">All {projects.length} projects <ArrowRight size={15} /></Link>
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </div></section>
+
       {/* ===== PROOF, EARLY — demonstrated, not listed ===== */}
-      <section id="recognition" data-shade="2" className="shade-section scroll-mt-24" aria-label="Recognition"><div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-24">
+      <section id="recognition" data-shade="3" className="shade-section scroll-mt-24" aria-label="Recognition"><div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-24">
         <Reveal>
           <p className="eyebrow" style={{ color: "var(--bronze)" }}>Recognition &amp; press</p>
           <h2 className="font-mont mt-4 max-w-3xl text-4xl leading-[1.05] font-bold sm:text-6xl">
@@ -33,7 +66,7 @@ export default function Home() {
                 <p className="mt-1 text-[.68rem] font-semibold tracking-[.2em] uppercase" style={{ color: "var(--bronze2)" }}>{pr.project}</p>
                 <p className="mt-3 flex-1 text-sm leading-relaxed" style={{ color: "var(--muted)" }}>{pr.text}</p>
                 <a href={pr.href} target="_blank" rel="noreferrer" className="mt-5 inline-flex items-center gap-2 border-t pt-4 text-sm font-semibold" style={{ borderColor: "var(--line)" }}>
-                  <Play size={14} /> Watch / view proof <ArrowUpRight size={14} className="transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  <Play size={14} /> View original on Instagram <ArrowUpRight size={14} className="transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </a>
               </article>
             </Reveal>
@@ -58,7 +91,7 @@ export default function Home() {
 
       <ShadeDivider tone="dark" />
       {/* ===== HENNING-STYLE MISSION SCENE ===== */}
-      <section data-shade="3" className="shade-scene relative overflow-hidden text-[#f3ede2]">
+      <section data-shade="4" className="shade-scene relative overflow-hidden text-[#f3ede2]">
         <div className="mx-auto max-w-[100rem] px-5 pt-20 sm:px-8">
           <p className="eyebrow text-white/60">Our ambition</p>
           <h2 aria-hidden className="font-mont mt-6 text-[clamp(3.4rem,13vw,12rem)] leading-[.86] font-extrabold tracking-[-.03em] text-[#d8d4cb] uppercase">
@@ -68,7 +101,7 @@ export default function Home() {
           <div className="relative z-10 -mt-6 ml-auto max-w-xl lg:-mt-24">
             <Reveal><div className="blob-glass p-9 sm:p-12">
               <p className="font-serif-i text-2xl leading-snug sm:text-[1.7rem]">“{mission}”</p>
-              <p className="mt-6 text-[.68rem] font-semibold tracking-[.26em] uppercase text-white/65">Vanitha Cover · Celebrity Testimony · Minister Appreciation</p>
+              <p className="mt-6 text-[.68rem] font-semibold tracking-[.26em] uppercase text-white/75">Architecture · Interior · Landscape — Wayanad, Kerala</p>
             </div></Reveal>
           </div>
         </div>
@@ -79,12 +112,12 @@ export default function Home() {
       </section>
 
       <ShadeDivider tone="dark" />
-      <HeroBand />
-      <VelocityMarquee />
+      <HeroBand shade="1" />
+      <VelocityMarquee shade="2" />
 
       <ShadeDivider tone="cream" />
       {/* ===== 01 SELECTED WORKS — One line. One home. ===== */}
-      <section data-shade="2" className="shade-section"><div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-24">
+      <section data-shade="3" className="shade-section"><div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-24">
         <Reveal>
           <p className="eyebrow" style={{ color: "var(--bronze)" }}>01 — Selected Works</p>
           <div className="mt-4 flex flex-wrap items-end justify-between gap-6">
@@ -110,8 +143,8 @@ export default function Home() {
               <Link href="/projects/gopura" className="btn-liquid btn-bronze mt-8 self-start">Open the project <ArrowRight size={16} /></Link>
             </div>
             <div className="relative min-h-[420px] overflow-hidden bg-black lg:min-h-[640px]">
-              <Image src={gopura.image} alt="GOPURA apartment interior, Sobha Marina One Kochi" fill sizes="(max-width:1024px) 100vw, 760px" className="editorial-img object-cover" />
-              <span className="chip absolute top-5 right-5">Featured · Completed</span>
+              <Image src={gopura.image} alt="GOPURA — illustrative interior imagery, not photography of the Sobha Marina One apartment" fill sizes="(max-width:1024px) 100vw, 760px" className="editorial-img object-cover" />
+              <span className="chip absolute top-5 right-5">Completed · Illustrative imagery</span>
               <span className="absolute bottom-5 left-5 flex h-12 w-12 items-center justify-center rounded-full bg-[#39c95a] text-white" aria-hidden><ArrowRight size={18} className="rotate-90" /></span>
             </div>
           </article>
@@ -123,30 +156,7 @@ export default function Home() {
       </div></section>
 
       <ShadeDivider tone="mist" />
-      <HorizontalProjects heading={<>The <span className="font-serif-i normal-case" style={{ color: "var(--bronze2)" }}>filmstrip</span></>} />
-
-      <ShadeDivider tone="cream" />
-      {/* ===== PROJECT INDEX ===== */}
-      <section data-shade="4" className="shade-section"><div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-24">
-        <Reveal>
-          <p className="eyebrow" style={{ color: "var(--bronze)" }}>The Project Index</p>
-          <h2 className="font-mont mt-4 text-4xl font-bold sm:text-6xl">Every work, <span className="font-serif-i font-medium" style={{ color: "var(--bronze2)" }}>one line each.</span></h2>
-        </Reveal>
-        <div className="mt-10 border-t" style={{ borderColor: "var(--line)" }}>
-          {projects.map((p, i) => (
-            <Reveal key={p.slug}>
-              <Link href={`/projects/${p.slug}`} className="group grid grid-cols-[auto_1fr_auto] items-baseline gap-4 border-b py-5 transition hover:pl-3 sm:grid-cols-[3.5rem_1.2fr_1fr_auto_auto] sm:gap-8" style={{ borderColor: "var(--line)" }}>
-                <span className="text-sm font-semibold" style={{ color: "var(--bronze)" }}>{String(i + 1).padStart(2, "0")}</span>
-                <span className="font-mont text-lg font-bold sm:text-2xl">{p.title}<span className="mt-0.5 block text-sm font-normal" style={{ color: "var(--muted)" }}>{p.summary}</span></span>
-                <span className="hidden text-sm sm:block" style={{ color: "var(--muted)" }}>{p.location || "Kerala"}{p.area ? ` · ${p.area}` : ""}</span>
-                <span className="hidden text-[.68rem] font-semibold tracking-[.2em] uppercase md:block" style={{ color: "var(--faint)" }}>{p.category}</span>
-                <ArrowUpRight size={18} className="transition group-hover:translate-x-1 group-hover:-translate-y-1" />
-              </Link>
-            </Reveal>
-          ))}
-        </div>
-        <p className="mt-6 text-xs" style={{ color: "var(--faint)" }}>Each project links to its real post on the studio Instagram. Imagery shows the studio&apos;s design language; project photography is documented home by home.</p>
-      </div></section>
+      <HorizontalProjects shade="4" heading={<>The <span className="font-serif-i normal-case" style={{ color: "var(--bronze2)" }}>filmstrip</span></>} />
 
       <ShadeDivider tone="mist" />
       {/* ===== 02 ABOUT / MISSION ===== */}
@@ -172,7 +182,7 @@ export default function Home() {
           <Reveal delay={0.12}>
             <div className="relative overflow-hidden rounded-[2rem]" style={{ boxShadow: "var(--shadow)" }}>
               <div className="relative aspect-[4/5] max-h-[720px] w-full">
-                <Image src={imagery.wayanadMist} alt="Mist over Wayanad's green hills at dawn" fill sizes="(max-width:1024px) 100vw, 640px" className="object-cover" />
+                <Image src={imagery.wayanadMist} alt="Illustrative mist over green hills, evoking Wayanad at dawn" fill sizes="(max-width:1024px) 100vw, 640px" className="object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" aria-hidden />
                 <span data-scrub-x="-6" className="font-giant mega absolute bottom-16 left-5 text-[clamp(3rem,9vw,6.5rem)] text-white/92">WAYANAD</span>
                 <p className="absolute bottom-6 left-5 text-sm text-white/85">{studio.founder} · Founder, A CONCEPT Architecture Studio</p>
@@ -193,9 +203,9 @@ export default function Home() {
         <div className="mt-12 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
           {services.map((s, i) => (
             <Reveal key={s.slug} delay={i * 0.07}>
-              <Link href="/services" className="group block overflow-hidden rounded-[1.8rem]" style={{ background: "var(--surface)", border: "1px solid var(--line)", boxShadow: "var(--shadow)" }}>
+              <Link href={`/services#${s.slug}`} aria-label={`Explore ${s.title} service`} className="group block overflow-hidden rounded-[1.8rem]" style={{ background: "var(--surface)", border: "1px solid var(--line)", boxShadow: "var(--shadow)" }}>
                 <div className="relative aspect-[4/3] overflow-hidden">
-                  <Image src={s.image} alt={s.title} fill sizes="(max-width:768px) 100vw, 420px" className="editorial-img object-cover" />
+                  <Image src={s.image} alt={`${s.title} — illustrative imagery`} fill sizes="(max-width:768px) 100vw, 420px" className="editorial-img object-cover" />
                   <span className="absolute top-4 left-4 text-sm font-bold text-white drop-shadow">/ {s.index}</span>
                 </div>
                 <div className="p-6">
@@ -209,26 +219,9 @@ export default function Home() {
         </div>
       </div></section>
 
-      <ShadeDivider tone="dark" />
-      {/* ===== 04 ACHIEVEMENTS / MINISTER ===== */}
-      <section data-shade="3" className="shade-scene relative overflow-hidden text-[#f3ede2]">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-[1fr_auto]">
-          <Reveal>
-            <p className="eyebrow text-[#e2c298]">04 — With Gratitude</p>
-            <h2 className="font-mont mt-4 text-4xl leading-[1.08] font-bold sm:text-6xl">A home is finished twice — once on site, and once in the <span className="font-serif-i font-medium text-[#e2c298]">appreciation</span> of the people who live in it.</h2>
-            <p className="mt-6 max-w-xl leading-relaxed text-white/80">From a Vanitha cover in Kochi to appreciation from Kerala Agriculture Minister Shri T. Siddique for our design and interior work at N Kreatives, Wayanad — the recognition we value most is the trust of families who hand us their land, their apartment, their everyday life.</p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/projects/n-kreatives" className="btn-liquid btn-bronze">N Kreatives project <ArrowRight size={15} /></Link>
-              <a href="https://www.instagram.com/reel/DgFtdQ0BjYC/" target="_blank" rel="noreferrer" className="btn-liquid text-white">Minister appreciation reel <ArrowUpRight size={15} /></a>
-            </div>
-          </Reveal>
-          <Reveal delay={0.12}><ReelEmbed reel="DgFtdQ0BjYC" title="Minister appreciation — N Kreatives" poster={imagery.poolHome} /></Reveal>
-        </div>
-      </section>
-
       <ShadeDivider tone="cream" />
       {/* ===== 05 PROCESS ===== */}
-      <section id="process" data-shade="4" className="shade-section shade-after-scene scroll-mt-24"><div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
+      <section id="process" data-shade="3" className="shade-section scroll-mt-24"><div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
         <Reveal>
           <p className="eyebrow" style={{ color: "var(--bronze)" }}>05 — Process</p>
           <h2 className="font-mont mt-4 text-5xl leading-[1] font-bold sm:text-7xl">From a line<br /><span className="font-serif-i font-medium" style={{ color: "var(--bronze2)" }}>to living.</span></h2>
@@ -248,9 +241,9 @@ export default function Home() {
 
       <ShadeDivider tone="mist" />
       {/* ===== 06 STORIES ===== */}
-      <section id="journal" data-shade="1" className="shade-section scroll-mt-24"><div className="mx-auto max-w-7xl px-5 pt-20 pb-20 sm:px-8 sm:pt-28 sm:pb-28">
+      <section id="journal" data-shade="4" className="shade-section scroll-mt-24"><div className="mx-auto max-w-7xl px-5 pt-20 pb-20 sm:px-8 sm:pt-28 sm:pb-28">
         <Reveal>
-          <p className="eyebrow" style={{ color: "var(--bronze)" }}>06 — Journal</p>
+          <p className="eyebrow" style={{ color: "var(--bronze)" }}>06 — Stories &amp; site diary</p>
           <h2 className="font-mont mt-4 text-5xl leading-[1] font-bold sm:text-7xl">Stories from<br /><span className="font-serif-i font-medium" style={{ color: "var(--bronze2)" }}>the site.</span></h2>
         </Reveal>
         <div className="mt-12 grid gap-6 md:grid-cols-3">
@@ -267,12 +260,13 @@ export default function Home() {
             </Reveal>
           ))}
         </div>
-        <div className="mt-14"><InstagramStrip /></div>
+        <p className="mt-8 max-w-2xl text-sm leading-relaxed" style={{ color: "var(--muted)" }}>These stories open the real project and studio pages — there is no separate article archive. Day-to-day site updates live on the studio Instagram below.</p>
+        <div className="mt-8"><InstagramStrip /></div>
       </div></section>
 
       <ShadeDivider tone="dark" />
       {/* ===== CTA / ENQUIRY ===== */}
-      <section data-shade="2" className="shade-scene relative overflow-hidden text-[#f3ede2]">
+      <section data-shade="1" className="shade-scene relative overflow-hidden text-[#f3ede2]">
         <Image src={imagery.heroNight} alt="" fill sizes="100vw" className="shade-img-mask object-cover opacity-45" />
         <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/45 to-black/85" aria-hidden />
         <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 py-24 sm:px-8 lg:grid-cols-2">

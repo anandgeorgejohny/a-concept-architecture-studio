@@ -1,11 +1,12 @@
 "use client";
 import { useEffect, useRef } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight, ArrowUpRight, ArrowDown } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Magnetic, Counter } from "@/components/client";
-import { studio, projects, stats, imagery } from "@/lib/data";
+import { studio, stats, imagery } from "@/lib/data";
 
 /* v6 hero — single 100svh stage, clean bg, solid soft-white masked title,
    no chips, Step Inside left, non-pinned scrub. */
@@ -48,14 +49,11 @@ export function HomeHero() {
         <div data-hero-frame className="relative h-full overflow-hidden rounded-[26px] bg-[#101820] sm:rounded-[32px]">
           {/* Single clean background layer — no broken cutout (v6 annotation) */}
           <div data-hero-bg className="absolute inset-0 will-change-transform">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={imagery.heroDay} alt="Tropical modern Kerala home in daylight — laterite, timber screens, sloped tiled roof, palms" className="hero-layer layer-day absolute inset-0 h-full w-full object-cover object-center" fetchPriority="high" />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={imagery.heroNight} alt="" aria-hidden className="hero-layer layer-night absolute inset-0 h-full w-full object-cover object-center" />
+            <Image src={imagery.heroDay} alt="Illustrative tropical modern Kerala home in daylight — laterite, timber screens, sloped tiled roof, palms" fill priority quality={85} sizes="100vw" className="hero-layer layer-day object-cover object-center" />
+            <Image src={imagery.heroNight} alt="" aria-hidden fill quality={82} sizes="100vw" className="hero-layer layer-night object-cover object-center" />
           </div>
           <div className="absolute inset-0 z-[1] bg-gradient-to-b from-black/18 via-transparent to-black/55" aria-hidden />
           <div className="hidden bg-gradient-to-b from-black/30 via-transparent to-black/60" aria-hidden />
-          <h1 className="sr-only">A CONCEPT Architecture Studio — Where Vision Meets Built Reality</h1>
           <div data-hero-title aria-hidden className="pointer-events-none absolute inset-x-0 top-[25%] z-[2] text-center select-none will-change-transform sm:top-[26%]">
             <span className="hero-title-solid font-mont block leading-[.9] font-extrabold whitespace-nowrap uppercase"
               style={{ fontSize: "clamp(2.4rem, 13vw, 15rem)", letterSpacing: ".02em" }}>
@@ -64,26 +62,25 @@ export function HomeHero() {
           </div>
           {/* Layer 3: repaired sky-removed cutout, pixel-aligned with bg */}
           <div data-hero-fg className="pointer-events-none absolute inset-0 z-[3] will-change-transform" aria-hidden>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={imagery.heroFgDay} alt="" className="hero-layer layer-day absolute inset-0 h-full w-full object-cover object-center" />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={imagery.heroFgNight} alt="" className="hero-layer layer-night absolute inset-0 h-full w-full object-cover object-center" />
+            <Image src={imagery.heroFgDay} alt="" aria-hidden fill quality={85} sizes="100vw" className="hero-layer layer-day object-cover object-center" />
+            <Image src={imagery.heroFgNight} alt="" aria-hidden fill quality={82} sizes="100vw" className="hero-layer layer-night object-cover object-center" />
           </div>
           
           {/* Step Inside — bottom-right circle, as target */}
-          <a href="#recognition" data-hero-meta aria-label="Step inside — scroll to recognition"
+          <a href="#threshold" data-hero-meta aria-label="Step inside — scroll to selected work"
             className="absolute right-4 bottom-24 z-[5] flex h-[4.5rem] w-[4.5rem] flex-col items-center justify-center rounded-full border border-white/55 bg-black/25 text-center text-[#f5f1e8] backdrop-blur-sm transition hover:bg-black/45 sm:right-8 sm:bottom-8 sm:h-24 sm:w-24">
             <span className="font-mont text-[.62rem] leading-tight font-bold tracking-[.22em] uppercase">Step<br />Inside</span>
             <ArrowDown className="mt-1.5 animate-bounce" size={15} />
           </a>
           <div data-hero-copy className="absolute bottom-24 left-5 z-[5] max-w-2xl sm:bottom-12 text-[#f5f1e8] sm:bottom-12 sm:left-10">
             <p className="eyebrow flex items-center gap-3"><span className="inline-block h-px w-9 -rotate-[38deg] bg-[#f5f1e8]" />A Concept Studio</p>
-            <p className="font-mont mt-4 text-[clamp(2.2rem,3.9vw,3.6rem)] leading-[1.08] font-bold">Where Vision Meets<br />Built Reality</p>
+            <h1 className="font-mont mt-4 text-[clamp(2.2rem,3.9vw,3.6rem)] leading-[1.08] font-bold"><span className="sr-only">A CONCEPT Architecture Studio — </span>Where Vision Meets<br />Built Reality</h1>
             <p className="mt-4 max-w-md text-[.98rem] leading-relaxed text-white/92">Rooted in technical excellence and driven by imagination—designing spaces that inspire clients and communities, one detail at a time.</p>
             <div className="mt-7 flex flex-wrap gap-3">
               <Magnetic><Link href="/projects" className="btn-liquid !bg-[#f5f1e8] !text-[#141210]">View Portfolio <ArrowRight size={16} /></Link></Magnetic>
               <Magnetic><a href={`${studio.whatsapp}?text=${encodeURIComponent("Hello A CONCEPT, I'd like to book a consultation.")}`} target="_blank" rel="noreferrer" className="btn-liquid text-white">Book a Consultation <ArrowUpRight size={16} /></a></Magnetic>
             </div>
+            <p className="mt-4 text-[.68rem] tracking-[.18em] text-white/72 uppercase">Illustrative imagery · Wayanad, Kerala</p>
           </div>
           {/* Fog shade rising into the next section */}
           <div data-hero-shade aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 z-[4] h-[38%] opacity-55"
@@ -94,9 +91,9 @@ export function HomeHero() {
   );
 }
 
-export function HeroBand() {
+export function HeroBand({ shade = "4" }: { shade?: string }) {
   return (
-    <section data-shade="4" className="shade-scene shade-scene-after-scene relative overflow-hidden text-[#f3ede2]">
+    <section data-shade={shade} className="shade-scene shade-scene-after-scene relative overflow-hidden text-[#f3ede2]">
       <div className="mx-auto w-full max-w-[100rem] px-5 pt-16 pb-12 sm:px-8 sm:pt-20">
         <div className="grid items-end gap-10 lg:grid-cols-2">
           <p className="max-w-md text-lg leading-relaxed text-white/88">
@@ -113,15 +110,6 @@ export function HeroBand() {
               <p className="font-giant text-4xl sm:text-5xl"><Counter value={st.value} suffix={st.suffix} decimals={st.decimals || 0} /></p>
               <p className="mt-1 text-[.62rem] tracking-[.22em] uppercase text-white/65">{st.label}</p>
             </div>
-          ))}
-        </div>
-        <div className="grid grid-cols-2 gap-x-6 gap-y-3 border-t border-white/15 pt-6 text-[.68rem] tracking-[.18em] uppercase lg:grid-cols-4">
-          {projects.slice(0, 4).map((pr, i) => (
-            <Link key={pr.slug} href={`/projects/${pr.slug}`} className="group flex items-baseline gap-3 text-white/70 transition hover:text-white">
-              <span className="text-[#c49a6c]">0{i + 1}</span>
-              <span>{pr.title}<span className="block normal-case tracking-normal text-white/45">{pr.location || pr.category}</span></span>
-              <ArrowUpRight size={13} className="ml-auto shrink-0 opacity-0 transition group-hover:opacity-100" />
-            </Link>
           ))}
         </div>
       </div>

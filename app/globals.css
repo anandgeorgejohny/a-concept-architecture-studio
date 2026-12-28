@@ -5,7 +5,7 @@
   /* v7 section shades (dark): black -> dark grey -> green-charcoal -> warm charcoal */
   --shade-1: #070707; --shade-2: #232320; --shade-3: #0c100d; --shade-4: #1e1811;
   --scene-1: #070707; --scene-2: #232320; --scene-3: #0c100d; --scene-4: #1e1811;
-  --text: #f3ede2; --muted: rgba(243,237,226,.62); --faint: rgba(243,237,226,.38);
+  --text: #f3ede2; --muted: rgba(243,237,226,.78); --faint: rgba(243,237,226,.62);
   --line: rgba(243,237,226,.14); --bronze: #c49a6c; --bronze2: #e2c298;
   --green: #7fae7a; --glass: rgba(243,237,226,.07); --glass-strong: rgba(20,19,17,.55);
   --shadow: 0 30px 80px rgba(0,0,0,.55);
@@ -17,17 +17,17 @@
   --shade-1: #f5f1e8; --shade-2: #ede9df; --shade-3: #dde2cd; --shade-4: #eeddc2;
   /* Cinematic scenes stay dark in both themes, still alternating */
   --scene-1: #070707; --scene-2: #1a1815; --scene-3: #0c100d; --scene-4: #161310;
-  --text: #171512; --muted: rgba(23,21,18,.64); --faint: rgba(23,21,18,.4);
-  --line: rgba(23,21,18,.14); --bronze: #9a6f3f; --bronze2: #b98a52;
+  --text: #171512; --muted: rgba(23,21,18,.76); --faint: rgba(23,21,18,.62);
+  --line: rgba(23,21,18,.14); --bronze: #7d5527; --bronze2: #8a6234;
   --green: #3f6b45; --glass: rgba(255,253,246,.55); --glass-strong: rgba(250,246,236,.72);
   --shadow: 0 30px 70px rgba(90,70,40,.18);
   --neu-a: rgba(255,255,255,.9); --neu-b: rgba(160,140,105,.35);
 }
 html { scroll-behavior: smooth; }
-body { background: var(--bg); color: var(--text); font-family: var(--font-inter), system-ui, sans-serif; overflow-x: hidden; transition: background .5s ease, color .5s ease; }
+body { background: var(--bg); color: var(--text); font-family: var(--font-manrope), system-ui, sans-serif; overflow-x: hidden; transition: background .5s ease, color .5s ease; }
 ::selection { background: var(--bronze); color: #0b0b0b; }
-.font-display { font-family: var(--font-mont), var(--font-oswald), sans-serif; }
-.font-serif-i { font-family: var(--font-fraunces), serif; font-style: italic; }
+.font-display { font-family: var(--font-mont), sans-serif; }
+.font-serif-i { font-family: var(--font-cormorant), Georgia, serif; font-style: italic; }
 .eyebrow { letter-spacing: .34em; text-transform: uppercase; font-size: .68rem; font-weight: 600; }
 
 /* Liquid glass */
@@ -85,7 +85,7 @@ input, textarea, select { outline: none; }
 .field::placeholder { color: var(--faint); }
 select.field option { color: #171512; }
 
-:focus-visible { outline: 2px solid var(--bronze); outline-offset: 3px; border-radius: 4px; }
+:focus-visible { outline: 3px solid var(--bronze); outline-offset: 3px; border-radius: 4px; box-shadow: 0 0 0 6px color-mix(in srgb, var(--bronze) 28%, transparent); }
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { scrollbar-width: none; }
 .vertical-label { writing-mode: vertical-rl; transform: rotate(180deg); letter-spacing: .4em; }
@@ -97,8 +97,8 @@ select.field option { color: #171512; }
 }
 
 /* ===== v2 typographic-cinematic system ===== */
-.font-giant { font-family: var(--font-anton), var(--font-oswald), sans-serif; font-weight: 400; }
-.font-script { font-family: var(--font-script), var(--font-fraunces), cursive; font-weight: 400; }
+.font-giant { font-family: var(--font-mont), sans-serif; font-weight: 800; letter-spacing: -.03em; }
+.font-script { font-family: var(--font-cormorant), Georgia, serif; font-style: italic; font-weight: 500; }
 .mega { line-height: .8; letter-spacing: -.015em; white-space: nowrap; text-transform: uppercase; }
 /* Image-filled letters (Zaha poster / Booking B) — set --fill-img inline */
 .text-image-fill {
@@ -220,7 +220,8 @@ html.lenis, html.lenis body { height: auto; }
 @media (hover: none) { .tilt .tile-cta { transform: none; opacity: 1; } }
 
 
-.scrub-word { opacity: .34; }
+.scrub-word { opacity: .58; }
+@media (scripting: none) { .scrub-word { opacity: 1; } .reveal { opacity: 1 !important; transform: none !important; } }
 @media (prefers-reduced-motion: reduce) {
   .glass-word .gw-shine { animation: none; }
   .scrub-word { opacity: 1; }
@@ -244,9 +245,9 @@ html.lenis, html.lenis body { height: auto; }
 @media (prefers-reduced-motion:reduce){.editorial-img,.hover-swap{transition:none}}
 
 /* v5 attached-design language: cream editorial + day/night hero */
-body{font-family:var(--font-manrope),var(--font-inter),system-ui,sans-serif}
+body{font-family:var(--font-manrope),system-ui,sans-serif}
 .font-mont{font-family:var(--font-mont),sans-serif}
-.font-serif-i{font-family:var(--font-cormorant),var(--font-fraunces),serif}
+.font-serif-i{font-family:var(--font-cormorant),Georgia,serif}
 .hero-layer{transition:opacity .8s ease}
 .layer-night{opacity:0}
 [data-theme="dark"] .layer-night{opacity:1}
@@ -322,3 +323,10 @@ main:has(> :last-child.shade-scene[data-shade="1"]) ~ footer.shade-section{--sha
 main:has(> :last-child.shade-scene[data-shade="2"]) ~ footer.shade-section{--shade-prev:var(--scene-2)}
 main:has(> :last-child.shade-scene[data-shade="3"]) ~ footer.shade-section{--shade-prev:var(--scene-3)}
 main:has(> :last-child.shade-scene[data-shade="4"]) ~ footer.shade-section{--shade-prev:var(--scene-4)}
+
+/* v9 audit: skip link, anchor clearance, editorial caption rail */
+.skip-link{position:fixed;left:1rem;top:-5rem;z-index:200;border-radius:999px;background:#141210;color:#f5f1e8;padding:.8rem 1.2rem;font-weight:700;transition:top .25s}
+.skip-link:focus{top:1rem}
+section[id],article[id]{scroll-margin-top:6.5rem}
+.caption-rail{border-left:2px solid var(--bronze);padding-left:1rem}
+@media (prefers-reduced-motion:reduce){.animate-bounce{animation:none!important}}

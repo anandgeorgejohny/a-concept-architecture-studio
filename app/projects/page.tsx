@@ -5,7 +5,8 @@ import { ShadeDivider } from "@/components/motion";
 import { imagery } from "@/lib/data";
 export const metadata: Metadata = {
   title: "Projects",
-  description: "Residences, interiors, a holiday home and a creative workspace by A CONCEPT Architecture Studio — from Wayanad to Kochi.",
+  description: "Sixteen studio projects by A CONCEPT Architecture Studio — residences, interiors, holiday homes, a convent and a creative workspace, from Wayanad to Kochi.",
+  alternates: { canonical: "/projects" },
 };
 export default function ProjectsPage() {
   return (

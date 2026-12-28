@@ -1,5 +1,6 @@
 "use client";
-import { useEffect, useRef, useState, ReactNode, FormEvent } from "react";
+import { useEffect, useId, useRef, useState, ReactNode, FormEvent } from "react";
+import { usePathname } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import { motion, AnimatePresence, useInView, useScroll, useTransform, useReducedMotion } from "framer-motion";
@@ -188,8 +189,18 @@ const navLinks = [
   { href: "/contact", label: "Contact" },
 ];
 export function Nav() {
+  const pathname = usePathname();
+  const menuBtn = useRef<HTMLButtonElement>(null);
+  const closeBtn = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    if (!open) return;
+    closeBtn.current?.focus();
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") { setOpen(false); menuBtn.current?.focus(); } };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open ]);
   useEffect(() => {
     const fn = () => setScrolled(window.scrollY > 40);
     fn(); window.addEventListener("scroll", fn, { passive: true });
@@ -209,8 +220,9 @@ export function Nav() {
           </Link>
           <nav className="hidden items-center gap-1 rounded-full bg-[#f5f1e8]/92 px-3 py-2 shadow-xl backdrop-blur-md xl:flex" aria-label="Primary">
             {navLinks.map((l) => (
-              <Link key={l.label} href={l.href} className="flex items-center gap-1 rounded-full px-3.5 py-2 text-[.86rem] font-medium text-[#22201c] transition hover:bg-black/6">
-                {l.label}{(l.label === "About" || l.label === "Projects" || l.label === "Services" || l.label === "Journal") && <ChevronDown size={12} className="opacity-60" />}
+              <Link key={l.label} href={l.href} aria-current={pathname === l.href ? "page" : undefined}
+                className={`flex min-h-[44px] items-center rounded-full px-3.5 py-2 text-[.86rem] font-medium text-[#22201c] transition hover:bg-black/6 ${pathname === l.href ? "bg-black/8 font-bold" : ""}`}>
+                {l.label}
               </Link>
             ))}
           </nav>
@@ -220,7 +232,7 @@ export function Nav() {
               Start a Project
               <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-black"><ArrowUpRight size={15} /></span>
             </Link>
-            <button onClick={() => setOpen(true)} aria-label="Open menu" className="flex h-11 w-11 items-center justify-center rounded-full bg-black text-white shadow-xl xl:hidden"><Menu size={19} /></button>
+            <button ref={menuBtn} onClick={() => setOpen(true)} aria-label="Open menu" aria-expanded={open} aria-controls="mobile-menu" className="flex h-11 w-11 items-center justify-center rounded-full bg-black text-white shadow-xl xl:hidden"><Menu size={19} /></button>
           </div>
         </div>
       </header>
@@ -228,10 +240,10 @@ export function Nav() {
         {open && (
           <motion.div initial={{ clipPath: "polygon(0 0,100% 0,100% 0,0 0)" }} animate={{ clipPath: "polygon(0 0,100% 0,100% 100%,0 100%)" }}
             exit={{ clipPath: "polygon(0 0,100% 0,100% 0,0 0)" }} transition={{ duration: .55, ease: [.76, 0, .24, 1] }}
-            className="fixed inset-0 z-[95] flex flex-col bg-[#0b0b0b] text-[#f3ede2]">
+            id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu" className="fixed inset-0 z-[95] flex flex-col bg-[#0b0b0b] text-[#f3ede2]">
             <div className="flex items-center justify-between px-5 pt-6">
               <LogoLockup compact />
-              <button onClick={() => setOpen(false)} aria-label="Close menu" className="flex h-11 w-11 items-center justify-center rounded-full border border-white/20"><X size={19} /></button>
+              <button ref={closeBtn} onClick={() => { setOpen(false); menuBtn.current?.focus(); }} aria-label="Close menu" className="flex h-11 w-11 items-center justify-center rounded-full border border-white/20"><X size={19} /></button>
             </div>
             <nav className="flex flex-1 flex-col justify-center gap-1 px-7" aria-label="Mobile">
               {navLinks.map((l, i) => (
@@ -256,8 +268,9 @@ export function Nav() {
 
 /* ---------- Reveal on scroll ---------- */
 export function Reveal({ children, delay = 0, className }: { children: ReactNode; delay?: number; className?: string }) {
+  const reduce = useReducedMotion();
   return (
-    <motion.div className={className} initial={{ opacity: 0, y: 36 }} whileInView={{ opacity: 1, y: 0 }}
+    <motion.div className={`reveal ${className || ""}`} initial={reduce ? false : { opacity: 0, y: 36 }} whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "160px 0px 160px 0px", amount: 0.05 }} transition={{ duration: .75, delay, ease: [.22, 1, .36, 1] }}>
       {children}
     </motion.div>
@@ -311,6 +324,7 @@ export function TiltCard({ project, tall = false, fill = false }: { project: Pro
         className="object-cover transition-transform duration-700 ease-out" />
       <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent" />
       <div className="spot absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+      {project.status && <span className="chip absolute top-4 left-4">{project.status}</span>}
       <div className="absolute top-0 right-0 h-full w-10 items-center justify-center hidden sm:flex">
         <span className="vertical-label text-[.58rem] font-semibold text-white/70 uppercase">{project.category}</span>
       </div>
@@ -359,8 +373,9 @@ export function ProjectCarousel() {
 export function Counter({ value, suffix = "", decimals = 0 }: { value: number; suffix?: string; decimals?: number }) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: "160px 0px 160px 0px" });
+  const reduce = useReducedMotion();
   useEffect(() => {
-    if (!inView || !ref.current) return;
+    if (!inView || !ref.current || reduce) return;
     const start = performance.now(); let raf = 0;
     const tick = (t: number) => {
       const p = Math.min(1, (t - start) / 1400);
@@ -369,8 +384,9 @@ export function Counter({ value, suffix = "", decimals = 0 }: { value: number; s
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [inView, value, decimals, suffix]);
-  return <span ref={ref}>0{suffix}</span>;
+  }, [inView, value, decimals, suffix, reduce]);
+  /* Server/no-JS baseline is the real value; animation is decoration only. */
+  return <span ref={ref} aria-label={`${value}${suffix}`}>{value.toFixed(decimals)}{suffix}</span>;
 }
 
 /* ---------- Hero video with data/reduced-motion awareness ---------- */
@@ -423,113 +439,149 @@ export function ParallaxBand({ src, alt, children }: { src: string; alt: string;
 
 /* ---------- Enquiry form ---------- */
 export function EnquiryForm({ compact = false }: { compact?: boolean }) {
-  const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");
+  const uid = useId().replace(/[:]/g, "");
+  const [state, setState] = useState<"idle" | "sending" | "stored" | "temporary" | "error">("idle");
   const [error, setError] = useState("");
+  const [field, setField] = useState("");
   const [waLink, setWaLink] = useState(studio.whatsapp);
+  const [reference, setReference] = useState("");
+  const idemRef = useRef("");
+  const errorRef = useRef<HTMLParagraphElement>(null);
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const fd = new FormData(e.currentTarget);
     const payload = Object.fromEntries(fd.entries());
-    setState("sending"); setError("");
+    if (!idemRef.current) idemRef.current = Math.random().toString(36).slice(2) + Date.now().toString(36);
+    payload.idempotencyKey = idemRef.current;
+    setState("sending"); setError(""); setField("");
     try {
       const res = await fetch("/api/enquiries", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
       const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(data.error || "Something went wrong. Please try WhatsApp instead.");
-      setWaLink(data.whatsappUrl || studio.whatsapp);
-      setState("done");
+      if (data.whatsappUrl) setWaLink(data.whatsappUrl);
+      if (!res.ok) {
+        setField(data.field || "");
+        throw new Error(data.error || "Something went wrong. Please try WhatsApp instead.");
+      }
+      setReference(data.reference || "");
+      idemRef.current = "";
+      setState(data.durable ? "stored" : "temporary");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong.");
       setState("error");
+      requestAnimationFrame(() => errorRef.current?.focus());
     }
   }
-  if (state === "done") {
+  if (state === "stored" || state === "temporary") {
+    const durable = state === "stored";
     return (
       <div className="liquid rounded-[1.6rem] p-7 text-center sm:p-9" role="status">
         <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full" style={{ background: "var(--bronze)", color: "#14100a" }}><Check size={26} /></span>
-        <h3 className="font-display mt-5 text-2xl tracking-wide uppercase">Concept received</h3>
+        <h3 className="font-display mt-5 text-2xl tracking-wide uppercase">{durable ? "Concept received" : "One more step"}</h3>
         <p className="mx-auto mt-2 max-w-sm text-sm" style={{ color: "var(--muted)" }}>
-          Thank you — your enquiry is with the studio. For the fastest reply, continue the conversation on WhatsApp with your details pre-filled.
+          {durable
+            ? <>Thank you — your enquiry is stored with the studio{reference ? <> (reference <strong>{reference}</strong>)</> : null}. For the fastest reply, continue on WhatsApp with your details pre-filled.</>
+            : <>Your enquiry is prepared{reference ? <> (reference <strong>{reference}</strong>)</> : null}, but this website cannot yet guarantee stored delivery. Please tap WhatsApp below to send it to the studio — that message is your confirmed copy.</>}
         </p>
-        <a href={waLink} target="_blank" rel="noreferrer" className="btn-liquid btn-bronze mt-6"><MessageCircle size={17} /> Continue on WhatsApp</a>
+        <a href={waLink} target="_blank" rel="noreferrer" className="btn-liquid btn-bronze mt-6"><MessageCircle size={17} /> {durable ? "Continue on WhatsApp" : "Send on WhatsApp"}</a>
       </div>
     );
   }
+  const fid = (n: string) => `${uid}-${n}`;
+  const described = (n: string) => (field === n ? `${uid}-error` : undefined);
   return (
-    <form onSubmit={submit} className="liquid rounded-[1.6rem] p-6 sm:p-8" noValidate={false}>
+    <form onSubmit={submit} className="liquid rounded-[1.6rem] p-6 sm:p-8" aria-describedby={`${uid}-privacy`}>
       <div className="relative grid gap-4 sm:grid-cols-2">
         <div>
-          <label htmlFor="eq-name" className="mb-1.5 block text-xs font-semibold tracking-[.2em] uppercase" style={{ color: "var(--muted)" }}>Your name *</label>
-          <input id="eq-name" name="name" required minLength={2} maxLength={80} className="field" placeholder="Your Name" autoComplete="name" />
+          <label htmlFor={fid("name")} className="mb-1.5 block text-xs font-semibold tracking-[.2em] uppercase" style={{ color: "var(--muted)" }}>Your name *</label>
+          <input id={fid("name")} name="name" required minLength={2} maxLength={80} className="field" placeholder="Your Name" autoComplete="name" aria-invalid={field === "name"} aria-describedby={described("name")} />
         </div>
         <div>
-          <label htmlFor="eq-phone" className="mb-1.5 block text-xs font-semibold tracking-[.2em] uppercase" style={{ color: "var(--muted)" }}>Phone / WhatsApp *</label>
-          <input id="eq-phone" name="phone" required minLength={7} maxLength={20} className="field" placeholder="Phone / WhatsApp" autoComplete="tel" inputMode="tel" />
+          <label htmlFor={fid("phone")} className="mb-1.5 block text-xs font-semibold tracking-[.2em] uppercase" style={{ color: "var(--muted)" }}>Phone / WhatsApp *</label>
+          <input id={fid("phone")} name="phone" required minLength={7} maxLength={20} type="tel" className="field" placeholder="Phone / WhatsApp" autoComplete="tel" inputMode="tel" aria-invalid={field === "phone"} aria-describedby={described("phone")} />
         </div>
         <div>
-          <label htmlFor="eq-email" className="mb-1.5 block text-xs font-semibold tracking-[.2em] uppercase" style={{ color: "var(--muted)" }}>Email Address</label>
-          <input id="eq-email" name="email" type="email" maxLength={120} className="field" placeholder="Email Address" autoComplete="email" />
+          <label htmlFor={fid("email")} className="mb-1.5 block text-xs font-semibold tracking-[.2em] uppercase" style={{ color: "var(--muted)" }}>Email Address</label>
+          <input id={fid("email")} name="email" type="email" maxLength={120} className="field" placeholder="Email Address" autoComplete="email" aria-invalid={field === "email"} aria-describedby={described("email")} />
         </div>
         <div>
-          <label htmlFor="eq-type" className="mb-1.5 block text-xs font-semibold tracking-[.2em] uppercase" style={{ color: "var(--muted)" }}>I am dreaming of…</label>
-          <select id="eq-type" name="projectType" className="field" defaultValue="New home (Architecture)">
+          <label htmlFor={fid("type")} className="mb-1.5 block text-xs font-semibold tracking-[.2em] uppercase" style={{ color: "var(--muted)" }}>I am dreaming of…</label>
+          <select id={fid("type")} name="projectType" className="field" defaultValue="New home (Architecture)">
             <option>New home (Architecture)</option><option>Interiors</option><option>Landscape / Garden</option>
             <option>Holiday home / Villa</option><option>Workspace / Commercial</option><option>Something else</option>
           </select>
         </div>
-        {(
-          <div className="sm:col-span-2">
-            <label htmlFor="eq-loc" className="mb-1.5 block text-xs font-semibold tracking-[.2em] uppercase" style={{ color: "var(--muted)" }}>Plot location &amp; approximate size</label>
-            <input id="eq-loc" name="location" maxLength={120} className="field" placeholder="Plot Location & Approximate Size — e.g. Kalpetta, Wayanad · 20 cents" />
-          </div>
-        )}
         <div className="sm:col-span-2">
-          <label htmlFor="eq-msg" className="mb-1.5 block text-xs font-semibold tracking-[.2em] uppercase" style={{ color: "var(--muted)" }}>Tell us about your project *</label>
-          <textarea id="eq-msg" name="message" required minLength={10} maxLength={2000} rows={compact ? 3 : 5} className="field resize-none"
-            placeholder="Tell us about your project — your land, your family, the life you imagine there…" />
+          <label htmlFor={fid("loc")} className="mb-1.5 block text-xs font-semibold tracking-[.2em] uppercase" style={{ color: "var(--muted)" }}>Plot location &amp; approximate size</label>
+          <input id={fid("loc")} name="location" maxLength={120} className="field" placeholder="Plot Location & Approximate Size — e.g. Kalpetta, Wayanad · 20 cents" autoComplete="off" />
         </div>
-        {/* honeypot */}
+        <div className="sm:col-span-2">
+          <label htmlFor={fid("msg")} className="mb-1.5 block text-xs font-semibold tracking-[.2em] uppercase" style={{ color: "var(--muted)" }}>Tell us about your project *</label>
+          <textarea id={fid("msg")} name="message" required minLength={10} maxLength={2000} rows={compact ? 3 : 5} className="field resize-none"
+            placeholder="Tell us about your project — your land, your family, the life you imagine there…" aria-invalid={field === "message"} aria-describedby={described("message")} />
+        </div>
         <input name="website" tabIndex={-1} autoComplete="off" aria-hidden className="absolute -left-[9999px] h-0 w-0 opacity-0" />
       </div>
-      {state === "error" && <p role="alert" className="mt-4 rounded-xl border border-red-400/40 bg-red-500/10 px-4 py-3 text-sm">{error}</p>}
+      {state === "error" && (
+        <p ref={errorRef} id={`${uid}-error`} role="alert" tabIndex={-1} className="mt-4 rounded-xl border border-red-400/40 bg-red-500/10 px-4 py-3 text-sm">
+          {error} Your details are still in the form — you can retry, or <a href={waLink} target="_blank" rel="noreferrer" className="font-semibold underline underline-offset-4">send on WhatsApp</a>.
+        </p>
+      )}
       <div className="mt-6 flex flex-wrap items-center gap-3">
         <Magnetic>
-          <button type="submit" disabled={state === "sending"} className="btn-liquid btn-bronze disabled:opacity-60">
+          <button type="submit" disabled={state === "sending"} aria-busy={state === "sending"} className="btn-liquid btn-bronze disabled:opacity-60">
             {state === "sending" ? "Sending…" : <>Request a Private Consultation <Send size={16} /></>}
           </button>
         </Magnetic>
         <a href={studio.whatsapp} target="_blank" rel="noreferrer" className="btn-liquid"><MessageCircle size={16} /> WhatsApp instead</a>
       </div>
-      <p className="mt-4 text-xs" style={{ color: "var(--faint)" }}>No spam, ever. Your details go only to A CONCEPT Architecture Studio.</p>
+      <p id={`${uid}-privacy`} className="mt-4 text-xs" style={{ color: "var(--faint)" }}>
+        No spam, ever. Your details go only to A CONCEPT Architecture Studio, to respond to this enquiry. <Link href="/privacy" className="underline underline-offset-4">Privacy notice</Link>
+      </p>
     </form>
   );
 }
 
 /* ---------- Projects filter explorer ---------- */
-const filters = ["All", "Residence", "Interior", "Workspace", "Holiday Home", "Commercial", "Institutional"] as const;
 export function ProjectsExplorer() {
-  const [active, setActive] = useState<(typeof filters)[number]>("All");
+  const categories = Array.from(new Set(projects.map((p) => p.category)));
+  const filters = ["All", ...categories] as const;
+  const [active, setActive] = useState<string>("All");
   const list = active === "All" ? projects : projects.filter((p) => p.category === active);
   return (
     <div>
-      <div className="mb-9 flex flex-wrap gap-2" role="tablist" aria-label="Filter projects by category">
-        {filters.map((f) => (
-          <button key={f} role="tab" aria-selected={active === f} onClick={() => setActive(f)}
-            className={`min-h-[44px] rounded-full px-5 py-2.5 text-sm font-semibold transition ${active === f ? "btn-liquid btn-bronze !py-2.5" : "liquid hover:scale-[1.03]"}`}>
-            {f}{f !== "All" && <span className="ml-2 opacity-60">{projects.filter((p) => p.category === f).length}</span>}
-          </button>
-        ))}
+      <div className="mb-4 flex flex-wrap gap-2" role="group" aria-label="Filter projects by category">
+        {filters.map((f) => {
+          const count = f === "All" ? projects.length : projects.filter((p) => p.category === f).length;
+          return (
+            <button key={f} type="button" aria-pressed={active === f} onClick={() => setActive(f)}
+              className={`min-h-[44px] rounded-full px-5 py-2.5 text-sm font-semibold transition ${active === f ? "btn-liquid btn-bronze !py-2.5" : "liquid hover:scale-[1.03]"}`}>
+              {f}<span className="ml-2 opacity-70">{count}</span>
+            </button>
+          );
+        })}
       </div>
-      <motion.div layout className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        <AnimatePresence mode="popLayout">
-          {list.map((p) => (
-            <motion.div key={p.slug} layout initial={{ opacity: 0, scale: .94 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: .94 }} transition={{ duration: .45 }}>
-              <TiltCard project={p} tall />
-            </motion.div>
-          ))}
-        </AnimatePresence>
-      </motion.div>
+      <p aria-live="polite" aria-atomic="true" className="mb-7 text-sm" style={{ color: "var(--muted)" }}>
+        {list.length} {list.length === 1 ? "project" : "projects"} shown{active !== "All" ? ` in ${active}` : ""}.
+      </p>
+      {list.length === 0 ? (
+        <div className="liquid rounded-[1.8rem] p-10 text-center">
+          <p className="font-serif-i relative z-10 text-2xl">No {active} projects are published yet.</p>
+          <p className="relative z-10 mt-2 text-sm" style={{ color: "var(--muted)" }}>Browse the full index, or ask the studio about this kind of work.</p>
+          <button type="button" onClick={() => setActive("All")} className="btn-liquid btn-bronze relative z-10 mt-6">Show all projects</button>
+        </div>
+      ) : (
+        <motion.div layout className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <AnimatePresence mode="popLayout">
+            {list.map((p) => (
+              <motion.div key={p.slug} layout initial={{ opacity: 0, scale: .94 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: .94 }} transition={{ duration: .45 }}>
+                <TiltCard project={p} tall />
+              </motion.div>
+            ))}
+          </AnimatePresence>
+        </motion.div>
+      )}
       <p className="mt-8 text-xs" style={{ color: "var(--faint)" }}>
-        Project imagery is illustrative atmosphere — see each project on the studio&apos;s Instagram for the real work.
+        Project imagery is illustrative atmosphere, not photography of each project — see each project on the studio&apos;s Instagram for the real work. Status is shown only where the studio record states it.
       </p>
     </div>
   );
@@ -633,7 +685,7 @@ export function EditorialCard({ project, index }: { project: Project; index: num
           sizes="(max-width:768px) 92vw, (max-width:1200px) 46vw, 32vw" quality={82}
           className="editorial-img object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
-        <span className="chip absolute bottom-4 left-4">{project.category}</span>
+        <span className="chip absolute bottom-4 left-4">{project.category}{project.status ? ` · ${project.status}` : ""}</span>
       </div>
       <div className="flex items-start justify-between gap-4 pt-5">
         <div>
@@ -677,32 +729,56 @@ export function ReelEmbed({ reel, title, poster }: { reel: string; title: string
   );
 }
 
-/* ---------- Gallery with lightbox ---------- */
+/* ---------- Gallery with lightbox (APG modal: focus in, trap, restore) ---------- */
 export function GalleryLightbox({ images, title }: { images: string[]; title: string }) {
   const [open, setOpen] = useState<number | null>(null);
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const close = () => { setOpen(null); requestAnimationFrame(() => triggerRef.current?.focus()); };
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(null); if (open !== null && e.key === "ArrowRight") setOpen((open + 1) % images.length); if (open !== null && e.key === "ArrowLeft") setOpen((open - 1 + images.length) % images.length); };
-    window.addEventListener("keydown", onKey); return () => window.removeEventListener("keydown", onKey);
-  }, [open, images.length]);
+    if (open === null) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    dialogRef.current?.querySelector<HTMLElement>("[data-gallery-close]")?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") { e.preventDefault(); close(); }
+      if (e.key === "ArrowRight") setOpen((v) => (v === null ? v : (v + 1) % images.length));
+      if (e.key === "ArrowLeft") setOpen((v) => (v === null ? v : (v - 1 + images.length) % images.length));
+      if (e.key === "Tab" && dialogRef.current) {
+        const focusables = Array.from(dialogRef.current.querySelectorAll<HTMLElement>("button:not([disabled])"));
+        if (!focusables.length) return;
+        const first = focusables[0], last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => { window.removeEventListener("keydown", onKey); document.body.style.overflow = prevOverflow; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open !== null, images.length]);
   return (
     <>
       <div className="grid gap-4 sm:grid-cols-3">
         {images.map((g, i) => (
-          <button key={g + i} type="button" onClick={() => setOpen(i)} aria-label={`Open image ${i + 1} of ${title}`}
+          <button key={g + i} type="button"
+            onClick={(e) => { triggerRef.current = e.currentTarget; setOpen(i); }}
+            aria-label={`Open illustrative image ${i + 1} of ${images.length} for ${title}`}
             className={`group relative overflow-hidden rounded-[1.6rem] ${i === 0 ? "aspect-[4/5] sm:translate-y-6" : "aspect-[4/5]"}`}>
-            <Image src={g} alt={`${title} atmosphere ${i + 1} — illustrative imagery`} fill sizes="(max-width:640px) 92vw, 30vw" quality={82} className="editorial-img object-cover" />
-            <span className="chip absolute bottom-4 left-4 opacity-0 transition group-hover:opacity-100">View</span>
+            <Image src={g} alt={`${title} — illustrative architectural imagery ${i + 1}`} fill sizes="(max-width:640px) 92vw, 30vw" quality={82} className="editorial-img object-cover" />
+            <span className="chip absolute bottom-4 left-4 opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100">View</span>
           </button>
         ))}
       </div>
       {open !== null && (
-        <div className="fixed inset-0 z-[90] flex items-center justify-center bg-black/92 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label={`${title} gallery`} onClick={() => setOpen(null)}>
-          <div className="relative aspect-[4/3] w-full max-w-5xl overflow-hidden rounded-[1.6rem]" onClick={(e) => e.stopPropagation()}>
-            <Image src={images[open]} alt={`${title} image ${open + 1}`} fill sizes="100vw" quality={88} className="object-cover" />
-            <button type="button" onClick={() => setOpen(null)} aria-label="Close" className="liquid absolute top-4 right-4 flex h-11 w-11 items-center justify-center rounded-full text-white"><X size={18} /></button>
+        <div className="fixed inset-0 z-[90] flex items-center justify-center bg-black/92 p-4 backdrop-blur-sm" onClick={close}>
+          <div ref={dialogRef} role="dialog" aria-modal="true" aria-label={`${title} illustrative image gallery`}
+            aria-describedby="gallery-caption"
+            className="relative aspect-[4/3] w-full max-w-5xl overflow-hidden rounded-[1.6rem]" onClick={(e) => e.stopPropagation()}>
+            <Image src={images[open]} alt={`${title} — illustrative architectural imagery, image ${open + 1} of ${images.length}`} fill sizes="100vw" quality={88} className="object-cover" />
+            <button type="button" data-gallery-close onClick={close} aria-label="Close gallery" className="liquid absolute top-4 right-4 flex h-11 w-11 items-center justify-center rounded-full text-white"><X size={18} /></button>
             <button type="button" onClick={() => setOpen((open - 1 + images.length) % images.length)} aria-label="Previous image" className="liquid absolute top-1/2 left-4 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full text-white"><ChevronLeft size={18} /></button>
             <button type="button" onClick={() => setOpen((open + 1) % images.length)} aria-label="Next image" className="liquid absolute top-1/2 right-4 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full text-white"><ChevronRight size={18} /></button>
-            <span className="chip absolute bottom-4 left-1/2 -translate-x-1/2">{open + 1} / {images.length}</span>
+            <span id="gallery-caption" aria-live="polite" className="chip absolute bottom-4 left-1/2 -translate-x-1/2">{open + 1} / {images.length} · Illustrative imagery</span>
           </div>
         </div>
       )}

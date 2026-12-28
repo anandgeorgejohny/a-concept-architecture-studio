@@ -132,10 +132,10 @@ export function ScrollProgress() {
 }
 
 /* ---------- CSS-only marquee (compositor transform, zero JS per frame) ---------- */
-export function VelocityMarquee() {
+export function VelocityMarquee({ shade = "1" }: { shade?: string }) {
   const words = ["Architecture", "Interior", "Landscape", "Wayanad", "Slow Living", "Begin with A"];
   return (
-    <div data-shade="1" className="shade-section shade-after-scene shade-thin overflow-hidden py-5" aria-hidden>
+    <div data-shade={shade} className="shade-section shade-after-scene shade-thin overflow-hidden py-5" aria-hidden>
       <div className="marquee-track flex w-max items-center gap-8 pr-8">
         {[0, 1].map((n) => (
           <div key={n} className="flex items-center gap-8">
@@ -175,7 +175,7 @@ export function ScrubWords({ text, className }: { text: string; className?: stri
 }
 
 /* ---------- Native horizontal filmstrip: snap-scroll + drag, NO pin (v6) ---------- */
-export function HorizontalProjects({ heading }: { heading: ReactNode }) {
+export function HorizontalProjects({ heading, shade = "3" }: { heading: ReactNode; shade?: string }) {
   const scroller = useRef<HTMLDivElement>(null);
   const bar = useRef<HTMLDivElement>(null);
   const drag = useRef({ down: false, x: 0, left: 0, moved: false });
@@ -186,15 +186,15 @@ export function HorizontalProjects({ heading }: { heading: ReactNode }) {
   };
   const nudge = (dir: number) => scroller.current?.scrollBy({ left: dir * Math.min(520, window.innerWidth * 0.85), behavior: "smooth" });
   return (
-    <section data-shade="3" className="shade-section relative overflow-hidden py-20 sm:py-24" aria-label="Project filmstrip">
+    <section data-shade={shade} className="shade-section relative overflow-hidden py-20 sm:py-24" aria-label="Project filmstrip">
       <div className="mx-auto flex w-full max-w-7xl items-end justify-between gap-6 px-5 sm:px-8">
         <div>{heading}</div>
-        <div className="hidden shrink-0 gap-2 sm:flex">
+        <div className="flex shrink-0 gap-2">
           <button onClick={() => nudge(-1)} aria-label="Previous projects" className="liquid flex h-11 w-11 items-center justify-center rounded-full"><ChevronLeft size={18} /></button>
           <button onClick={() => nudge(1)} aria-label="Next projects" className="liquid flex h-11 w-11 items-center justify-center rounded-full"><ChevronRight size={18} /></button>
         </div>
       </div>
-      <div ref={scroller} data-cursor="Drag" onScroll={onScroll}
+      <div ref={scroller} data-cursor="Drag" onScroll={onScroll} tabIndex={0} role="region" aria-label="All studio projects — scroll horizontally"
         className="filmstrip mt-10 flex gap-5 px-5 pb-2 sm:px-8 lg:px-[max(2rem,calc((100vw-80rem)/2+2rem))]"
         onPointerDown={(e) => { drag.current = { down: true, x: e.clientX, left: scroller.current?.scrollLeft || 0, moved: false }; }}
         onPointerMove={(e) => { if (!drag.current.down || !scroller.current) return; const dx = e.clientX - drag.current.x; if (Math.abs(dx) > 6) drag.current.moved = true; scroller.current.scrollLeft = drag.current.left - dx; }}

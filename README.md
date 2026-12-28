@@ -179,3 +179,46 @@ add `shade-section` + the next `data-shade` in cycle.
 ## Intro film
 
 Anand's logo-reveal video plays once per session as a full-screen intro (skip via button, tap, or Esc; skipped automatically for reduced-motion/save-data). Source lives in `assets-src/intro.mp4.b64.txt` (+ `intro-poster.webp.b64.txt`) and decodes to `public/media/` at build via `scripts/prepare-assets.mjs`. Footer has a subtle "Replay intro" link.
+
+## v9 — Audit implementation (27 Dec reports, applied 2026-12-28)
+
+Point-by-point disposition of the forensic audit (F-01…F-14), creative
+restructuring (Concept C Editorial Luxury) and technical blueprint, within
+Anand's settled directives (target pill-nav hero, alternating blended shades,
+cinematic smooth effects, intro film, proof early, 16 real projects).
+
+- F-01 status/provenance: `status` vocabulary in `lib/data.ts` (Completed =
+  GOPURA only, Proposed = Dharan, Interior works = Shamnad; absence = not
+  stated), Atmofic Interiors credit on Vinu & Nisha, illustrative labels in
+  hero alt/caption, cards, detail facts and gallery.
+- F-02 enquiry honesty: storage failure returns 503 + WhatsApp handoff (never
+  "received"); without `DATABASE_URL` the API returns 202 `delivery:"temporary"`
+  and the UI says "One more step — send on WhatsApp"; with Postgres, 201
+  `delivery:"stored"` with reference. Body-size/content-type checks,
+  idempotency key, no-store headers. Health endpoint returns only `{ok:true}`.
+  Admin token is memory-only (no web storage) with a Lock action.
+- F-03/F-05 filters: categories derived from data (no empty Commercial),
+  `aria-pressed` buttons, live result count, empty state with reset.
+- F-04 gallery: APG modal focus entry/trap/Escape/restore, live caption.
+- F-06/F-07 consolidation: architecture threshold plate before proof (proof
+  still early), full 16-project index and repeated minister section removed,
+  HeroBand project links removed; filmstrip kept as the cinematic discovery
+  surface, archive at /projects.
+- F-08 reduced-motion/no-JS: Reveal/Kinetic/Counter honour reduced motion,
+  noscript + `scripting:none` baselines keep content visible, intro skipped.
+- F-09 fonts: 8 families -> 3 (Montserrat display, Manrope body, Cormorant
+  Garamond italic accent).
+- F-10 metadata: canonicals per route, JSON-LD, OG alt; production domain
+  still needs owner confirmation — set `NEXT_PUBLIC_SITE_URL` (deploy works
+  without it; it only fixes canonical/sitemap host).
+- F-11 counters render the real value server-side; animation is decoration.
+- F-12 service cards/footer link to `/services#<slug>` anchors.
+- F-13 journal clarified as stories/site diary opening real pages + Instagram;
+  no article archive is implied.
+- F-14 hero: Next Image responsive layers, priority only on the day layer.
+- New `/privacy` notice (retention period flagged for studio confirmation).
+
+Optional setup stays optional: deploy as usual from Git/Vercel.
+`ADMIN_TOKEN` unlocks the /admin inbox; `DATABASE_URL` makes enquiries
+durable. Without them the site works fully and the form hands off to WhatsApp
+honestly instead of claiming receipt.

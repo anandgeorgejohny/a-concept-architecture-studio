@@ -9,6 +9,7 @@ import { services, processSteps, imagery } from "@/lib/data";
 export const metadata: Metadata = {
   title: "Services — Architecture, Interior, Landscape",
   description: "The crafts of A CONCEPT Architecture Studio, Wayanad: architecture, interior, landscape and renovation composed as one idea.",
+  alternates: { canonical: "/services" },
 };
 export default function ServicesPage() {
   return (
@@ -20,7 +21,7 @@ export default function ServicesPage() {
       <section data-shade="2" className="shade-section"><div className="mx-auto max-w-7xl space-y-8 px-5 py-16 sm:px-8 sm:py-20">
         {services.map((s, i) => (
           <Reveal key={s.slug}>
-            <article id={s.slug} className="neu grid overflow-hidden rounded-[2rem] lg:grid-cols-2">
+            <article id={s.slug} className="neu grid scroll-mt-28 overflow-hidden rounded-[2rem] lg:grid-cols-2">
               <div className={`relative min-h-[300px] overflow-hidden lg:min-h-[460px] ${i % 2 ? "lg:order-2" : ""}`}>
                 <Image src={s.image} alt={`${s.title} — illustrative imagery`} fill sizes="(max-width:1024px) 92vw, 48vw" quality={82} className="object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/55 to-transparent" />
@@ -49,7 +50,7 @@ export default function ServicesPage() {
         ))}
       </div></section>
       <ShadeDivider tone="mist" />
-      <section data-shade="3" className="shade-section py-20">
+      <section id="process" data-shade="3" className="shade-section scroll-mt-24 py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <Reveal>
             <p className="eyebrow" style={{ color: "var(--bronze)" }}>From idea to handover</p>

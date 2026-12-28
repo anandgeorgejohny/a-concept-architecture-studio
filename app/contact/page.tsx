@@ -7,6 +7,7 @@ import { studio, imagery } from "@/lib/data";
 export const metadata: Metadata = {
   title: "Contact — Let's begin with A Concept",
   description: `Start your home, interior or landscape with A CONCEPT Architecture Studio, Wayanad. Call/WhatsApp ${studio.phoneDisplay} or send an enquiry.`,
+  alternates: { canonical: "/contact" },
 };
 const channels = [
   { icon: Phone, label: "Call the studio", value: studio.phoneDisplay, href: studio.phoneHref },

@@ -9,6 +9,7 @@ import { studio, stats, imagery } from "@/lib/data";
 export const metadata: Metadata = {
   title: "The Studio",
   description: "A CONCEPT Architecture Studio — founded by Ar. Amal Benny, rooted in Wayanad, Kerala. Architecture, Interior, Landscape.",
+  alternates: { canonical: "/studio" },
 };
 export default function StudioPage() {
   return (
@@ -43,10 +44,10 @@ export default function StudioPage() {
         <div className="grid items-center gap-12 lg:grid-cols-2">
           <Reveal>
             <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem]" style={{ boxShadow: "var(--shadow)" }}>
-              <Image src={imagery.courtyard} alt="Studio workspace — illustrative imagery" fill sizes="(max-width:1024px) 92vw, 46vw" quality={82} className="object-cover" />
+              <Image src={imagery.courtyard} alt="Illustrative courtyard imagery — not a photograph of the studio workspace" fill sizes="(max-width:1024px) 92vw, 46vw" quality={82} className="object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
               <div className="absolute bottom-0 left-0 p-7 text-[#f3ede2]">
-                <p className="eyebrow text-[#e2c298]">Founder &amp; Principal Architect</p>
+                <p className="eyebrow text-[#e2c298]">Founder</p>
                 <p className="font-display mt-2 text-4xl font-medium tracking-wide uppercase">{studio.founder}</p>
                 <a href={studio.founderInstagram} target="_blank" rel="noreferrer" className="liquid mt-4 inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm text-white">
                   <Instagram size={15} /> @ar.amal_benny

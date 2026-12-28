@@ -41,7 +41,11 @@ export const imagery = {
   studioDesk: img("1524758631624-e2822e304c36"),
 };
 
-export type Category = "Residence" | "Interior" | "Workspace" | "Holiday Home" | "Commercial" | "Institutional";
+export type Category = "Residence" | "Interior" | "Workspace" | "Holiday Home" | "Institutional";
+/* Status vocabulary: only stated where the studio record supports it.
+   Absence means "not stated in the studio record" — never infer completion. */
+export type ProjectStatus = "Completed" | "Proposed" | "Interior works";
+export const imageryNote = "Illustrative imagery — not photography of this project. See the studio Instagram post for the real work.";
 
 export interface Project {
   slug: string;
@@ -56,6 +60,8 @@ export interface Project {
   image: string;
   gallery: string[];
   featured?: boolean;
+  status?: ProjectStatus;
+  credit?: string;
 }
 
 /*
@@ -151,6 +157,7 @@ export const projects: Project[] = [
     location: "Mananthavady, Wayanad",
     area: "3,300 sq.ft",
     summary: "Interior works for a 3,300 sq.ft residence in Mananthavady.",
+    status: "Interior works",
     story: [
       "At Mananthavady in Wayanad, the studio carried out the interior works for the 3,300 sq.ft Shamnad Residence.",
       "Interiors here are treated as architecture at close range — the same attention to light, proportion and calm, applied to the surfaces a family touches every day.",
@@ -189,7 +196,8 @@ export const projects: Project[] = [
     category: "Residence",
     location: "Kochi, Kerala",
     area: "2,250 sq.ft",
-    summary: "Architecture by A CONCEPT Studio, featured by Volume Zero magazine.",
+    summary: "Architecture by A CONCEPT Studio with interiors by Atmofic Interiors, featured by Volume Zero magazine.",
+    credit: "Architecture: A CONCEPT Studio (Ar. Amal Benny) · Interiors: Atmofic Interiors",
     story: [
       "The 2,250 sq.ft Vinu & Nisha Residence in Kochi carries architecture by A CONCEPT Studio (Ar. Amal Benny), with interiors by Atmofic Interiors.",
       "The project was featured by Volume Zero magazine — recognition that the studio's quiet, place-led approach travels well beyond Wayanad.",
@@ -237,7 +245,7 @@ export const projects: Project[] = [
       { label: "Type", value: "Apartment Interior" },
     ],
     instagram: "https://www.instagram.com/reel/DIP8gFYy8qH/",
-    image: imagery.glassHouse, gallery: [imagery.poolHome, imagery.courtyard, imagery.modernHome], featured: true,
+    image: imagery.glassHouse, gallery: [imagery.poolHome, imagery.courtyard, imagery.modernHome], featured: true, status: "Completed",
   },
   {
     slug: "sibi-residence", title: "Sibi Residence", category: "Residence", location: "Amarakuni, Wayanad",
@@ -248,7 +256,7 @@ export const projects: Project[] = [
     image: imagery.palmHome, gallery: [imagery.heroDay, imagery.wayanadMist, imagery.courtyard],
   },
   {
-    slug: "dharan-villa", title: "Dharan Villa (Proposed)", category: "Residence", location: "Kenichira, Wayanad",
+    slug: "dharan-villa", title: "Dharan Villa", status: "Proposed", category: "Residence", location: "Kenichira, Wayanad",
     summary: "A proposed villa at Kenichira, Wayanad — one clear concept drawn from the land.",
     story: ["Dharan is a proposed villa at Kenichira in Wayanad, shared by the studio as design views — the concept stage where every A CONCEPT home begins."],
     facts: [{ label: "Location", value: "Kenichira, Wayanad" }, { label: "Status", value: "Proposed" }, { label: "Type", value: "Villa" }],
@@ -345,12 +353,12 @@ export const processSteps = [
   { index: "01", title: "Site Immersion", text: "Topographical mapping, sun-path studies, and soil analysis before a single line is drawn — we walk the plot and read its wind, slope and silence." },
   { index: "02", title: "Concept & Massing", text: "One clear concept: spatial volumes, diagonal sightlines, and material moodboards tailored to how you live." },
   { index: "03", title: "Technical Resolution", text: "Detailed structural, services and custom millwork documentation — joinery, screens, stone and tile drawn before they are built." },
-  { index: "04", title: "Craft & Construction", text: "On-site architectural supervision ensuring every joint, shadow gap, and finish meets specification." },
-  { index: "05", title: "Handover & Living", text: "Final commissioning, landscape maturity planning, and a home built to endure generations." },
+  { index: "04", title: "Craft & Construction", text: "On-site architectural guidance through construction, so joints, shadow gaps and finishes follow the drawings." },
+  { index: "05", title: "Handover & Living", text: "Final walkthrough, landscape maturity planning, and a home handed over ready for everyday life." },
 ];
 
 export const stats: { value: number; suffix: string; label: string; decimals?: number }[] = [
-  { value: 3, suffix: "", label: "Disciplines, one hand" },
+  { value: 3, suffix: "", label: "Core disciplines, one hand" },
   { value: 16, suffix: "", label: "Featured projects" },
   { value: 1, suffix: "", label: "Vanitha magazine cover" },
   { value: 1, suffix: "", label: "Volume Zero feature" },

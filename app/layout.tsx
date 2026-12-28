@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Oswald, Fraunces, Anton, Pinyon_Script, Montserrat, Cormorant_Garamond, Manrope } from "next/font/google";
+import { Montserrat, Cormorant_Garamond, Manrope } from "next/font/google";
 import Link from "next/link";
 import { Phone, Mail, MapPin, ArrowUpRight } from "lucide-react";
 import { Nav, IntroVideo, ReplayIntro, Cursor, MobileCTA, LogoLockup, LogoMark, Instagram } from "@/components/client";
@@ -7,12 +7,8 @@ import { SmoothScroll, ScrollProgress } from "@/components/motion";
 import { studio } from "@/lib/data";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
-const oswald = Oswald({ subsets: ["latin"], variable: "--font-oswald", display: "swap" });
-const fraunces = Fraunces({ subsets: ["latin"], variable: "--font-fraunces", style: ["italic"], display: "swap" });
-const anton = Anton({ subsets: ["latin"], weight: "400", variable: "--font-anton", display: "swap" });
-const script = Pinyon_Script({ subsets: ["latin"], weight: "400", variable: "--font-script", display: "swap" });
-const mont = Montserrat({ subsets: ["latin"], weight: ["400","500","600","700","800"], variable: "--font-mont", display: "swap" });
+/* v9 type system (3 families): Montserrat display / Manrope body / Cormorant italic accent */
+const mont = Montserrat({ subsets: ["latin"], weight: ["500","600","700","800"], variable: "--font-mont", display: "swap" });
 const cormorant = Cormorant_Garamond({ subsets: ["latin"], style: ["italic"], weight: ["500","600"], variable: "--font-cormorant", display: "swap" });
 const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", display: "swap" });
 
@@ -27,25 +23,37 @@ export const metadata: Metadata = {
     title: "A CONCEPT Architecture Studio — Let's begin with A Concept!",
     description: "Architecture · Interior · Landscape from Wayanad, Kerala. Homes designed for the breeze, the green and slow living.",
     type: "website", locale: "en_IN",
-    images: [{ url: "/media/hero-night.webp", width: 1920, height: 1080, alt: "A CONCEPT Architecture Studio" }],
+    images: [{ url: "/media/hero-night.webp", width: 1920, height: 1080, alt: "Illustrative Kerala home imagery for A CONCEPT Architecture Studio" }],
   },
   twitter: { card: "summary_large_image", title: "A CONCEPT Architecture Studio", description: "Architecture · Interior · Landscape — Wayanad, Kerala." },
   robots: { index: true, follow: true },
+  alternates: { canonical: "/" },
+  category: "Architecture",
 };
 
 const themeScript = `(function(){try{var t=localStorage.getItem('ac-theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'light';}catch(e){document.documentElement.dataset.theme='light';}})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-theme="light" suppressHydrationWarning className={`${inter.variable} ${oswald.variable} ${fraunces.variable} ${anton.variable} ${script.variable} ${mont.variable} ${cormorant.variable} ${manrope.variable}`}>
-      <head><script dangerouslySetInnerHTML={{ __html: themeScript }} /><noscript><style>{`.intro-overlay{display:none!important}`}</style></noscript></head>
+    <html lang="en" data-theme="light" suppressHydrationWarning className={`${mont.variable} ${cormorant.variable} ${manrope.variable}`}>
+      <head><script dangerouslySetInnerHTML={{ __html: themeScript }} /><noscript><style>{`.intro-overlay{display:none!important}.reveal{opacity:1!important;transform:none!important}.scrub-word{opacity:1!important}`}</style></noscript></head>
       <body>
+        <a href="#main" className="skip-link">Skip to content</a>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+          "@context": "https://schema.org", "@type": "ProfessionalService",
+          name: "A CONCEPT Architecture Studio", slogan: studio.motto,
+          description: "Architecture, Interior and Landscape studio rooted in Wayanad, Kerala.",
+          url: siteUrl, telephone: studio.phoneDisplay, email: studio.email,
+          founder: { "@type": "Person", name: studio.founder },
+          address: { "@type": "PostalAddress", addressLocality: "Wayanad", addressRegion: "Kerala", addressCountry: "IN" },
+          sameAs: [studio.instagram],
+        }) }} />
         <SmoothScroll />
         <ScrollProgress />
         <IntroVideo />
         <Cursor />
         <Nav />
-        <main>{children}</main>
+        <main id="main">{children}</main>
         <footer className="shade-section relative overflow-hidden">
           <div className="pointer-events-none absolute -right-10 -bottom-24 opacity-[.05]" aria-hidden>
             <LogoMark size={380} />
@@ -73,7 +81,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <div>
                 <p className="eyebrow" style={{ color: "var(--faint)" }}>Disciplines</p>
                 <ul className="mt-4 space-y-2.5 text-sm" style={{ color: "var(--muted)" }}>
-                  <li>Architecture</li><li>Interior</li><li>Landscape</li><li>Renovation</li>
+                  {[["architecture","Architecture"],["interior","Interior"],["landscape","Landscape"],["renovation","Renovation"]].map(([slug,label])=>(
+                    <li key={slug}><Link href={`/services#${slug}`} className="opacity-80 transition hover:opacity-100">{label}</Link></li>))}
                 </ul>
               </div>
               <div>
@@ -91,7 +100,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </div>
             <div className="mt-2 flex flex-col items-start justify-between gap-3 pt-6 text-xs sm:flex-row sm:items-center" style={{ borderTop: "1px solid var(--line)", color: "var(--faint)" }}>
               <p>© {new Date().getFullYear()} A CONCEPT Architecture Studio · Founded by {studio.founder}</p>
-              <p>Imagery illustrative — replace with studio photography. <ReplayIntro /> · <Link href="/admin" className="underline-offset-4 hover:underline">Studio login</Link></p>
+              <p>Imagery illustrative — replace with studio photography. <Link href="/privacy" className="underline-offset-4 hover:underline">Privacy</Link> · <ReplayIntro /> · <Link href="/admin" className="underline-offset-4 hover:underline">Studio login</Link></p>
             </div>
           </div>
         </footer>
