@@ -29,12 +29,11 @@ export function HomeHero() {
       /* Non-pinned scrub: hero glides away, never traps scroll (v6) */
       gsap.timeline({ scrollTrigger: { trigger: root.current, start: "top top", end: "bottom top", scrub: 0.6 } })
         .to(q("[data-hero-bg]"), { scale: 1.12, yPercent: 8, ease: "none" }, 0)
-        .to(q("[data-hero-fg]"), { scale: 1.12, yPercent: 8, ease: "none" }, 0)
         .to(q("[data-hero-title]"), { yPercent: -26, opacity: 0.1, ease: "none" }, 0)
         .to(q("[data-hero-copy]"), { y: 70, opacity: 0, ease: "none" }, 0)
         .to(q("[data-hero-shade]"), { opacity: 1, ease: "none" }, 0);
       if (window.matchMedia("(pointer:fine)").matches) {
-        const layers: [string, number][] = [["[data-hero-bg]", -7], ["[data-hero-fg]", -7], ["[data-hero-title]", 9]];
+        const layers: [string, number][] = [["[data-hero-bg]", -7], ["[data-hero-title]", 9]];
         const setters = layers.map(([sel, f]) => { const el = root.current!.querySelector(sel); return el ? { x: gsap.quickTo(el, "x", { duration: 1.1, ease: "power3" }), y: gsap.quickTo(el, "y", { duration: 1.1, ease: "power3" }), f } : null; }).filter(Boolean) as { x:(v:number)=>void; y:(v:number)=>void; f:number }[];
         const move = (e: MouseEvent) => { const nx = e.clientX / window.innerWidth - 0.5, ny = e.clientY / window.innerHeight - 0.5; setters.forEach(s2 => { s2.x(nx * s2.f); s2.y(ny * s2.f * 0.5); }); };
         const el = root.current; el?.addEventListener("mousemove", move);
@@ -49,22 +48,17 @@ export function HomeHero() {
         <div data-hero-frame className="relative h-full overflow-hidden rounded-[26px] bg-[#101820] sm:rounded-[32px]">
           {/* Single clean background layer — no broken cutout (v6 annotation) */}
           <div data-hero-bg className="absolute inset-0 will-change-transform">
-            <Image src={imagery.heroDay} alt="Studio design render — diagonal timber-gable Kerala home in daylight" fill priority quality={85} sizes="100vw" className="hero-layer layer-day object-cover object-center" />
-            <Image src={imagery.heroNight} alt="" aria-hidden fill quality={82} sizes="100vw" className="hero-layer layer-night object-cover object-center" />
+            <Image src={imagery.heroDay} alt="Studio design render — diagonal timber-gable Kerala home in daylight" fill priority quality={85} sizes="100vw" className="hero-layer layer-day object-cover object-[62%_center] sm:object-center" />
+            <Image src={imagery.heroNight} alt="" aria-hidden fill quality={82} sizes="100vw" className="hero-layer layer-night object-cover object-[62%_center] sm:object-center" />
           </div>
-          <div className="absolute inset-0 z-[1] bg-gradient-to-b from-black/18 via-transparent to-black/55" aria-hidden />
+          <div className="absolute inset-0 z-[1] bg-gradient-to-b from-black/38 via-black/5 to-black/55" aria-hidden />
           <div className="hidden bg-gradient-to-b from-black/30 via-transparent to-black/60" aria-hidden />
-          <div data-hero-title aria-hidden className="pointer-events-none absolute inset-x-0 top-[13%] z-[2] text-center select-none will-change-transform sm:top-[14%]">
+          <div data-hero-title aria-hidden className="pointer-events-none absolute inset-x-0 top-[11%] z-[3] text-center select-none will-change-transform sm:top-[11.5%]">
             <span className="hero-title-solid font-mont block leading-[.9] font-extrabold whitespace-nowrap uppercase"
-              style={{ fontSize: "clamp(2.2rem, 11.5vw, 13rem)", letterSpacing: ".02em" }}>
+              style={{ fontSize: "clamp(1.85rem, 8.6vw, 9.25rem)", letterSpacing: ".02em" }}>
               <span style={{ marginRight: ".18em" }}>A</span>CONCEPT
             </span>
           </div>
-          {/* Layer 3: repaired sky-removed cutout, pixel-aligned with bg */}
-          <div data-hero-fg className="pointer-events-none absolute inset-0 z-[3] will-change-transform" aria-hidden>
-            <Image src={imagery.houseAFg} alt="" aria-hidden fill quality={85} sizes="100vw" className="real-hero-fg object-cover object-center" />
-          </div>
-          
           {/* AAKRITI-style stacked glass stat cards — honest facts only */}
           <div data-hero-meta className="absolute top-[45%] right-4 z-[5] hidden w-44 flex-col gap-2.5 text-[#f5f1e8] min-[480px]:flex sm:right-8 sm:w-52" aria-label="Studio highlights">
             {[
@@ -92,7 +86,7 @@ export function HomeHero() {
               <Magnetic><Link href="/projects" className="btn-liquid !bg-[#f5f1e8] !text-[#141210]">View Portfolio <ArrowRight size={16} /></Link></Magnetic>
               <Magnetic><a href={`${studio.whatsapp}?text=${encodeURIComponent("Hello A CONCEPT, I'd like to book a consultation.")}`} target="_blank" rel="noreferrer" className="btn-liquid text-white">Book a Consultation <ArrowUpRight size={16} /></a></Magnetic>
             </div>
-            <p className="mt-4 text-[.68rem] tracking-[.18em] text-white/72 uppercase">Studio design render · Day / Night — toggle the theme</p>
+            <p className="mt-4 hidden text-[.68rem] tracking-[.18em] text-white/72 uppercase sm:block">Studio design render · Day / Night — toggle the theme</p>
           </div>
           {/* Fog shade rising into the next section */}
           <div data-hero-shade aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 z-[4] h-[38%] opacity-55"
