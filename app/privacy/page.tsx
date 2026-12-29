@@ -33,7 +33,7 @@ export default function PrivacyPage() {
           </div>
           <div>
             <h2 className="font-mont text-2xl font-bold" style={{ color: "var(--text)" }}>Imagery on this site</h2>
-            <p className="mt-3">Project imagery is illustrative atmosphere, labelled as such, until the studio&apos;s own project photography replaces it. Recognition claims link to the original Instagram posts so you can see the source.</p>
+            <p className="mt-3">Where the studio has supplied its own project imagery and films, those are shown; any remaining imagery is illustrative atmosphere, labelled as such. Recognition claims link to the original Instagram posts so you can see the source.</p>
           </div>
           <p><Link href="/contact" className="btn-liquid btn-bronze">Begin a conversation</Link></p>
         </div>

@@ -16,7 +16,7 @@ export default function StudioPage() {
     <>
       <PageHero eyebrow="The studio" title="Rooted in" accent="green of Wayanad"
         text="A CONCEPT Architecture Studio is a young Kerala practice with an old soul — designing homes, interiors and landscapes that listen to land, breeze and light before they say anything at all."
-        image={imagery.wayanadMist} alt="Green forest hills — illustrative imagery" />
+        image={imagery.farmhouse} alt="FarmHouse by A CONCEPT over green Wayanad terrain" />
 
       <ShadeDivider tone="cream" />
       <section data-shade="2" className="shade-scene relative overflow-hidden" style={{ color: "#141414", ["--scene" as string]: "#e8e6e0" }} aria-label="Studio composition">
@@ -30,7 +30,7 @@ export default function StudioPage() {
             <p className="max-w-sm text-sm leading-relaxed text-black/65">Architecture · Interior · Landscape · Renovation — composed as one thought from Wayanad, Kerala, by {studio.founder}.</p>
           </div>
           <div className="relative min-h-[70svh] overflow-hidden bg-[#111]">
-            <Image src={imagery.heroNight} alt="Kerala home at dusk — illustrative imagery" fill sizes="(max-width:1024px) 100vw, 50vw" className="object-cover" />
+            <Image src={imagery.conceptSheela} alt="Concept design by A CONCEPT Architecture Studio" fill sizes="(max-width:1024px) 100vw, 50vw" className="object-cover" />
             <span className="ember-circle top-[12%] left-[8%] h-56 w-56" aria-hidden />
             <span className="ember-circle right-[10%] bottom-[16%] h-80 w-80" style={{ animationDelay: "-4s" }} aria-hidden />
             <span aria-hidden className="absolute top-0 left-[38%] h-full w-px rotate-[24deg] bg-white/45" />
@@ -44,7 +44,7 @@ export default function StudioPage() {
         <div className="grid items-center gap-12 lg:grid-cols-2">
           <Reveal>
             <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem]" style={{ boxShadow: "var(--shadow)" }}>
-              <Image src={imagery.courtyard} alt="Illustrative courtyard imagery — not a photograph of the studio workspace" fill sizes="(max-width:1024px) 92vw, 46vw" quality={82} className="object-cover" />
+              <Image src={imagery.founderGopura} alt="Founder Ar. Amal Benny with Govind Padmasoorya and Gopika Anil at GOPURA, Kochi" fill sizes="(max-width:1024px) 92vw, 46vw" quality={82} className="object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
               <div className="absolute bottom-0 left-0 p-7 text-[#f3ede2]">
                 <p className="eyebrow text-[#e2c298]">Founder</p>
@@ -114,6 +114,19 @@ export default function StudioPage() {
             </div>
           </div>
         </Reveal>
+
+        <div className="mt-20">
+          <Reveal><p className="eyebrow" style={{ color: "var(--bronze)" }}>Concept studies</p>
+          <h2 className="font-display mt-3 text-3xl font-medium uppercase sm:text-4xl">Where every home begins — <span className="font-serif-i normal-case" style={{ color: "var(--bronze2)" }}>the concept</span></h2></Reveal>
+          <div className="mt-9 grid gap-5 sm:grid-cols-2">
+            {[{ img: imagery.conceptPhillip, t: "Concept for Mr. Phillip" }, { img: imagery.conceptSheela, t: "Concept for Ms. Sheela" }, { img: imagery.concept1, t: "Concept study" }, { img: imagery.concept2, t: "Concept study — aerial" }].map((c, i) => (
+              <Reveal key={c.t + i} delay={i * .07}><figure className="group relative aspect-[16/10] overflow-hidden rounded-[1.6rem]" style={{ boxShadow: "var(--shadow)" }}>
+                <Image src={c.img} alt={`${c.t} by A CONCEPT Architecture Studio`} fill sizes="(max-width:768px) 92vw, 46vw" className="editorial-img object-cover" />
+                <figcaption className="chip absolute bottom-4 left-4">{c.t}</figcaption>
+              </figure></Reveal>
+            ))}
+          </div>
+        </div>
 
         <div className="mt-20">
           <Reveal>

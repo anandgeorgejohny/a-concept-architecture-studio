@@ -13,7 +13,7 @@ export default function ProjectsPage() {
     <>
       <PageHero eyebrow="Selected work" title="Projects" accent="each begins with A"
         text="Sixteen studio projects from the hills of Wayanad to Kochi — the Vanitha-cover GOPURA apartment, homes for slow living, a convent, holiday homes and a creative workspace. Tap any project for its story, and see the real work on the studio's Instagram."
-        image={imagery.heroDay} alt="Modern home at dusk — illustrative imagery" />
+        image="/media/real-sebastian.webp" alt="Sebastian Residence by A CONCEPT Architecture Studio" />
       <ShadeDivider tone="cream" />
       <section data-shade="2" className="shade-section"><div className="mx-auto max-w-7xl px-5 py-16 pb-24 sm:px-8">
         <ProjectsExplorer />

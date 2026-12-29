@@ -62,15 +62,14 @@ export function HomeHero() {
           </div>
           {/* Layer 3: repaired sky-removed cutout, pixel-aligned with bg */}
           <div data-hero-fg className="pointer-events-none absolute inset-0 z-[3] will-change-transform" aria-hidden>
-            <Image src={imagery.heroFgDay} alt="" aria-hidden fill quality={85} sizes="100vw" className="hero-layer layer-day object-cover object-center" />
-            <Image src={imagery.heroFgNight} alt="" aria-hidden fill quality={82} sizes="100vw" className="hero-layer layer-night object-cover object-center" />
+            <Image src={imagery.realHeroFg} alt="" aria-hidden fill quality={85} sizes="100vw" className="real-hero-fg object-cover object-center" />
           </div>
           
           {/* AAKRITI-style stacked glass stat cards — honest facts only */}
           <div data-hero-meta className="absolute top-[45%] right-4 z-[5] hidden w-44 flex-col gap-2.5 text-[#f5f1e8] min-[480px]:flex sm:right-8 sm:w-52" aria-label="Studio highlights">
             {[
               { big: "Vanitha Veedu", small: "Magazine cover — GOPURA, Kochi" },
-              { big: "16", small: "Featured projects, Wayanad to Kochi" },
+              { big: "22", small: "Featured projects, Wayanad to Kochi" },
               { big: "Wayanad", small: "Rooted in Kerala, proven beyond it" },
             ].map((c) => (
               <div key={c.big} className="hero-stat rounded-2xl px-4 py-3.5">
@@ -93,7 +92,7 @@ export function HomeHero() {
               <Magnetic><Link href="/projects" className="btn-liquid !bg-[#f5f1e8] !text-[#141210]">View Portfolio <ArrowRight size={16} /></Link></Magnetic>
               <Magnetic><a href={`${studio.whatsapp}?text=${encodeURIComponent("Hello A CONCEPT, I'd like to book a consultation.")}`} target="_blank" rel="noreferrer" className="btn-liquid text-white">Book a Consultation <ArrowUpRight size={16} /></a></Magnetic>
             </div>
-            <p className="mt-4 text-[.68rem] tracking-[.18em] text-white/72 uppercase">Illustrative imagery · Wayanad, Kerala</p>
+            <p className="mt-4 text-[.68rem] tracking-[.18em] text-white/72 uppercase">Olivet Villa · Wayanad, Kerala</p>
           </div>
           {/* Fog shade rising into the next section */}
           <div data-hero-shade aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 z-[4] h-[38%] opacity-55"

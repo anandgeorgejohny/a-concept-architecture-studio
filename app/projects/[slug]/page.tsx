@@ -3,7 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, MapPin, Award } from "lucide-react";
-import { Reveal, TiltCard, Magnetic, Instagram, HeroFx, ReelEmbed, GalleryLightbox } from "@/components/client";
+import { Reveal, TiltCard, Magnetic, Instagram, HeroFx, ReelEmbed, GalleryLightbox, LocalVideo } from "@/components/client";
 import { projects, imagery } from "@/lib/data";
 import { ShadeDivider } from "@/components/motion";
 
@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!p) return { title: "Project not found" };
   return { title: p.title, description: `${p.title}${p.location ? `, ${p.location}` : ""} — ${p.summary} By A CONCEPT Architecture Studio, Wayanad.`,
     alternates: { canonical: `/projects/${p.slug}` },
-    openGraph: { title: `${p.title} · A CONCEPT Architecture Studio`, description: p.summary, url: `/projects/${p.slug}`, images: [{ url: p.image, alt: `${p.title} — illustrative imagery` }] } };
+    openGraph: { title: `${p.title} · A CONCEPT Architecture Studio`, description: p.summary, url: `/projects/${p.slug}`, images: [{ url: p.image, alt: p.real ? `${p.title} — studio project imagery` : `${p.title} — illustrative imagery` }] } };
 }
 
 export default async function ProjectDetail({ params }: { params: Promise<{ slug: string }> }) {
@@ -30,7 +30,7 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
     ...(p.status ? [{ label: "Status", value: p.status }] : [{ label: "Status", value: "As shared by the studio" }]),
     ...p.facts.filter((f) => f.label !== "Status"),
     ...(p.credit ? [{ label: "Credits", value: p.credit }] : []),
-    { label: "Imagery", value: "Illustrative — see Instagram post" },
+    { label: "Imagery", value: p.real ? "Studio-supplied project assets" : "Illustrative — see Instagram post" },
   ];
   return (
     <>
@@ -38,7 +38,7 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
         <div className="p-2.5 pt-[5.5rem] sm:p-3.5 sm:pt-24">
           <HeroFx className="relative overflow-hidden rounded-[26px] bg-[#101820] text-[#f5f1e8] sm:rounded-[32px]">
             <div className="relative flex min-h-[86svh] flex-col justify-end">
-              <Image data-hero-bg src={p.image} alt={`${p.title} — illustrative architectural imagery`} fill priority quality={85} sizes="100vw" className="object-cover" />
+              <Image data-hero-bg src={p.image} alt={p.real ? `${p.title} — studio project imagery` : `${p.title} — illustrative architectural imagery`} fill priority quality={85} sizes="100vw" className="object-cover" />
               <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/15 to-black/75" aria-hidden />
               <div className="relative z-[2] mx-auto w-full max-w-[100rem] px-5 pt-14 sm:px-8">
                 <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-3 text-xs tracking-[.18em] uppercase text-white/75">
@@ -51,7 +51,7 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
               <div className="relative z-[2] mx-auto w-full max-w-[100rem] px-5 pt-16 pb-14 sm:px-8 sm:pb-16">
                 <Reveal>
                   <p className="eyebrow flex flex-wrap items-center gap-3 text-[#f0dfc2]">{String(idx + 1).padStart(2, "0")} · {p.category}
-                    {p.location && <span className="flex items-center gap-1.5 normal-case tracking-normal"><MapPin size={13} />{p.location}</span>}{p.area && <span>· {p.area}</span>}{p.status && <span className="chip">{p.status}</span>}<span className="chip">Illustrative imagery</span></p>
+                    {p.location && <span className="flex items-center gap-1.5 normal-case tracking-normal"><MapPin size={13} />{p.location}</span>}{p.area && <span>· {p.area}</span>}{p.status && <span className="chip">{p.status}</span>}<span className="chip">{p.real ? "Studio imagery" : "Illustrative imagery"}</span></p>
                   <h1 className="font-mont mt-4 text-[clamp(2.8rem,9vw,8rem)] leading-[.94] font-extrabold tracking-[-.02em] uppercase">{p.title}</h1>
                   <p className="font-serif-i mt-5 max-w-2xl text-2xl text-white/92 sm:text-3xl">{p.summary}</p>
                 </Reveal>
@@ -66,8 +66,9 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
         <Reveal>
           <p className="eyebrow" style={{ color: "var(--bronze)" }}>The story</p>
           {p.story.map((para) => <p key={para.slice(0, 24)} className="mt-5 text-lg leading-relaxed" style={{ color: "var(--muted)" }}>{para}</p>)}
-          <div className="mt-12"><GalleryLightbox images={p.gallery} title={p.title} /></div>
-          <p className="mt-12 text-xs" style={{ color: "var(--faint)" }}>Imagery is illustrative of the studio&apos;s design language, not photography of {p.title}. See the studio&apos;s own post for the real project.</p>
+          <div className="mt-12"><GalleryLightbox images={p.gallery} title={p.title} real={p.real} /></div>
+          {p.video && <div className="mt-14"><p className="eyebrow mb-6" style={{ color: "var(--bronze)" }}>Project film</p><LocalVideo src={p.video.src} poster={p.video.poster} title={p.video.title} /></div>}
+          {p.real ? <p className="mt-12 text-xs" style={{ color: "var(--faint)" }}>Imagery and film supplied by the studio for {p.title}.</p> : <p className="mt-12 text-xs" style={{ color: "var(--faint)" }}>Imagery is illustrative of the studio&apos;s design language, not photography of {p.title}. See the studio&apos;s own post for the real project.</p>}
         </Reveal>
         <Reveal delay={0.12}>
           <aside className="liquid sticky top-28 rounded-[1.8rem] p-7">
@@ -95,9 +96,9 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
               <h2 className="font-mont mt-4 max-w-3xl text-4xl leading-tight font-bold sm:text-6xl">The Vanitha cover, and the clients <span className="font-serif-i font-medium text-[#e2c298]">in their own words.</span></h2>
             </Reveal>
             <div className="mt-12 grid gap-10 md:grid-cols-3">
-              <Reveal><ReelEmbed reel="DIP8gFYy8qH" title="GOPURA — Vanitha Veedu cover" poster={imagery.glassHouse} /></Reveal>
-              <Reveal delay={0.08}><ReelEmbed reel="DBlgKZ0yrTn" title="GP & Gopika Anil — video testimony" poster={imagery.courtyard} /></Reveal>
-              <Reveal delay={0.16}><ReelEmbed reel="DCJwLRnydVX" title="GOPURA — short bites" poster={imagery.poolHome} /></Reveal>
+              <Reveal><ReelEmbed reel="DIP8gFYy8qH" title="GOPURA — Vanitha Veedu cover" poster={imagery.vanithaCover} /></Reveal>
+              <Reveal delay={0.08}><LocalVideo src={imagery.testimonialVideo} poster="/media/real-gopura.webp" title="GP & Gopika Anil — video testimony" /></Reveal>
+              <Reveal delay={0.16}><ReelEmbed reel="DCJwLRnydVX" title="GOPURA — short bites" poster={imagery.founderGopura} /></Reveal>
             </div>
           </div>
         </section>
@@ -111,7 +112,7 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
               <h2 className="font-mont mt-4 text-4xl leading-tight font-bold sm:text-6xl">Appreciated by Kerala Agriculture Minister <span className="font-serif-i font-medium text-[#e2c298]">Shri T. Siddique.</span></h2>
               <p className="mt-5 max-w-xl leading-relaxed text-white/80">Recognition for our design and interior work at N Kreatives, Wayanad — carried with gratitude.</p>
             </Reveal>
-            <Reveal delay={0.1}><ReelEmbed reel="DgFtdQ0BjYC" title="Minister appreciation — N Kreatives" poster={imagery.poolHome} /></Reveal>
+            <Reveal delay={0.1}><ReelEmbed reel="DgFtdQ0BjYC" title="Minister appreciation — N Kreatives" poster="/media/real-nkreatives.webp" /></Reveal>
           </div>
         </section>
         </>)}

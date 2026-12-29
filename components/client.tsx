@@ -320,7 +320,7 @@ export function TiltCard({ project, tall = false, fill = false }: { project: Pro
         const el = ref.current; if (!el) return;
         el.style.transform = ""; const img = el.querySelector("img"); if (img) img.style.transform = "";
       }}>
-      <Image src={project.image} alt={`${project.title} — illustrative architectural imagery`} fill
+      <Image src={project.image} alt={project.real ? `${project.title} — studio project imagery` : `${project.title} — illustrative architectural imagery`} fill
         sizes="(max-width:768px) 92vw, (max-width:1200px) 46vw, 38vw" quality={85}
         className="object-cover transition-transform duration-700 ease-out" />
       <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent" />
@@ -582,7 +582,7 @@ export function ProjectsExplorer() {
         </motion.div>
       )}
       <p className="mt-8 text-xs" style={{ color: "var(--faint)" }}>
-        Project imagery is illustrative atmosphere, not photography of each project — see each project on the studio&apos;s Instagram for the real work. Status is shown only where the studio record states it.
+        Projects flagged with studio imagery use A CONCEPT&apos;s own supplied assets; remaining imagery is illustrative atmosphere, labelled as such. Status is shown only where the studio record states it.
       </p>
     </div>
   );
@@ -605,11 +605,11 @@ export function MobileCTA() {
 export function InstagramStrip() {
   return (
     <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-      {projects.slice(0, 4).map((p, i) => (
+      {projects.filter((p) => p.real).slice(0, 4).map((p, i) => (
         <Reveal key={p.slug} delay={i * .08}>
           <a href={p.instagram} target="_blank" rel="noreferrer" data-cursor="Instagram"
             className="group relative block aspect-square overflow-hidden rounded-3xl" aria-label={`${p.title} on Instagram`}>
-            <Image src={p.image} alt={`${p.title} — illustrative imagery`} fill sizes="(max-width:640px) 46vw, 24vw" quality={80}
+            <Image src={p.image} alt={p.real ? `${p.title} — studio project imagery` : `${p.title} — illustrative imagery`} fill sizes="(max-width:640px) 46vw, 24vw" quality={80}
               className="object-cover transition duration-700 group-hover:scale-110" />
             <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
             <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-4 text-[#f3ede2]">
@@ -682,7 +682,7 @@ export function EditorialCard({ project, index }: { project: Project; index: num
   return (
     <Link href={`/projects/${project.slug}`} className="group block" data-cursor="View">
       <div className="relative aspect-[4/5] overflow-hidden rounded-[1.4rem] bg-[#111]">
-        <Image src={project.image} alt={`${project.title} — illustrative architectural imagery`} fill
+        <Image src={project.image} alt={project.real ? `${project.title} — studio project imagery` : `${project.title} — illustrative architectural imagery`} fill
           sizes="(max-width:768px) 92vw, (max-width:1200px) 46vw, 32vw" quality={82}
           className="editorial-img object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
@@ -731,7 +731,8 @@ export function ReelEmbed({ reel, title, poster }: { reel: string; title: string
 }
 
 /* ---------- Gallery with lightbox (APG modal: focus in, trap, restore) ---------- */
-export function GalleryLightbox({ images, title }: { images: string[]; title: string }) {
+export function GalleryLightbox({ images, title, real = false }: { images: string[]; title: string; real?: boolean }) {
+  const kind = real ? "studio project" : "illustrative";
   const [open, setOpen] = useState<number | null>(null);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -763,26 +764,61 @@ export function GalleryLightbox({ images, title }: { images: string[]; title: st
         {images.map((g, i) => (
           <button key={g + i} type="button"
             onClick={(e) => { triggerRef.current = e.currentTarget; setOpen(i); }}
-            aria-label={`Open illustrative image ${i + 1} of ${images.length} for ${title}`}
+            aria-label={`Open ${kind} image ${i + 1} of ${images.length} for ${title}`}
             className={`group relative overflow-hidden rounded-[1.6rem] ${i === 0 ? "aspect-[4/5] sm:translate-y-6" : "aspect-[4/5]"}`}>
-            <Image src={g} alt={`${title} — illustrative architectural imagery ${i + 1}`} fill sizes="(max-width:640px) 92vw, 30vw" quality={82} className="editorial-img object-cover" />
+            <Image src={g} alt={`${title} — ${kind} imagery ${i + 1}`} fill sizes="(max-width:640px) 92vw, 30vw" quality={82} className="editorial-img object-cover" />
             <span className="chip absolute bottom-4 left-4 opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100">View</span>
           </button>
         ))}
       </div>
       {open !== null && (
         <div className="fixed inset-0 z-[90] flex items-center justify-center bg-black/92 p-4 backdrop-blur-sm" onClick={close}>
-          <div ref={dialogRef} role="dialog" aria-modal="true" aria-label={`${title} illustrative image gallery`}
+          <div ref={dialogRef} role="dialog" aria-modal="true" aria-label={`${title} ${kind} image gallery`}
             aria-describedby="gallery-caption"
             className="relative aspect-[4/3] w-full max-w-5xl overflow-hidden rounded-[1.6rem]" onClick={(e) => e.stopPropagation()}>
-            <Image src={images[open]} alt={`${title} — illustrative architectural imagery, image ${open + 1} of ${images.length}`} fill sizes="100vw" quality={88} className="object-cover" />
+            <Image src={images[open]} alt={`${title} — ${kind} imagery, image ${open + 1} of ${images.length}`} fill sizes="100vw" quality={88} className="object-cover" />
             <button type="button" data-gallery-close onClick={close} aria-label="Close gallery" className="liquid absolute top-4 right-4 flex h-11 w-11 items-center justify-center rounded-full text-white"><X size={18} /></button>
             <button type="button" onClick={() => setOpen((open - 1 + images.length) % images.length)} aria-label="Previous image" className="liquid absolute top-1/2 left-4 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full text-white"><ChevronLeft size={18} /></button>
             <button type="button" onClick={() => setOpen((open + 1) % images.length)} aria-label="Next image" className="liquid absolute top-1/2 right-4 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full text-white"><ChevronRight size={18} /></button>
-            <span id="gallery-caption" aria-live="polite" className="chip absolute bottom-4 left-1/2 -translate-x-1/2">{open + 1} / {images.length} · Illustrative imagery</span>
+            <span id="gallery-caption" aria-live="polite" className="chip absolute bottom-4 left-1/2 -translate-x-1/2">{open + 1} / {images.length} · {real ? "Studio imagery" : "Illustrative imagery"}</span>
           </div>
         </div>
       )}
     </>
   );
+}
+
+/* ---------- v11 local studio film: click-to-play, poster first ---------- */
+export function LocalVideo({ src, poster, title, wide = false }: { src: string; poster: string; title: string; wide?: boolean }) {
+  const [play, setPlay] = useState(false);
+  return (
+    <div className={`relative mx-auto overflow-hidden rounded-[1.6rem] bg-black ${wide ? "aspect-video w-full max-w-3xl" : "aspect-[9/16] w-[min(340px,86vw)] shrink-0"}`} style={{ boxShadow: "var(--shadow)" }}>
+      {play ? (
+        <video src={src} poster={poster} controls autoPlay playsInline preload="metadata" aria-label={title} className="absolute inset-0 h-full w-full object-cover" />
+      ) : (
+        <button type="button" onClick={() => setPlay(true)} className="group absolute inset-0 text-left" aria-label={`Play film: ${title}`}>
+          <Image src={poster} alt="" fill sizes={wide ? "760px" : "340px"} className="object-cover opacity-85 transition duration-700 group-hover:scale-105" />
+          <span className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" aria-hidden />
+          <span className="absolute top-1/2 left-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/50 bg-white/15 text-white backdrop-blur-md transition group-hover:scale-110" aria-hidden>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+          </span>
+          <span className="absolute right-4 bottom-4 left-4 text-sm font-semibold text-white">{title}
+            <span className="mt-1 block text-[.65rem] font-medium tracking-[.22em] uppercase opacity-75">Studio film · tap to play</span>
+          </span>
+        </button>
+      )}
+    </div>
+  );
+}
+
+/* ---------- v11 ambient muted loop, pauses offscreen / reduced-motion ---------- */
+export function AmbientVideo({ src, poster, className = "" }: { src: string; poster: string; className?: string }) {
+  const vid = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    const v = vid.current; if (!v) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }, { threshold: 0.1 });
+    io.observe(v); return () => io.disconnect();
+  }, []);
+  return <video ref={vid} src={src} poster={poster} muted loop playsInline preload="metadata" aria-hidden className={className} />;
 }

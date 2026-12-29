@@ -20,7 +20,7 @@ export default function ContactPage() {
     <>
       <PageHero eyebrow="Begin a conversation" title="Let's begin" accent="with A Concept!"
         text="A plot in Wayanad, a family home anywhere in Kerala, an interior that needs warmth, a garden that needs a soul — tell us the dream. The studio reads every enquiry personally."
-        image={imagery.palmHome} alt="Green garden — illustrative imagery" />
+        image={imagery.resort} alt="Resort Wayanad hospitality project by A CONCEPT" />
       <ShadeDivider tone="cream" />
       <section data-shade="2" className="shade-section"><div className="mx-auto max-w-7xl px-5 py-16 pb-24 sm:px-8">
         <div className="mb-12 flex flex-wrap items-end justify-between gap-4">

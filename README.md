@@ -12,7 +12,7 @@ enquiry backend with a protected studio inbox.
 ## v10 — AAKRITI + FORMA reference adaptation
 
 - Hero: right-side stacked glass cards with honest facts only (Vanitha Veedu cover /
-  16 featured projects / Wayanad, Kerala). No borrowed stats, years, ratings or places.
+  22 featured projects / Wayanad, Kerala). No borrowed stats, years, ratings or places.
 - FORMA condensed editorial section titles (Oswald added as 4th family), thin-rule
   labels, numbered selected work (01–04, location, View Project), "LET'S BUILD
   SOMETHING TIMELESS." finale with Start a Project outline button.
@@ -38,9 +38,9 @@ enquiry backend with a protected studio inbox.
 - **All GSAP pinning removed** — no duplicated hero, endless loop or black void; the
   project filmstrip is a native horizontal snap-scroll/drag row with progress. Header
   gradient scrim; Lenis smooth scroll retained.
-- **Grounded copy only**: honest stats (3 disciplines, 16 featured projects, 1 Vanitha
+- **Grounded copy only**: honest stats (3 disciplines, 22 featured projects, 1 Vanitha
   cover, 1 Volume Zero feature), manifesto, disciplines, 5-step process, philosophy
-  cards, mission verbatim, real proof/testimony/minister sections, 16 real projects.
+  cards, mission verbatim, real proof/testimony/minister sections, 22 real projects.
 - Imagery stays text-only in git: base64 in `assets-src/`, decoded to `public/media/`
   by `scripts/prepare-assets.mjs` on prebuild/predev.
 
@@ -176,7 +176,7 @@ npm run build && npm start   # production
 More cinematic scenes (glass hero film, featured zoom-to-full-bleed, horizontal filmstrip, fog scene, hover-swap services, full-bleed CTA) with engineered smoothness: native-feeling Lenis (lerp .09, syncTouch off), short pins, scrub .6, transform/opacity-only scroll effects, CSS marquee, video pause offscreen + preload metadata, reduced backdrop-blur/grain/shine repaints, FORMA editorial selected-work grid, EcoDream glass chips.
 
 ## v5 — attached design + real proof (2026-12-27)
-Cream editorial composition from Anand's attached redesign (Montserrat + Cormorant Garamond + Manrope, day/night layered hero with giant A CONCEPT sandwiched between background and sky-removed foreground), elevated with Lenis + GSAP cinematic scroll. Proof placed early: GOPURA Vanitha Veedu cover, Govind Padmasoorya & Gopika Anil video testimony (official Instagram embed, click-to-load facade), Kerala Agriculture Minister Shri T. Siddique appreciation at N Kreatives, Volume Zero feature. Project index expanded to 16 real projects, each linking its Instagram post. Imagery extracted from the attached design, enhanced (Lanczos upscale where small, sharpen/colour polish) and stored as base64 text in `assets-src/`; `scripts/prepare-assets.mjs` (prebuild/predev) decodes to `public/media/` (gitignored). Instagram embeds load only on click for performance.
+Cream editorial composition from Anand's attached redesign (Montserrat + Cormorant Garamond + Manrope, day/night layered hero with giant A CONCEPT sandwiched between background and sky-removed foreground), elevated with Lenis + GSAP cinematic scroll. Proof placed early: GOPURA Vanitha Veedu cover, Govind Padmasoorya & Gopika Anil video testimony (official Instagram embed, click-to-load facade), Kerala Agriculture Minister Shri T. Siddique appreciation at N Kreatives, Volume Zero feature. Project index expanded to 22 real projects, each linking its Instagram post. Imagery extracted from the attached design, enhanced (Lanczos upscale where small, sharpen/colour polish) and stored as base64 text in `assets-src/`; `scripts/prepare-assets.mjs` (prebuild/predev) decodes to `public/media/` (gitignored). Instagram embeds load only on click for performance.
 
 
 ## v7 — Alternating section shades (blended, no dividing lines)
@@ -201,7 +201,7 @@ Anand's logo-reveal video plays once per session as a full-screen intro (skip vi
 Point-by-point disposition of the forensic audit (F-01…F-14), creative
 restructuring (Concept C Editorial Luxury) and technical blueprint, within
 Anand's settled directives (target pill-nav hero, alternating blended shades,
-cinematic smooth effects, intro film, proof early, 16 real projects).
+cinematic smooth effects, intro film, proof early, 22 real projects).
 
 - F-01 status/provenance: `status` vocabulary in `lib/data.ts` (Completed =
   GOPURA only, Proposed = Dharan, Interior works = Shamnad; absence = not
@@ -238,3 +238,8 @@ Optional setup stays optional: deploy as usual from Git/Vercel.
 `ADMIN_TOKEN` unlocks the /admin inbox; `DATABASE_URL` makes enquiries
 durable. Without them the site works fully and the form hands off to WhatsApp
 honestly instead of claiming receipt.
+
+
+## v11 — real studio assets
+
+Studio-supplied original assets integrated majorly: GOPURA (Vanitha cover, founder photo, local testimonial film), Sebastian, Olivet (transparent-house hero foreground), Meadow→Dawn Meadow, N Kreatives, Vinu & Nisha, Sojet, plus new FarmHouse, Paryappanal House, Prabhu Residence, Tejas Residence, Resort Wayanad (incl. Hospitality Project imagery, same project) and Unique Inn — 22 projects total. Concept studies (Mr. Phillip / Ms. Sheela / Concept 1–2) on /studio. Projects without supplied assets remain labelled illustrative. New base64 assets ~7.7 MB in assets-src/real-*; push in subsets.

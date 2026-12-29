@@ -1,8 +1,9 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, ArrowUpRight, Award, Play, Quote, Building2, Armchair, Trees, Hammer, Phone, Mail } from "lucide-react";
-import { Reveal, Magnetic, EnquiryForm, InstagramStrip, KineticText, ReelEmbed, Instagram } from "@/components/client";
+import { Reveal, Magnetic, EnquiryForm, InstagramStrip, KineticText, ReelEmbed, Instagram, LocalVideo, AmbientVideo } from "@/components/client";
 import { HomeHero, HeroBand } from "@/components/hero";
+import { SplitSeam, GlassNature } from "@/components/scenes";
 import { VelocityMarquee, ScrubWords, HorizontalProjects, ShadeDivider } from "@/components/motion";
 import { studio, projects, services, processSteps, imagery, proof, mission } from "@/lib/data";
 
@@ -11,7 +12,7 @@ const bySlug = (slug: string) => projects.find((p) => p.slug === slug)!;
 export default function Home() {
   const gopura = bySlug("gopura");
   const threshold = bySlug("sebastian-residence");
-  const selected = ["moon-residence", "olivet-villa", "lvl-7-residence", "holiday-home-kenichira"].map(bySlug);
+  const selected = ["olivet-villa", "sebastian-residence", "resort-wayanad", "unique-inn"].map(bySlug);
   const serviceIcons = [Building2, Armchair, Trees, Hammer];
   return (
     <>
@@ -29,9 +30,9 @@ export default function Home() {
           <Reveal>
             <Link href={`/projects/${threshold.slug}`} className="group relative block overflow-hidden rounded-[2rem]" style={{ boxShadow: "var(--shadow)" }} aria-label={`Explore ${threshold.title}`}>
               <div className="relative aspect-[16/10] overflow-hidden">
-                <Image src={threshold.image} alt={`${threshold.title} — illustrative architectural imagery`} fill sizes="(max-width:1024px) 100vw, 760px" quality={85} className="editorial-img object-cover" />
+                <Image src={threshold.image} alt={`${threshold.title} — studio project imagery`} fill sizes="(max-width:1024px) 100vw, 760px" quality={85} className="editorial-img object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" aria-hidden />
-                <span className="chip absolute bottom-5 left-5">Illustrative imagery</span>
+                <span className="chip absolute bottom-5 left-5">Studio imagery · Sebastian Residence</span>
               </div>
             </Link>
           </Reveal>
@@ -62,7 +63,9 @@ export default function Home() {
           {proof.map((pr, i) => (
             <Reveal key={pr.title} delay={i * 0.08}>
               <article className="neu group flex h-full flex-col rounded-[1.8rem] p-6">
-                <Award size={26} style={{ color: "var(--bronze)" }} />
+                {i === 0 ? <div className="relative mb-5 aspect-[3/4] overflow-hidden rounded-2xl"><Image src={imagery.vanithaCover} alt="Vanitha Veedu magazine cover featuring GOPURA" fill sizes="300px" className="object-cover" /></div>
+                : i === 1 ? <div className="relative mb-5 aspect-[3/4] overflow-hidden rounded-2xl"><Image src={imagery.founderGopura} alt="Founder Ar. Amal Benny with Govind Padmasoorya and Gopika Anil at GOPURA" fill sizes="300px" className="object-cover" /></div>
+                : <Award size={26} style={{ color: "var(--bronze)" }} />}
                 <h3 className="font-mont mt-4 text-xl font-bold">{pr.title}</h3>
                 <p className="mt-1 text-[.68rem] font-semibold tracking-[.2em] uppercase" style={{ color: "var(--bronze2)" }}>{pr.project}</p>
                 <p className="mt-3 flex-1 text-sm leading-relaxed" style={{ color: "var(--muted)" }}>{pr.text}</p>
@@ -88,7 +91,7 @@ export default function Home() {
               <Link href="/projects/gopura" className="btn-liquid">Open GOPURA <ArrowRight size={15} /></Link>
             </div>
           </Reveal>
-          <Reveal delay={0.12}><ReelEmbed reel="DBlgKZ0yrTn" title="GP & Gopika Anil — video testimony" poster={imagery.glassHouse} /></Reveal>
+          <Reveal delay={0.12}><div className="flex flex-col items-center gap-5"><LocalVideo wide src={imagery.testimonialVideo} poster="/media/real-gopura.webp" title="GP & Gopika Anil — video testimony" /><ReelEmbed reel="DBlgKZ0yrTn" title="GP & Gopika Anil — testimony on Instagram" poster={imagery.founderGopura} /></div></Reveal>
         </div>
       </div></section>
 
@@ -109,7 +112,7 @@ export default function Home() {
           </div>
         </div>
         <div className="halftone shade-img-mask relative mt-16 h-[34vh] min-h-[240px]">
-          <Image src={imagery.modernHome} alt="" fill sizes="100vw" className="object-cover" />
+          <AmbientVideo src="/media/real-olivet-film.mp4" poster="/media/real-olivet-2.webp" className="absolute inset-0 h-full w-full object-cover" />
           <span className="absolute bottom-5 left-5 z-10 text-[.65rem] font-semibold tracking-[.3em] uppercase text-white/85 sm:left-8">Rooted in Wayanad — proven beyond it</span>
         </div>
       </section>
@@ -118,6 +121,8 @@ export default function Home() {
       <HeroBand shade="1" />
       <VelocityMarquee shade="2" />
 
+      <ShadeDivider tone="dark" />
+      <SplitSeam />
       <ShadeDivider tone="cream" />
       {/* ===== 01 SELECTED WORKS — One line. One home. ===== */}
       <section data-shade="3" className="shade-section"><div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-24">
@@ -137,7 +142,7 @@ export default function Home() {
             <Reveal key={pr.slug} delay={i * 0.07}>
               <Link href={`/projects/${pr.slug}`} className="group block" aria-label={`View ${pr.title}`}>
                 <div className="relative aspect-[4/3] overflow-hidden rounded-[1.4rem]" style={{ boxShadow: "var(--shadow)" }}>
-                  <Image src={pr.slug === "lvl-7-residence" ? imagery.poolHome : pr.image} alt={`${pr.title} — illustrative architectural imagery`} fill sizes="(max-width:768px) 100vw, 340px" className="editorial-img object-cover" />
+                  <Image src={pr.image} alt={pr.real ? `${pr.title} — studio project imagery` : `${pr.title} — illustrative architectural imagery`} fill sizes="(max-width:768px) 100vw, 340px" className="editorial-img object-cover" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" aria-hidden />
                   {pr.status && <span className="chip absolute top-3 left-3">{pr.status}</span>}
                 </div>
@@ -170,8 +175,8 @@ export default function Home() {
               <Link href="/projects/gopura" className="btn-liquid btn-bronze mt-8 self-start">Open the project <ArrowRight size={16} /></Link>
             </div>
             <div className="relative min-h-[420px] overflow-hidden bg-black lg:min-h-[640px]">
-              <Image src={gopura.image} alt="GOPURA — illustrative interior imagery, not photography of the Sobha Marina One apartment" fill sizes="(max-width:1024px) 100vw, 760px" className="editorial-img object-cover" />
-              <span className="chip absolute top-5 right-5">Completed · Illustrative imagery</span>
+              <Image src={gopura.image} alt="GOPURA — studio imagery of the Sobha Marina One apartment interior" fill sizes="(max-width:1024px) 100vw, 760px" className="editorial-img object-cover" />
+              <span className="chip absolute top-5 right-5">Completed · Studio imagery</span>
               <span className="absolute bottom-5 left-5 flex h-12 w-12 items-center justify-center rounded-full bg-[#39c95a] text-white" aria-hidden><ArrowRight size={18} className="rotate-90" /></span>
             </div>
           </article>
@@ -207,7 +212,7 @@ export default function Home() {
           <Reveal delay={0.12}>
             <div className="relative overflow-hidden rounded-[2rem]" style={{ boxShadow: "var(--shadow)" }}>
               <div className="relative aspect-[4/5] max-h-[720px] w-full">
-                <Image src={imagery.wayanadMist} alt="Illustrative mist over green hills, evoking Wayanad at dawn" fill sizes="(max-width:1024px) 100vw, 640px" className="object-cover" />
+                <Image src={imagery.farmhouse} alt="FarmHouse by A CONCEPT — aerial view over green Wayanad terrain" fill sizes="(max-width:1024px) 100vw, 640px" className="object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" aria-hidden />
                 <span data-scrub-x="-6" className="font-giant mega absolute bottom-16 left-5 text-[clamp(3rem,9vw,6.5rem)] text-white/92">WAYANAD</span>
                 <p className="absolute bottom-6 left-5 text-sm text-white/85">{studio.founder} · Founder, A CONCEPT Architecture Studio</p>
@@ -217,6 +222,8 @@ export default function Home() {
         </div>
       </section>
 
+      <ShadeDivider tone="dark" />
+      <GlassNature />
       <ShadeDivider tone="cream" />
       {/* ===== 03 SERVICES ===== */}
       <section data-shade="2" className="shade-section"><div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
@@ -271,9 +278,9 @@ export default function Home() {
         </Reveal>
         <div className="mt-12 grid gap-6 md:grid-cols-3">
           {[
-            { k: "Stories", t: "Concept to Cover — the GOPURA journey", d: "How a cozy, colorful Kochi apartment travelled from first sketch to the cover of Vanitha Veedu.", href: "/projects/gopura", img: imagery.glassHouse },
-            { k: "Site Diary", t: "Homes rising in the green", d: "Live updates from our Wayanad sites — Dharan at Kenichira, LVL 7's courtyard, Dawn Meadow.", href: "/projects/dharan-villa", img: imagery.modernHome },
-            { k: "Material Notes", t: "Choices that shape character", d: "Laterite, timber, tile — notes from our material-selection table and the homes they shaped.", href: "/studio", img: imagery.palmHome },
+            { k: "Stories", t: "Concept to Cover — the GOPURA journey", d: "How a cozy, colorful Kochi apartment travelled from first sketch to the cover of Vanitha Veedu.", href: "/projects/gopura", img: imagery.vanithaCover },
+            { k: "Site Diary", t: "Homes rising in the green", d: "Live updates from our sites — FarmHouse, Resort Wayanad, Unique Inn and homes rising in the green.", href: "/projects/farmhouse", img: imagery.farmhouse },
+            { k: "Material Notes", t: "Choices that shape character", d: "Laterite, timber, tile — notes from our material-selection table and the homes they shaped.", href: "/studio", img: imagery.conceptPhillip },
           ].map((c, i) => (
             <Reveal key={c.t} delay={i * 0.08}>
               <Link href={c.href} className="group block overflow-hidden rounded-[1.8rem]" style={{ background: "var(--surface)", border: "1px solid var(--line)" }}>
