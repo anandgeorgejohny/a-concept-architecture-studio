@@ -27,7 +27,7 @@ export default function ContactPage() {
           <h2 className="font-mont text-5xl font-extrabold tracking-tight uppercase sm:text-7xl">Get in <span className="font-serif-i font-medium normal-case" style={{ color: "var(--bronze2)" }}>touch</span></h2>
           <p className="text-xs font-semibold tracking-[.26em] uppercase" style={{ color: "var(--faint)" }}>{studio.phoneDisplay} · {studio.email}</p>
         </div>
-        <div className="grid gap-10 lg:grid-cols-[1fr_1.25fr]">
+        <div className="grid gap-10 [&>*]:min-w-0 lg:grid-cols-[1fr_1.25fr]">
         <Reveal>
           <div className="space-y-4">
             {channels.map(({ icon: Icon, label, value, href }) => (
@@ -38,7 +38,7 @@ export default function ContactPage() {
                 </span>
                 <span>
                   <span className="block text-[.65rem] tracking-[.26em] uppercase" style={{ color: "var(--faint)" }}>{label}</span>
-                  <span className="font-display mt-0.5 block text-lg tracking-wide">{value}</span>
+                  <span className="font-display mt-0.5 block text-lg tracking-wide break-all">{value}</span>
                 </span>
               </a>
             ))}

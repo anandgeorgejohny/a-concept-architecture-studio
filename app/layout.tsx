@@ -109,7 +109,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 </div>
               </div>
               <div aria-hidden className="pointer-events-none overflow-hidden text-center select-none">
-                <span data-footer-mega className="font-giant footer-mega-grad block translate-y-[.16em] text-[clamp(3.8rem,15.5vw,15rem)] leading-[.82] whitespace-nowrap"><span style={{ marginRight: ".18em" }}>A</span>CONCEPT</span>
+                <span data-footer-mega className="logo-word footer-mega-grad block translate-y-[.16em] text-[clamp(2.6rem,10.2vw,10.5rem)] leading-[.9] whitespace-nowrap" style={{ paddingLeft: ".22em" }}><span className="logo-a">A</span>CONCEPT</span>
               </div>
               <div className="relative flex flex-col items-start justify-between gap-3 border-t border-white/15 py-6 pb-28 text-xs text-white/55 sm:flex-row sm:items-center lg:pb-8">
                 <p>© {new Date().getFullYear()} A CONCEPT Architecture Studio · Founded by {studio.founder}</p>

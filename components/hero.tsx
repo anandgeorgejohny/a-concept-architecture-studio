@@ -8,8 +8,8 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Magnetic, Counter } from "@/components/client";
 import { studio, stats, imagery } from "@/lib/data";
 
-/* v6 hero — single 100svh stage, clean bg, solid soft-white masked title,
-   no chips, Step Inside left, non-pinned scrub. */
+/* Restored target hero — original laterite house, bg/title/fg depth sandwich,
+   dark=night light=day, no chips, Step Inside bottom-right, non-pinned scrub. */
 export function HomeHero() {
   const root = useRef<HTMLElement>(null);
   useEffect(() => {
@@ -46,21 +46,24 @@ export function HomeHero() {
     <section ref={root} data-shade="1" className="shade-section shade-first relative overflow-hidden" aria-label="A CONCEPT Architecture Studio">
       <div className="relative h-[100svh] p-2.5 sm:p-3.5">
         <div data-hero-frame className="relative h-full overflow-hidden rounded-[26px] bg-[#101820] sm:rounded-[32px]">
-          {/* Single clean background layer — no broken cutout (v6 annotation) */}
+          {/* Restored original hero house (Anand target): bg z0, title z2,
+              fg cutout z3 — bg+fg share identical geometry inside one stage
+              so parallax/scrub can never misalign them. Dark=night, light=day. */}
           <div data-hero-bg className="absolute inset-0 will-change-transform">
-            <Image src={imagery.heroDay} alt="Studio design render — diagonal timber-gable Kerala home in daylight" fill priority quality={85} sizes="100vw" className="hero-layer layer-day object-cover object-[62%_center] sm:object-center" />
-            <Image src={imagery.heroNight} alt="" aria-hidden fill quality={82} sizes="100vw" className="hero-layer layer-night object-cover object-[62%_center] sm:object-center" />
+            <Image src={imagery.heroDay} alt="Laterite Kerala home with tiled roof in daylight — design imagery" fill priority quality={85} sizes="100vw" className="hero-layer layer-day object-cover object-center" />
+            <Image src={imagery.heroNight} alt="" aria-hidden fill quality={85} sizes="100vw" className="hero-layer layer-night object-cover object-center" />
+            <div data-hero-title aria-hidden className="pointer-events-none absolute inset-x-0 top-[20%] z-[2] text-center select-none will-change-transform sm:top-[27.5%]">
+              <span className="hero-title-solid logo-word block leading-[.95] whitespace-nowrap uppercase"
+                style={{ fontSize: "clamp(2.1rem, 9.3vw, 10rem)", paddingLeft: ".22em" }}>
+                <span className="logo-a">A</span>CONCEPT
+              </span>
+            </div>
+            <Image src={imagery.heroFgDay} alt="" aria-hidden fill quality={85} sizes="100vw" className="hero-layer layer-day pointer-events-none z-[3] object-cover object-center" />
+            <Image src={imagery.heroFgNight} alt="" aria-hidden fill quality={85} sizes="100vw" className="hero-layer layer-night pointer-events-none z-[3] object-cover object-center" />
           </div>
-          <div className="absolute inset-0 z-[1] bg-gradient-to-b from-black/38 via-black/5 to-black/55" aria-hidden />
-          <div className="hidden bg-gradient-to-b from-black/30 via-transparent to-black/60" aria-hidden />
-          <div data-hero-title aria-hidden className="pointer-events-none absolute inset-x-0 top-[11%] z-[3] text-center select-none will-change-transform sm:top-[11.5%]">
-            <span className="hero-title-solid font-mont block leading-[.9] font-extrabold whitespace-nowrap uppercase"
-              style={{ fontSize: "clamp(1.85rem, 8.6vw, 9.25rem)", letterSpacing: ".02em" }}>
-              <span style={{ marginRight: ".18em" }}>A</span>CONCEPT
-            </span>
-          </div>
+          <div className="pointer-events-none absolute inset-0 z-[4] bg-gradient-to-b from-black/22 via-transparent to-black/55" aria-hidden />
           {/* AAKRITI-style stacked glass stat cards — honest facts only */}
-          <div data-hero-meta className="absolute top-[45%] right-4 z-[5] hidden w-44 flex-col gap-2.5 text-[#f5f1e8] min-[480px]:flex sm:right-8 sm:w-52" aria-label="Studio highlights">
+          <div data-hero-meta className="absolute top-[48%] right-4 z-[5] hidden w-44 flex-col gap-2.5 text-[#f5f1e8] min-[480px]:flex sm:right-8 sm:w-52" aria-label="Studio highlights">
             {[
               { big: "Vanitha Veedu", small: "Magazine cover — GOPURA, Kochi" },
               { big: "22", small: "Featured projects, Wayanad to Kochi" },
@@ -86,7 +89,7 @@ export function HomeHero() {
               <Magnetic><Link href="/projects" className="btn-liquid !bg-[#f5f1e8] !text-[#141210]">View Portfolio <ArrowRight size={16} /></Link></Magnetic>
               <Magnetic><a href={`${studio.whatsapp}?text=${encodeURIComponent("Hello A CONCEPT, I'd like to book a consultation.")}`} target="_blank" rel="noreferrer" className="btn-liquid text-white">Book a Consultation <ArrowUpRight size={16} /></a></Magnetic>
             </div>
-            <p className="mt-4 hidden text-[.68rem] tracking-[.18em] text-white/72 uppercase sm:block">Studio design render · Day / Night — toggle the theme</p>
+            <p className="mt-4 hidden text-[.68rem] tracking-[.18em] text-white/72 uppercase sm:block">Design imagery · Day / Night — toggle the theme</p>
           </div>
           {/* Fog shade rising into the next section */}
           <div data-hero-shade aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 z-[4] h-[38%] opacity-55"

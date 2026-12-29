@@ -18,8 +18,10 @@ const img = (id: string, w = 1400) =>
   `https://images.unsplash.com/photo-${id}?w=${w}&q=85&auto=format&fit=crop`;
 
 export const imagery = {
-  heroDay: "/media/house-a-day.webp",
-  heroNight: "/media/house-a-night.webp",
+  heroDay: "/media/hero-day.webp",
+  heroNight: "/media/hero-night.webp",
+  houseADay: "/media/house-a-day.webp",
+  houseANight: "/media/house-a-night.webp",
   houseAFg: "/media/house-a-fg.webp",
   houseBDay: "/media/house-b-day.webp",
   houseBNight: "/media/house-b-night.webp",
@@ -38,12 +40,12 @@ export const imagery = {
     "https://videos.pexels.com/video-files/7578541/7578541-hd_1920_1080_30fps.mp4",
   heroVideoMobile:
     "https://videos.pexels.com/video-files/7578541/7578541-sd_960_540_30fps.mp4",
-  forest: img("1441974231531-c6227db76b6e"),
-  garden: img("1416879595882-3373a0480b5b"),
-  architecture: img("1600585154340-be6161a56a0c"),
-  interior: img("1600607687939-ce8a6c25118c"),
-  landscape: img("1466692476868-aef1dfb1e735"),
-  studioDesk: img("1524758631624-e2822e304c36"),
+  forest: "/media/wayanad-mist.webp",
+  garden: "/media/courtyard.webp",
+  architecture: "/media/modern-home.webp",
+  interior: "/media/glass-house.webp",
+  landscape: "/media/palm-home.webp",
+  studioDesk: "/media/real-nkreatives.webp",
   /* Studio-supplied real assets (v11) */
   realHeroFg: "/media/real-hero-fg.webp",
   vanithaCover: "/media/real-vanitha.webp",
@@ -106,7 +108,7 @@ export const projects: Project[] = [
     ],
     instagram: "https://www.instagram.com/p/DVVAOAjE40R/",
     image: imagery.modernHome,
-    gallery: [img("1613977257363-707ba9348227"), img("1600607687920-4e2a09cf159d"), img("1512917774080-9991f1c4c750")],
+    gallery: ["/media/hero-night.webp", "/media/glass-house.webp", "/media/pool-home.webp"],
     featured: true,
   },
   {
@@ -148,7 +150,7 @@ export const projects: Project[] = [
     ],
     instagram: "https://www.instagram.com/p/DfpCblUE8Ie/",
     image: imagery.palmHome,
-    gallery: [img("1470770841072-f978cf4d019e"), img("1441974231531-c6227db76b6e"), img("1586023492125-27b2c045efd7")],
+    gallery: ["/media/wayanad-mist.webp", "/media/palm-home.webp", "/media/courtyard.webp"],
   },
   {
     slug: "olivet-villa",
@@ -189,7 +191,7 @@ export const projects: Project[] = [
     ],
     instagram: "https://www.instagram.com/reel/DgNgxQUBeOz/",
     image: imagery.glassHouse,
-    gallery: [img("1600121848594-d8644e57abab"), img("1567016432779-094069958ea5"), img("1615873968403-89e068629265")],
+    gallery: ["/media/glass-house.webp", "/media/modern-home.webp", "/media/courtyard.webp"],
   },
   {
     slug: "n-kreatives",

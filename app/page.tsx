@@ -46,6 +46,13 @@ export default function Home() {
                 <Link href={`/projects/${threshold.slug}`} className="btn-liquid btn-bronze">Explore the project <ArrowRight size={15} /></Link>
                 <Link href="/projects" className="btn-liquid">All {projects.length} projects <ArrowRight size={15} /></Link>
               </div>
+              <Link href="#day-night" className="group relative mt-8 block overflow-hidden rounded-[1.4rem]" aria-label="Stone and Timber Residence design render — drag day to night">
+                <div className="relative aspect-[16/8] overflow-hidden">
+                  <Image src={imagery.houseBDay} alt="Stone & Timber Residence — studio design render in daylight" fill sizes="(max-width:1024px) 100vw, 480px" className="hero-layer layer-day editorial-img object-cover" />
+                  <Image src={imagery.houseBNight} alt="" aria-hidden fill sizes="(max-width:1024px) 100vw, 480px" className="hero-layer layer-night editorial-img object-cover" />
+                  <span className="chip absolute bottom-4 left-4">Design render · Day / Night — drag the seam</span>
+                </div>
+              </Link>
             </div>
           </Reveal>
         </div>
@@ -213,7 +220,9 @@ export default function Home() {
           <Reveal delay={0.12}>
             <div className="relative overflow-hidden rounded-[2rem]" style={{ boxShadow: "var(--shadow)" }}>
               <div className="relative aspect-[4/5] max-h-[720px] w-full">
-                <Image src={imagery.farmhouse} alt="FarmHouse by A CONCEPT — aerial view over green Wayanad terrain" fill sizes="(max-width:1024px) 100vw, 640px" className="object-cover" />
+                <Image src={imagery.houseADay} alt="Timber Gable Residence — studio design render in daylight" fill sizes="(max-width:1024px) 100vw, 640px" className="hero-layer layer-day object-cover" />
+                <Image src={imagery.houseANight} alt="" aria-hidden fill sizes="(max-width:1024px) 100vw, 640px" className="hero-layer layer-night object-cover" />
+                <span className="chip absolute top-5 left-5">Design render · Day / Night</span>
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" aria-hidden />
                 <span data-scrub-x="-6" className="font-giant mega absolute bottom-16 left-5 text-[clamp(3rem,9vw,6.5rem)] text-white/92">WAYANAD</span>
                 <p className="absolute bottom-6 left-5 text-sm text-white/85">{studio.founder} · Founder, A CONCEPT Architecture Studio</p>
@@ -234,9 +243,18 @@ export default function Home() {
           <p className="mt-4 text-sm" style={{ color: "var(--muted)" }}>Architecture, interior spatial design and landscape &amp; terrain — and renovation, the second life. Single accountability: from first sketch to final handover, one studio guides it all.</p>
         </Reveal>
         <div className="mt-12 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
-          {services.map((sv, i) => { const Icon = serviceIcons[i]; return (
+          {services.map((sv, i) => { const Icon = serviceIcons[i]; const simg = [
+            { day: imagery.houseBDay, night: imagery.houseBNight, alt: "Stone & Timber Residence design render" },
+            { day: imagery.houseADay, night: imagery.houseANight, alt: "Timber Gable Residence design render" },
+            { day: imagery.houseCDay, night: imagery.houseCNight, alt: "Brick & Tile Residence design render" },
+            { day: "/media/real-olivet-2.webp", night: "/media/real-olivet-2.webp", alt: "Olivet Villa studio imagery" },
+          ][i]; return (
             <Reveal key={sv.slug} delay={i * 0.07}>
-              <Link href={`/services#${sv.slug}`} aria-label={`Explore ${sv.title} service`} className="service-glass group flex min-h-[340px] flex-col rounded-[1.6rem] p-7">
+              <Link href={`/services#${sv.slug}`} aria-label={`Explore ${sv.title} service`} className="service-glass group flex min-h-[340px] flex-col overflow-hidden rounded-[1.6rem] p-7">
+                <div className="relative -mx-7 -mt-7 mb-7 aspect-[16/9] overflow-hidden">
+                  <Image src={simg.day} alt={`${simg.alt} in daylight`} fill sizes="(max-width:768px) 100vw, 340px" className="hero-layer layer-day editorial-img object-cover" />
+                  <Image src={simg.night} alt="" aria-hidden fill sizes="(max-width:768px) 100vw, 340px" className="hero-layer layer-night editorial-img object-cover" />
+                </div>
                 <div className="flex items-start justify-between">
                   <Icon size={30} strokeWidth={1.4} style={{ color: "var(--bronze2)" }} aria-hidden />
                   <span className="text-xs font-semibold tracking-[.24em]" style={{ color: "var(--faint)" }}>/ {sv.index}</span>
@@ -279,13 +297,13 @@ export default function Home() {
         </Reveal>
         <div className="mt-12 grid gap-6 md:grid-cols-3">
           {[
-            { k: "Stories", t: "Concept to Cover — the GOPURA journey", d: "How a cozy, colorful Kochi apartment travelled from first sketch to the cover of Vanitha Veedu.", href: "/projects/gopura", img: imagery.vanithaCover },
-            { k: "Site Diary", t: "Homes rising in the green", d: "Live updates from our sites — FarmHouse, Resort Wayanad, Unique Inn and homes rising in the green.", href: "/projects/farmhouse", img: imagery.farmhouse },
-            { k: "Material Notes", t: "Choices that shape character", d: "Laterite, timber, tile — notes from our material-selection table and the homes they shaped.", href: "/studio", img: imagery.conceptPhillip },
+            { k: "Stories", t: "Concept to Cover — the GOPURA journey", d: "How a cozy, colorful Kochi apartment travelled from first sketch to the cover of Vanitha Veedu.", href: "/projects/gopura", img: imagery.vanithaCover, imgNight: imagery.vanithaCover },
+            { k: "Site Diary", t: "Homes rising in the green", d: "Live updates from our sites — FarmHouse, Resort Wayanad, Unique Inn and homes rising in the green.", href: "/projects/farmhouse", img: imagery.farmhouse, imgNight: imagery.farmhouse },
+            { k: "Material Notes", t: "Choices that shape character", d: "Laterite, timber, tile — notes from our material-selection table and the homes they shaped.", href: "/studio", img: imagery.houseCDay, imgNight: imagery.houseCNight },
           ].map((c, i) => (
             <Reveal key={c.t} delay={i * 0.08}>
               <Link href={c.href} className="group block overflow-hidden rounded-[1.8rem]" style={{ background: "var(--surface)", border: "1px solid var(--line)" }}>
-                <div className="relative aspect-[16/10] overflow-hidden"><Image src={c.img} alt="" fill sizes="(max-width:768px) 100vw, 420px" className="editorial-img object-cover" /></div>
+                <div className="relative aspect-[16/10] overflow-hidden"><Image src={c.img} alt="" fill sizes="(max-width:768px) 100vw, 420px" className="hero-layer layer-day editorial-img object-cover" /><Image src={c.imgNight} alt="" aria-hidden fill sizes="(max-width:768px) 100vw, 420px" className="hero-layer layer-night editorial-img object-cover" /></div>
                 <div className="p-6"><p className="eyebrow" style={{ color: "var(--bronze)" }}>{c.k}</p><h3 className="font-mont mt-3 text-xl leading-snug font-bold">{c.t}</h3><p className="mt-2 text-sm leading-relaxed" style={{ color: "var(--muted)" }}>{c.d}</p><span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold" style={{ color: "var(--bronze2)" }}>Read the story <ArrowRight size={14} /></span></div>
               </Link>
             </Reveal>
@@ -298,7 +316,8 @@ export default function Home() {
       <ShadeDivider tone="dark" />
       {/* ===== CTA / ENQUIRY ===== */}
       <section data-shade="1" className="shade-scene relative overflow-hidden text-[#f3ede2]">
-        <Image src={imagery.heroNight} alt="" fill sizes="100vw" className="shade-img-mask object-cover opacity-45" />
+        <Image src={imagery.houseADay} alt="" aria-hidden fill sizes="100vw" className="hero-layer layer-day shade-img-mask object-cover opacity-45" />
+        <Image src={imagery.houseANight} alt="" aria-hidden fill sizes="100vw" className="hero-layer layer-night shade-img-mask object-cover opacity-45" />
         <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/45 to-black/85" aria-hidden />
         <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 py-24 sm:px-8 lg:grid-cols-2">
           <Reveal>

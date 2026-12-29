@@ -8,8 +8,13 @@ import { projects, studio } from "@/lib/data";
 import { Reveal } from "@/components/client";
 
 /* Split-seam masked giant word — real project slider (African Journey ref, translated) */
-const slides = ["farmhouse", "resort-wayanad", "sebastian-residence", "olivet-villa"]
-  .map((slug) => projects.find((p) => p.slug === slug)!);
+const farm = projects.find((p) => p.slug === "farmhouse")!;
+const slides = [
+  { id: farm.slug, title: farm.title, summary: farm.summary, href: `/projects/${farm.slug}`, day: farm.image, night: farm.image, chip: "Studio project" },
+  { id: "house-a", title: "Timber Gable Residence", summary: "a diagonal timber gable drawn against Wayanad green — studio design render, day to moonlight.", href: "#day-night", day: "/media/house-a-day.webp", night: "/media/house-a-night.webp", chip: "Design render" },
+  { id: "house-b", title: "Stone & Timber Residence", summary: "stone, terracotta tile and glass composed into the trees — studio design render, day to moonlight.", href: "#day-night", day: "/media/house-b-day.webp", night: "/media/house-b-night.webp", chip: "Design render" },
+  { id: "house-c", title: "Brick & Tile Residence", summary: "brick, tile and a deep veranda under the palms — studio design render, day to moonlight.", href: "#day-night", day: "/media/house-c-day.webp", night: "/media/house-c-night.webp", chip: "Design render" },
+];
 
 export function SplitSeam() {
   const [i, setI] = useState(0);
@@ -28,10 +33,11 @@ export function SplitSeam() {
     <section ref={ref} id="wayanad" data-shade="4" className="shade-scene relative overflow-hidden text-white" aria-label="Wayanad — featured real projects">
       <div className="relative min-h-[92svh]">
         <AnimatePresence mode="popLayout">
-          <motion.div key={p.slug} initial={{ opacity: 0, scale: 1.06 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }}
+          <motion.div key={p.id} initial={{ opacity: 0, scale: 1.06 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }}
             transition={{ duration: reduce ? 0 : 1.1, ease: [0.22, 1, 0.36, 1] }} className="absolute inset-0">
             <motion.div style={{ y }} className="absolute inset-[-8%_0]">
-              <Image src={p.image} alt={`${p.title} — studio project imagery`} fill sizes="100vw" className="object-cover" />
+              <Image src={p.day} alt={`${p.title} — ${p.chip.toLowerCase()} in daylight`} fill sizes="100vw" className="hero-layer layer-day object-cover" />
+              <Image src={p.night} alt="" aria-hidden fill sizes="100vw" className="hero-layer layer-night object-cover" />
             </motion.div>
           </motion.div>
         </AnimatePresence>
@@ -41,7 +47,7 @@ export function SplitSeam() {
         <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/35" />
         {/* split masked word */}
         <h2 aria-label="Wayanad" className="pointer-events-none absolute inset-0 select-none">
-          <span aria-hidden className="split-word split-left font-mont text-[clamp(3.2rem,13.5vw,13rem)]" style={{ backgroundImage: `url(${p.image})` }}>WAYANAD</span>
+          <span aria-hidden className="split-word split-left font-mont text-[clamp(3.2rem,13.5vw,13rem)]" style={{ ["--split-day" as string]: `url(${p.day})`, ["--split-night" as string]: `url(${p.night})` }}>WAYANAD</span>
           <span aria-hidden className="split-word split-right font-mont text-[clamp(3.2rem,13.5vw,13rem)]">WAYANAD</span>
         </h2>
         <div className="relative z-10 flex min-h-[92svh] flex-col justify-between px-5 py-24 sm:px-10">
@@ -54,14 +60,14 @@ export function SplitSeam() {
                 There is a moment in the life of every home when land, light and breeze agree.
                 That is where A CONCEPT begins — <span className="font-serif-i text-2xl text-[#e2c298]">{p.title}</span>, {p.summary}
               </p>
-              <Link href={`/projects/${p.slug}`} className="mt-6 inline-flex items-center gap-2 text-sm font-semibold tracking-[.22em] uppercase underline-offset-8 hover:underline">
+              <Link href={p.href} className="mt-6 inline-flex items-center gap-2 text-sm font-semibold tracking-[.22em] uppercase underline-offset-8 hover:underline">
                 Explore {p.title} <ArrowUpRight size={15} />
               </Link>
             </Reveal>
             <div className="flex items-center gap-5">
               <div className="flex flex-col items-center gap-2.5" role="tablist" aria-label="Featured projects">
                 {slides.map((s, k) => (
-                  <button key={s.slug} role="tab" aria-selected={k === i} aria-label={s.title} onClick={() => setI(k)}
+                  <button key={s.id} role="tab" aria-selected={k === i} aria-label={s.title} onClick={() => setI(k)}
                     className={`block rotate-45 border transition-all duration-500 ${k === i ? "h-2.5 w-2.5 bg-white" : "h-2 w-2 border-white/60 hover:bg-white/50"}`} />
                 ))}
               </div>
@@ -81,7 +87,8 @@ export function SplitSeam() {
 export function GlassNature() {
   return (
     <section id="nature" data-shade="2" className="shade-scene relative overflow-hidden text-white" aria-label="Landscape philosophy">
-      <Image src="/media/real-sojet-3.webp" alt="" aria-hidden fill sizes="100vw" className="object-cover" />
+      <Image src="/media/house-c-day.webp" alt="" aria-hidden fill sizes="100vw" className="hero-layer layer-day object-cover" />
+      <Image src="/media/house-c-night.webp" alt="" aria-hidden fill sizes="100vw" className="hero-layer layer-night object-cover" />
       <div aria-hidden className="absolute inset-0 bg-[#12240f]/45" />
       <div className="relative mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
         <Reveal>
@@ -92,7 +99,9 @@ export function GlassNature() {
             </p>
             <div className="mt-10 grid items-center gap-10 lg:grid-cols-[380px_1fr]">
               <div className="relative aspect-[4/5] overflow-hidden rounded-[1.6rem]" style={{ boxShadow: "0 30px 60px rgba(0,0,0,.4)" }}>
-                <Image src="/media/real-resort-3.webp" alt="Resort Wayanad — brick court and pool composed into the trees" fill sizes="(max-width:1024px) 92vw, 380px" className="editorial-img object-cover" />
+                <Image src="/media/house-b-day.webp" alt="Stone & Timber Residence — studio design render in daylight" fill sizes="(max-width:1024px) 92vw, 380px" className="hero-layer layer-day editorial-img object-cover" />
+                <Image src="/media/house-b-night.webp" alt="" aria-hidden fill sizes="(max-width:1024px) 92vw, 380px" className="hero-layer layer-night editorial-img object-cover" />
+                <span className="chip absolute bottom-4 left-4">Design render · Day / Night</span>
               </div>
               <div>
                 <h2 className="font-mont text-5xl leading-[1.02] font-bold sm:text-7xl">Rooted in<br />Wayanad</h2>
@@ -120,6 +129,7 @@ export function GlassNature() {
 
 /* Day → Night draggable comparison — studio design renders (v12) */
 const dnHouses = [
+  { id: "a", label: "Timber Gable Residence", day: "/media/house-a-day.webp", night: "/media/house-a-night.webp" },
   { id: "b", label: "Stone & Timber Residence", day: "/media/house-b-day.webp", night: "/media/house-b-night.webp" },
   { id: "c", label: "Brick & Tile Residence", day: "/media/house-c-day.webp", night: "/media/house-c-night.webp" },
 ];

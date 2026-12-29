@@ -23,7 +23,7 @@ export function LogoLockup({ compact = false }: { compact?: boolean }) {
     <span className="flex items-center gap-3">
       <LogoMark size={compact ? 36 : 42} />
       <span className="leading-none">
-        <span className="font-display block text-lg font-semibold tracking-[.22em] whitespace-nowrap">A CONCEPT</span>
+        <span className="logo-word block text-lg whitespace-nowrap"><span className="logo-a">A</span>CONCEPT</span>
         <span className="mt-1 block text-[.55rem] tracking-[.42em] whitespace-nowrap opacity-70">ARCHITECTURE STUDIO</span>
       </span>
     </span>
@@ -215,8 +215,8 @@ export function Nav() {
             className={`flex items-center gap-3 rounded-full bg-black py-2 pr-6 pl-3 text-white shadow-xl transition-shadow ${scrolled ? "shadow-2xl" : ""}`}>
             <LogoMark size={38} />
             <span className="leading-none">
-              <span className="font-mont block text-[.88rem] font-bold tracking-[.14em] whitespace-nowrap sm:text-[1.02rem] sm:tracking-[.18em]">A&nbsp;&nbsp;CONCEPT</span>
-              <span className="mt-1 block text-[.52rem] tracking-[.38em] whitespace-nowrap opacity-75">ARCHITECTURE STUDIO</span>
+              <span className="logo-word block text-[.82rem] whitespace-nowrap sm:text-[.98rem]"><span className="logo-a">A</span>CONCEPT</span>
+              <span className="font-mont mt-1 block text-[.5rem] font-medium tracking-[.42em] whitespace-nowrap opacity-75">ARCHITECTURE STUDIO</span>
             </span>
           </Link>
           <nav className="hidden items-center gap-1 rounded-full bg-[#f5f1e8]/92 px-3 py-2 shadow-xl backdrop-blur-md xl:flex" aria-label="Primary">
