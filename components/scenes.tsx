@@ -117,3 +117,51 @@ export function GlassNature() {
     </section>
   );
 }
+
+/* Day → Night draggable comparison — studio design renders (v12) */
+const dnHouses = [
+  { id: "b", label: "Stone & Timber Residence", day: "/media/house-b-day.webp", night: "/media/house-b-night.webp" },
+  { id: "c", label: "Brick & Tile Residence", day: "/media/house-c-day.webp", night: "/media/house-c-night.webp" },
+];
+export function DayNight() {
+  const [h, setH] = useState(0);
+  const [pos, setPos] = useState(50);
+  const house = dnHouses[h];
+  return (
+    <section id="day-night" data-shade="1" className="shade-scene relative overflow-hidden text-white" aria-label="Day to night — studio design renders">
+      <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-24">
+        <Reveal>
+          <p className="eyebrow text-white/80">One home · Two lights</p>
+          <h2 className="font-condensed mt-4 text-4xl leading-[1.05] font-bold sm:text-6xl">Designed for the day. <span className="font-serif-i font-medium text-[#e2c298]">Composed for the night.</span></h2>
+          <p className="mt-4 max-w-xl leading-relaxed text-white/85">Drag the seam — the same studio design render, morning to moonlight. Warmth is drawn in from the first line, not switched on at the end.</p>
+        </Reveal>
+        <Reveal delay={0.1}>
+          <div className="relative mt-10 aspect-[16/10] overflow-hidden rounded-[2rem] select-none sm:aspect-[16/8]" style={{ boxShadow: "0 40px 90px rgba(0,0,0,.45)" }}>
+            <Image src={house.night} alt={`${house.label} — studio design render at night`} fill sizes="100vw" className="object-cover" />
+            <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}>
+              <Image src={house.day} alt="" aria-hidden fill sizes="100vw" className="object-cover" />
+            </div>
+            <span className="chip absolute top-5 left-5">Day</span>
+            <span className="chip absolute top-5 right-5">Night</span>
+            <div aria-hidden className="absolute inset-y-0 w-px bg-white/80" style={{ left: `${pos}%` }}>
+              <span className="absolute top-1/2 left-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/60 bg-black/35 text-white backdrop-blur-md">
+                <ArrowLeft size={15} /><ArrowRight size={15} />
+              </span>
+            </div>
+            <input type="range" min={2} max={98} value={pos} onChange={(e) => setPos(Number(e.target.value))}
+              aria-label={`Reveal day or night — ${house.label}`} className="dn-range absolute inset-0 h-full w-full opacity-0" />
+          </div>
+        </Reveal>
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
+          <div className="flex gap-2.5" role="tablist" aria-label="Choose residence">
+            {dnHouses.map((x, k) => (
+              <button key={x.id} role="tab" aria-selected={k === h} onClick={() => { setH(k); setPos(50); }}
+                className={`rounded-full px-5 py-2.5 text-sm transition ${k === h ? "bg-white font-semibold text-black" : "border border-white/50 hover:bg-white/15"}`}>{x.label}</button>
+            ))}
+          </div>
+          <p className="text-[.65rem] font-semibold tracking-[.3em] uppercase text-white/65">Studio design renders · {house.label}</p>
+        </div>
+      </div>
+    </section>
+  );
+}

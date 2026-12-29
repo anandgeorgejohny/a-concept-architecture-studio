@@ -18,8 +18,13 @@ const img = (id: string, w = 1400) =>
   `https://images.unsplash.com/photo-${id}?w=${w}&q=85&auto=format&fit=crop`;
 
 export const imagery = {
-  heroDay: "/media/hero-day.webp",
-  heroNight: "/media/hero-night.webp",
+  heroDay: "/media/house-a-day.webp",
+  heroNight: "/media/house-a-night.webp",
+  houseAFg: "/media/house-a-fg.webp",
+  houseBDay: "/media/house-b-day.webp",
+  houseBNight: "/media/house-b-night.webp",
+  houseCDay: "/media/house-c-day.webp",
+  houseCNight: "/media/house-c-night.webp",
   heroFgDay: "/media/hero-fg-day.webp",
   heroFgNight: "/media/hero-fg-night.webp",
   poolHome: "/media/pool-home.webp",

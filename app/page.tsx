@@ -3,7 +3,7 @@ import Image from "next/image";
 import { ArrowRight, ArrowUpRight, Award, Play, Quote, Building2, Armchair, Trees, Hammer, Phone, Mail } from "lucide-react";
 import { Reveal, Magnetic, EnquiryForm, InstagramStrip, KineticText, ReelEmbed, Instagram, LocalVideo, AmbientVideo } from "@/components/client";
 import { HomeHero, HeroBand } from "@/components/hero";
-import { SplitSeam, GlassNature } from "@/components/scenes";
+import { SplitSeam, GlassNature, DayNight } from "@/components/scenes";
 import { VelocityMarquee, ScrubWords, HorizontalProjects, ShadeDivider } from "@/components/motion";
 import { studio, projects, services, processSteps, imagery, proof, mission } from "@/lib/data";
 
@@ -123,6 +123,7 @@ export default function Home() {
 
       <ShadeDivider tone="dark" />
       <SplitSeam />
+      <DayNight />
       <ShadeDivider tone="cream" />
       {/* ===== 01 SELECTED WORKS — One line. One home. ===== */}
       <section data-shade="3" className="shade-section"><div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-24">

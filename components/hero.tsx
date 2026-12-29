@@ -49,20 +49,20 @@ export function HomeHero() {
         <div data-hero-frame className="relative h-full overflow-hidden rounded-[26px] bg-[#101820] sm:rounded-[32px]">
           {/* Single clean background layer — no broken cutout (v6 annotation) */}
           <div data-hero-bg className="absolute inset-0 will-change-transform">
-            <Image src={imagery.heroDay} alt="Illustrative tropical modern Kerala home in daylight — laterite, timber screens, sloped tiled roof, palms" fill priority quality={85} sizes="100vw" className="hero-layer layer-day object-cover object-center" />
+            <Image src={imagery.heroDay} alt="Studio design render — diagonal timber-gable Kerala home in daylight" fill priority quality={85} sizes="100vw" className="hero-layer layer-day object-cover object-center" />
             <Image src={imagery.heroNight} alt="" aria-hidden fill quality={82} sizes="100vw" className="hero-layer layer-night object-cover object-center" />
           </div>
           <div className="absolute inset-0 z-[1] bg-gradient-to-b from-black/18 via-transparent to-black/55" aria-hidden />
           <div className="hidden bg-gradient-to-b from-black/30 via-transparent to-black/60" aria-hidden />
-          <div data-hero-title aria-hidden className="pointer-events-none absolute inset-x-0 top-[25%] z-[2] text-center select-none will-change-transform sm:top-[26%]">
+          <div data-hero-title aria-hidden className="pointer-events-none absolute inset-x-0 top-[13%] z-[2] text-center select-none will-change-transform sm:top-[14%]">
             <span className="hero-title-solid font-mont block leading-[.9] font-extrabold whitespace-nowrap uppercase"
-              style={{ fontSize: "clamp(2.4rem, 13vw, 15rem)", letterSpacing: ".02em" }}>
+              style={{ fontSize: "clamp(2.2rem, 11.5vw, 13rem)", letterSpacing: ".02em" }}>
               <span style={{ marginRight: ".18em" }}>A</span>CONCEPT
             </span>
           </div>
           {/* Layer 3: repaired sky-removed cutout, pixel-aligned with bg */}
           <div data-hero-fg className="pointer-events-none absolute inset-0 z-[3] will-change-transform" aria-hidden>
-            <Image src={imagery.realHeroFg} alt="" aria-hidden fill quality={85} sizes="100vw" className="real-hero-fg object-cover object-center" />
+            <Image src={imagery.houseAFg} alt="" aria-hidden fill quality={85} sizes="100vw" className="real-hero-fg object-cover object-center" />
           </div>
           
           {/* AAKRITI-style stacked glass stat cards — honest facts only */}
@@ -92,7 +92,7 @@ export function HomeHero() {
               <Magnetic><Link href="/projects" className="btn-liquid !bg-[#f5f1e8] !text-[#141210]">View Portfolio <ArrowRight size={16} /></Link></Magnetic>
               <Magnetic><a href={`${studio.whatsapp}?text=${encodeURIComponent("Hello A CONCEPT, I'd like to book a consultation.")}`} target="_blank" rel="noreferrer" className="btn-liquid text-white">Book a Consultation <ArrowUpRight size={16} /></a></Magnetic>
             </div>
-            <p className="mt-4 text-[.68rem] tracking-[.18em] text-white/72 uppercase">Olivet Villa · Wayanad, Kerala</p>
+            <p className="mt-4 text-[.68rem] tracking-[.18em] text-white/72 uppercase">Studio design render · Day / Night — toggle the theme</p>
           </div>
           {/* Fog shade rising into the next section */}
           <div data-hero-shade aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 z-[4] h-[38%] opacity-55"
