@@ -26,6 +26,11 @@ export default function Home() {
           <p className="eyebrow" style={{ color: "var(--bronze)" }}>A closer look at the work</p>
           <h2 className="font-condensed mt-4 max-w-3xl text-4xl leading-[1.05] font-bold sm:text-6xl">Architecture first. <span className="font-serif-i font-medium" style={{ color: "var(--bronze2)" }}>Proof beside it.</span></h2>
         </Reveal>
+        <Reveal delay={0.08}><ul className="mt-8 flex flex-wrap gap-2.5" aria-label="Studio highlights">
+          {["Vanitha Veedu magazine cover — GOPURA, Kochi", `${projects.length} featured projects, Wayanad to Kochi`, "Rooted in Wayanad, Kerala"].map((t) => (
+            <li key={t} className="rounded-full px-4 py-2 text-[.78rem] font-semibold" style={{ background: "var(--surface)", border: "1px solid var(--line)" }}>{t}</li>
+          ))}
+        </ul></Reveal>
         <div className="mt-12 grid items-end gap-8 lg:grid-cols-[7fr_5fr]">
           <Reveal>
             <Link href={`/projects/${threshold.slug}`} className="group relative block overflow-hidden rounded-[2rem]" style={{ boxShadow: "var(--shadow)" }} aria-label={`Explore ${threshold.title}`}>

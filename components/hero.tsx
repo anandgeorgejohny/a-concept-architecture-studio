@@ -43,56 +43,43 @@ export function HomeHero() {
     return () => ctx.revert();
   }, []);
   return (
-    <section ref={root} data-shade="1" className="shade-section shade-first relative overflow-hidden" aria-label="A CONCEPT Architecture Studio">
-      <div className="relative h-[100svh] p-2.5 sm:p-3.5">
-        <div data-hero-frame className="relative h-full overflow-hidden rounded-[26px] bg-[#101820] sm:rounded-[32px]">
+    <section ref={root} data-shade="1" className="relative overflow-hidden bg-[#f5f1e8]" aria-label="A CONCEPT Architecture Studio">
+      <div className="relative h-[100svh] p-2 sm:p-2.5">
+        <div data-hero-frame className="relative h-full overflow-hidden rounded-[22px] bg-[#101820] sm:rounded-[26px]">
           {/* Restored original hero house (Anand target): bg z0, title z2,
               fg cutout z3 — bg+fg share identical geometry inside one stage
               so parallax/scrub can never misalign them. Dark=night, light=day. */}
           <div data-hero-bg className="absolute inset-0 will-change-transform">
             <Image src={imagery.heroDay} alt="Laterite Kerala home with tiled roof in daylight — design imagery" fill priority quality={85} sizes="100vw" className="hero-layer layer-day object-cover object-center" />
             <Image src={imagery.heroNight} alt="" aria-hidden fill quality={85} sizes="100vw" className="hero-layer layer-night object-cover object-center" />
-            <div data-hero-title aria-hidden className="pointer-events-none absolute inset-x-0 top-[20%] z-[2] text-center select-none will-change-transform sm:top-[27.5%]">
-              <span className="hero-title-solid logo-word block leading-[.95] whitespace-nowrap uppercase"
-                style={{ fontSize: "clamp(2.1rem, 9.3vw, 10rem)", paddingLeft: ".22em" }}>
-                <span className="logo-a">A</span>CONCEPT
+            <div data-hero-title aria-hidden className="pointer-events-none absolute inset-x-0 top-[22%] z-[2] text-center select-none will-change-transform sm:top-[29%]">
+              <span className="hero-title-solid hero-giant block leading-[.95] whitespace-nowrap uppercase"
+                style={{ fontSize: "clamp(2.6rem, 11.9vw, 12rem)" }}>
+                A CONCEPT
               </span>
             </div>
             <Image src={imagery.heroFgDay} alt="" aria-hidden fill quality={85} sizes="100vw" className="hero-layer layer-day pointer-events-none z-[3] object-cover object-center" />
             <Image src={imagery.heroFgNight} alt="" aria-hidden fill quality={85} sizes="100vw" className="hero-layer layer-night pointer-events-none z-[3] object-cover object-center" />
           </div>
-          <div className="pointer-events-none absolute inset-0 z-[4] bg-gradient-to-b from-black/22 via-transparent to-black/55" aria-hidden />
-          {/* AAKRITI-style stacked glass stat cards — honest facts only */}
-          <div data-hero-meta className="absolute top-[48%] right-4 z-[5] hidden w-44 flex-col gap-2.5 text-[#f5f1e8] min-[480px]:flex sm:right-8 sm:w-52" aria-label="Studio highlights">
-            {[
-              { big: "Vanitha Veedu", small: "Magazine cover — GOPURA, Kochi" },
-              { big: "22", small: "Featured projects, Wayanad to Kochi" },
-              { big: "Wayanad", small: "Rooted in Kerala, proven beyond it" },
-            ].map((c) => (
-              <div key={c.big} className="hero-stat rounded-2xl px-4 py-3.5">
-                <p className="font-condensed text-xl leading-none sm:text-2xl">{c.big}</p>
-                <p className="mt-1.5 text-[.68rem] leading-snug text-white/78">{c.small}</p>
-              </div>
-            ))}
-          </div>
+          <div className="pointer-events-none absolute inset-0 z-[4] bg-gradient-to-b from-black/10 via-transparent to-black/45" aria-hidden />
+
           {/* Step Inside — bottom-right circle, as target */}
           <a href="#threshold" data-hero-meta aria-label="Step inside — scroll to selected work"
-            className="absolute right-4 bottom-24 z-[5] flex h-[4.5rem] w-[4.5rem] flex-col items-center justify-center rounded-full border border-white/55 bg-black/25 text-center text-[#f5f1e8] backdrop-blur-sm transition hover:bg-black/45 sm:right-8 sm:bottom-8 sm:h-24 sm:w-24">
+            className="absolute right-4 bottom-[6.2rem] z-[5] flex h-[4.5rem] w-[4.5rem] flex-col items-center justify-center rounded-full border border-white/55 bg-black/25 text-center text-[#f5f1e8] backdrop-blur-sm transition hover:bg-black/45 sm:right-7 sm:bottom-7 sm:h-[5.4rem] sm:w-[5.4rem]">
             <span className="font-mont text-[.62rem] leading-tight font-bold tracking-[.22em] uppercase">Step<br />Inside</span>
             <ArrowDown className="mt-1.5 animate-bounce" size={15} />
           </a>
-          <div data-hero-copy className="absolute bottom-24 left-5 z-[5] max-w-2xl sm:bottom-12 text-[#f5f1e8] sm:bottom-12 sm:left-10">
+          <div data-hero-copy className="absolute bottom-28 left-5 right-5 z-[5] sm:right-auto max-w-2xl text-[#f5f1e8] sm:bottom-10 sm:left-9">
             <p className="eyebrow flex items-center gap-3"><span className="inline-block h-px w-9 -rotate-[38deg] bg-[#f5f1e8]" />A Concept Studio</p>
-            <h1 className="font-mont mt-4 text-[clamp(2.2rem,3.9vw,3.6rem)] leading-[1.08] font-bold"><span className="sr-only">A CONCEPT Architecture Studio — </span>Where Vision Meets<br />Built Reality</h1>
-            <p className="mt-4 max-w-md text-[.98rem] leading-relaxed text-white/92">Rooted in technical excellence and driven by imagination—designing spaces that inspire clients and communities, one detail at a time.</p>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <Magnetic><Link href="/projects" className="btn-liquid !bg-[#f5f1e8] !text-[#141210]">View Portfolio <ArrowRight size={16} /></Link></Magnetic>
-              <Magnetic><a href={`${studio.whatsapp}?text=${encodeURIComponent("Hello A CONCEPT, I'd like to book a consultation.")}`} target="_blank" rel="noreferrer" className="btn-liquid text-white">Book a Consultation <ArrowUpRight size={16} /></a></Magnetic>
+            <h1 className="font-mont mt-4 text-[clamp(2rem,3.45vw,3.15rem)] leading-[1.12] font-bold"><span className="sr-only">A CONCEPT Architecture Studio — </span>Where Vision Meets<br />Built Reality</h1>
+            <p className="mt-3.5 max-w-[31rem] text-[.92rem] leading-relaxed text-white/92">Rooted in technical excellence and driven by imagination—designing spaces that inspire clients and communities, one detail at a time.</p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Magnetic><Link href="/projects" className="btn-liquid !bg-[#f5f1e8] !px-6 !py-3 text-sm whitespace-nowrap !text-[#141210]">View Portfolio <ArrowRight size={16} /></Link></Magnetic>
+              <Magnetic><a href={`${studio.whatsapp}?text=${encodeURIComponent("Hello A CONCEPT, I'd like to book a consultation.")}`} target="_blank" rel="noreferrer" className="btn-liquid !px-6 !py-3 text-sm whitespace-nowrap text-white">Book a Consultation <ArrowUpRight size={16} /></a></Magnetic>
             </div>
-            <p className="mt-4 hidden text-[.68rem] tracking-[.18em] text-white/72 uppercase sm:block">Design imagery · Day / Night — toggle the theme</p>
           </div>
           {/* Fog shade rising into the next section */}
-          <div data-hero-shade aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 z-[4] h-[38%] opacity-55"
+          <div data-hero-shade aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 z-[4] h-[30%] opacity-35"
             style={{ background: "linear-gradient(180deg, transparent, rgba(214,216,208,.38) 55%, rgba(20,22,20,.78))" }} />
         </div>
       </div>

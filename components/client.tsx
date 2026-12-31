@@ -173,7 +173,7 @@ export function ThemeToggle() {
   };
   return (
     <button onClick={flip} aria-label={`Switch to ${theme === "dark" ? "light day" : "dark night"} theme`}
-      className="flex h-11 items-center gap-1.5 rounded-full bg-black px-3 text-[.72rem] font-bold tracking-[.18em] text-white uppercase shadow-lg transition-transform hover:scale-[1.04] sm:px-5">
+      className="flex h-[2.85rem] items-center gap-1.5 rounded-full bg-black px-3 text-[.68rem] font-bold tracking-[.16em] text-white uppercase shadow-lg transition-transform hover:scale-[1.04] sm:px-4">
       {theme === "dark" ? <><Sun size={16} /><span className="hidden min-[430px]:inline">Light</span></> : <><Moon size={16} /><span className="hidden min-[430px]:inline">Dark</span></>}
     </button>
   );
@@ -209,31 +209,31 @@ export function Nav() {
   }, []);
   return (
     <>
-      <header className="nav-scrim fixed inset-x-0 top-0 z-[80] px-4 pt-4 sm:px-6 sm:pt-5">
+      <header className="fixed inset-x-0 top-0 z-[80] px-4 pt-4 sm:px-6 sm:pt-[1.15rem]">
         <div className="mx-auto flex max-w-[100rem] items-start justify-between gap-3">
           <Link href="/" aria-label="A CONCEPT Architecture Studio — home"
-            className={`flex items-center gap-3 rounded-full bg-black py-2 pr-6 pl-3 text-white shadow-xl transition-shadow ${scrolled ? "shadow-2xl" : ""}`}>
-            <LogoMark size={38} />
+            className={`flex items-center gap-2.5 rounded-full bg-black py-1.5 pr-5 pl-2.5 text-white shadow-xl transition-shadow ${scrolled ? "shadow-2xl" : ""}`}>
+            <LogoMark size={34} />
             <span className="leading-none">
               <span className="logo-word block text-[.82rem] whitespace-nowrap sm:text-[.98rem]"><span className="logo-a">A</span>CONCEPT</span>
               <span className="font-mont mt-1 block text-[.5rem] font-medium tracking-[.42em] whitespace-nowrap opacity-75">ARCHITECTURE STUDIO</span>
             </span>
           </Link>
-          <nav className="hidden items-center gap-1 rounded-full bg-[#f5f1e8]/92 px-3 py-2 shadow-xl backdrop-blur-md xl:flex" aria-label="Primary">
-            {navLinks.map((l) => (
+          <nav className="hidden items-center gap-0.5 rounded-full bg-[#f5f1e8]/95 px-2.5 py-1.5 shadow-xl backdrop-blur-md lg:flex" aria-label="Primary">
+            {[{ href: "/studio", label: "About", chev: true }, { href: "/projects", label: "Projects", chev: true }, { href: "/services", label: "Services", chev: true }, { href: "/#process", label: "Process", chev: false }, { href: "/#journal", label: "Journal", chev: true }].map((l) => (
               <Link key={l.label} href={l.href} aria-current={pathname === l.href ? "page" : undefined}
-                className={`flex min-h-[44px] items-center rounded-full px-3.5 py-2 text-[.86rem] font-medium text-[#22201c] transition hover:bg-black/6 ${pathname === l.href ? "bg-black/8 font-bold" : ""}`}>
-                {l.label}
+                className={`flex min-h-[40px] items-center gap-1 rounded-full px-3.5 py-1.5 text-[.82rem] font-medium text-[#22201c] transition hover:bg-black/6 ${pathname === l.href ? "bg-black/8 font-bold" : ""}`}>
+                {l.label}{l.chev && <ChevronDown size={13} strokeWidth={2.4} className="opacity-70" />}
               </Link>
             ))}
           </nav>
           <div className="flex items-center gap-2.5">
             <ThemeToggle />
-            <Link href="/contact" className="hidden h-11 items-center gap-3 rounded-full bg-black pr-1.5 pl-5 text-[.86rem] font-semibold text-white shadow-xl transition-transform hover:scale-[1.03] md:inline-flex">
+            <Link href="/contact" className="hidden h-[2.85rem] items-center gap-2.5 rounded-full bg-black pr-1.5 pl-5 text-[.84rem] font-semibold text-white shadow-xl transition-transform hover:scale-[1.03] md:inline-flex">
               Start a Project
               <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-black"><ArrowUpRight size={15} /></span>
             </Link>
-            <button ref={menuBtn} onClick={() => setOpen(true)} aria-label="Open menu" aria-expanded={open} aria-controls="mobile-menu" className="flex h-11 w-11 items-center justify-center rounded-full bg-black text-white shadow-xl xl:hidden"><Menu size={19} /></button>
+            <button ref={menuBtn} onClick={() => setOpen(true)} aria-label="Open menu" aria-expanded={open} aria-controls="mobile-menu" className="flex h-[2.85rem] w-[2.85rem] items-center justify-center rounded-full bg-black text-white shadow-xl lg:hidden"><Menu size={19} /></button>
           </div>
         </div>
       </header>
